@@ -651,9 +651,14 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
             transcript=transcript,
         )
 
+    files_list = tools["list_files"]().splitlines()
+    files_preview = "\n".join(files_list[:60])
+    if len(files_list) > 60:
+        files_preview += f"\n... ({len(files_list) - 60} more files; call list_files(path) if needed)"
+
     user_prompt = (
         f"Fix the driver `{driver_name}` so it compiles on Linux {kernel_version}.\n\n"
-        f"Driver files:\n{tools['list_files']()}\n\n"
+        f"Driver files:\n{files_preview}\n\n"
         f"Initial build output:\n{initial_build_short}"
     )
     messages = [
