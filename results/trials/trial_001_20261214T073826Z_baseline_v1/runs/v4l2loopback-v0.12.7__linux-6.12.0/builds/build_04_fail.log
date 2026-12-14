@@ -1,0 +1,20 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j24 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_001_20261214T073826Z_baseline_v1/v4l2loopback-v0.12.7__linux-6.12.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.16 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_001_20261214T073826Z_baseline_v1/v4l2loopback-v0.12.7__linux-6.12.0/v4l2loopback.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+/home/altair/kernel-agent-experiment/workspaces/trial_001_20261214T073826Z_baseline_v1/v4l2loopback-v0.12.7__linux-6.12.0/v4l2loopback.c: In function ‘vidioc_enum_output’:
+/home/altair/kernel-agent-experiment/workspaces/trial_001_20261214T073826Z_baseline_v1/v4l2loopback-v0.12.7__linux-6.12.0/v4l2loopback.c:1331:9: error: implicit declaration of function ‘strlcpy’; did you mean ‘strncpy’? [-Werror=implicit-function-declaration]
+ 1331 |         strlcpy(outp->name, "loopback in", sizeof(outp->name));
+      |         ^~~~~~~
+      |         strncpy
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_001_20261214T073826Z_baseline_v1/v4l2loopback-v0.12.7__linux-6.12.0/v4l2loopback.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_001_20261214T073826Z_baseline_v1/v4l2loopback-v0.12.7__linux-6.12.0] Error 2
+make: *** [Makefile:224: __sub-make] Error 2
