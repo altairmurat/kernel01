@@ -23,10 +23,13 @@ BUILD_TIMEOUT = 180
 MAX_FILE_SIZE = 2_000_000
 
 PROJECT_ROOT = Path(__file__).resolve().parent
+TRIALS_ROOT = PROJECT_ROOT / "results" / "trials"
+HISTORY_CSV = PROJECT_ROOT / "results" / "trials_history.csv"
+HISTORY_JSONL = PROJECT_ROOT / "results" / "trials_history.jsonl"
 
 
 # ------------------------------------------------------------
-# Вспомогательные функции для работы с папками и Git
+# Вспомогательные функции для папок, Git и версий
 # ------------------------------------------------------------
 
 def run_git(cwd, *args):
@@ -38,6 +41,19 @@ def run_git(cwd, *args):
         errors="replace",
         timeout=30,
     )
+
+
+def get_project_git_commit():
+    """Возвращает текущий git commit репозитория, чтобы знать на какой версии кода шёл эксперимент."""
+    try:
+        res = run_git(PROJECT_ROOT, "rev-parse", "--short", "HEAD")
+        if res.returncode == 0:
+            dirty = run_git(PROJECT_ROOT, "status", "--porcelain").stdout.strip()
+            suffix = "-dirty" if dirty else ""
+            return res.stdout.strip() + suffix
+    except Exception:
+        pass
+    return "unknown"
 
 
 def get_kernel_version(kernel_dir):
@@ -76,8 +92,8 @@ def find_module_dir(driver_dir):
 
 def prepare_workdir(src_dir, work_dir):
     """
-    Копирует драйвер во временную рабочую папку и создаёт базовый git-коммит.
-    Так оригинальные исходники не портятся, и всегда работает git diff / git checkout.
+    Копирует драйвер в изолированную рабочую папку и создаёт базовый git-коммит.
+    Оригинальные исходники драйвера никогда не перезаписываются.
     """
     if work_dir.exists():
         shutil.rmtree(work_dir)
@@ -103,7 +119,7 @@ def prepare_workdir(src_dir, work_dir):
 
 
 def resolve_driver_path(driver_dir, rel_path):
-    """Не даёт агенту выйти за пределы папки драйвера (например, в папку ядра)."""
+    """Не даёт агенту выйти за пределы папки драйвера."""
     target = Path(rel_path)
     if not target.is_absolute():
         target = driver_dir / target
@@ -116,10 +132,7 @@ def resolve_driver_path(driver_dir, rel_path):
 
 
 def collect_driver_dirs(drivers_dir):
-    """
-    Собирает список папок с драйверами.
-    Поддерживает и drivers/r8168, и drivers/v4l2loopback/v0.12.7 (из download_manager.py).
-    """
+    """Поддерживает и drivers/r8168, и drivers/v4l2loopback/v0.12.7."""
     result = []
     for item in sorted(drivers_dir.iterdir()):
         if not item.is_dir() or item.name.startswith("."):
@@ -140,9 +153,81 @@ def get_driver_label(driver_dir):
     return driver_dir.name
 
 
+def extract_first_error(build_text):
+    """Вытаскивает первую строку с ошибкой компилятора или modpost для сводной статистики."""
+    for line in build_text.splitlines():
+        if ": error:" in line or ": fatal error:" in line or "ERROR: modpost:" in line:
+            return line.strip()[:240]
+    return ""
+
+
+def count_errors(build_text):
+    count = 0
+    for line in build_text.splitlines():
+        if ": error:" in line or ": fatal error:" in line or "ERROR: modpost:" in line:
+            count += 1
+    return count
+
+
+# ------------------------------------------------------------
+# Создание неизменяемой папки эксперимента (Trial)
+# Ни один старый запуск никогда не перезаписывается!
+# ------------------------------------------------------------
+
+def create_trial_directory(tag, model, note, drivers, kernels, max_iterations, num_ctx):
+    """
+    Создаёт новую уникальную папку вида:
+      results/trials/trial_001_20261214T163500Z_baseline/
+    и сохраняет туда снимок текущего agent.py + конфиг запуска.
+    Старые папки (results/agent_runs, results/repairs и прошлые trial_*) остаются нетронутыми.
+    """
+    TRIALS_ROOT.mkdir(parents=True, exist_ok=True)
+
+    # Находим следующий порядковый номер trial_NNN
+    existing_nums = []
+    for p in TRIALS_ROOT.iterdir():
+        if p.is_dir():
+            m = re.match(r"^trial_(\d+)_", p.name)
+            if m:
+                existing_nums.append(int(m.group(1)))
+    next_num = (max(existing_nums) + 1) if existing_nums else 1
+
+    ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    clean_tag = re.sub(r"[^A-Za-z0-9_-]+", "_", (tag or "baseline").strip()).strip("_") or "run"
+    trial_id = f"trial_{next_num:03d}_{ts}_{clean_tag}"
+    trial_dir = TRIALS_ROOT / trial_id
+
+    # На случай запуска двух процессов в одну и ту же секунду — добавляем короткий uuid
+    if trial_dir.exists():
+        trial_id = f"{trial_id}_{uuid.uuid4().hex[:4]}"
+        trial_dir = TRIALS_ROOT / trial_id
+
+    trial_dir.mkdir(parents=True, exist_ok=False)
+    (trial_dir / "runs").mkdir()
+
+    # Сохраняем точную копию кода agent.py на момент этого эксперимента
+    shutil.copy2(Path(__file__).resolve(), trial_dir / "agent_snapshot.py")
+
+    config = {
+        "trial_id": trial_id,
+        "started_at_utc": datetime.now(timezone.utc).isoformat(),
+        "tag": tag or "baseline",
+        "note": note or "",
+        "git_commit": get_project_git_commit(),
+        "model": model,
+        "num_ctx": num_ctx,
+        "max_iterations": max_iterations,
+        "drivers_requested": [str(d) for d in drivers],
+        "kernels_requested": [str(k) for k in kernels],
+    }
+    (trial_dir / "trial_config.json").write_text(
+        json.dumps(config, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return trial_id, trial_dir, config
+
+
 # ------------------------------------------------------------
 # Инструменты агента (только код драйвера + сборка и ошибки консоли)
-# Никакого чтения исходников или коммитов самого ядра Linux!
 # ------------------------------------------------------------
 
 TOOLS_SCHEMA = [
@@ -220,9 +305,15 @@ TOOLS_SCHEMA = [
 ]
 
 
-def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
+def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
     module_dir = find_module_dir(driver_dir)
-    build_count = {"n": 0}
+    stats = {
+        "builds": 0,
+        "edits": 0,
+        "resets": 0,
+        "last_full_build_log": "",
+        "built_modules": [],
+    }
 
     def list_files(path="."):
         target = resolve_driver_path(driver_dir, path)
@@ -275,8 +366,8 @@ def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
 
         updated = content.replace(old_text, new_text, 1)
         target.write_text(updated, encoding="utf-8")
+        stats["edits"] += 1
 
-        # Простая проверка: не забыла ли модель закрыть фигурную скобку
         old_braces = content.count("{") - content.count("}")
         new_braces = updated.count("{") - updated.count("}")
         warn = ""
@@ -290,6 +381,7 @@ def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
             return "REJECTED: Only .c and .h files can be reset."
         rel = target.relative_to(driver_dir).as_posix()
         run_git(driver_dir, "checkout", "--", rel)
+        stats["resets"] += 1
         return f"Reverted {rel} to original baseline."
 
     def git_diff():
@@ -297,8 +389,7 @@ def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
         return diff[:8000] if diff.strip() else "(no changes)"
 
     def build_driver():
-        build_count["n"] += 1
-        # Удаляем старые .ko перед сборкой
+        stats["builds"] += 1
         for ko in driver_dir.rglob("*.ko"):
             if ".git" not in ko.parts:
                 ko.unlink(missing_ok=True)
@@ -318,7 +409,8 @@ def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
             elapsed = time.time() - t0
             output = (res.stdout or "") + ("\n" + res.stderr if res.stderr else "")
         except subprocess.TimeoutExpired:
-            return f"BUILD STATUS: TIMEOUT (exceeded {BUILD_TIMEOUT}s)"
+            stats["last_full_build_log"] = f"BUILD STATUS: TIMEOUT (exceeded {BUILD_TIMEOUT}s)"
+            return stats["last_full_build_log"]
 
         ko_files = [
             p.relative_to(driver_dir).as_posix()
@@ -327,26 +419,28 @@ def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
         ]
         passed = (res.returncode == 0) and (len(ko_files) > 0)
         status = "PASS" if passed else "FAIL"
+        stats["built_modules"] = ko_files
 
         header = (
             f"TARGET KERNEL: Linux {kernel_version}\n"
+            f"COMMAND: {' '.join(cmd)}\n"
             f"EXIT CODE: {res.returncode}\n"
             f"BUILD STATUS: {status}\n"
             f"BUILT MODULES: {', '.join(ko_files) if ko_files else 'none'}\n"
             f"BUILD TIME: {elapsed:.2f} seconds\n\n"
         )
-        (log_dir / f"build_{build_count['n']:02d}_{status.lower()}.log").write_text(
-            header + output, encoding="utf-8"
+        full_log = header + output
+        stats["last_full_build_log"] = full_log
+        (builds_log_dir / f"build_{stats['builds']:02d}_{status.lower()}.log").write_text(
+            full_log, encoding="utf-8"
         )
-        print(f"  [build #{build_count['n']}] {status} ({elapsed:.2f}s)")
+        print(f"  [build #{stats['builds']}] {status} ({elapsed:.2f}s)")
 
-        # Важно: оставляем НАЧАЛО вывода компилятора (там всегда первая настоящая ошибка C),
-        # а не только конец, где идут сотни каскадных ошибок.
         if len(output) > 8000:
             output = output[:6000] + "\n\n... [middle of compiler output truncated] ...\n\n" + output[-2000:]
         return header + output
 
-    return {
+    tools_map = {
         "list_files": list_files,
         "read_file": read_file,
         "replace_text": replace_text,
@@ -354,6 +448,7 @@ def make_tools(driver_dir, kernel_dir, kernel_version, log_dir):
         "build_driver": build_driver,
         "git_diff": git_diff,
     }
+    return tools_map, stats
 
 
 # ------------------------------------------------------------
@@ -379,7 +474,6 @@ def parse_tool_calls(message, valid_names):
         if calls:
             return calls
 
-    # Fallback: Qwen в Ollama часто пишет JSON вызова прямо в текст ответа
     content = message.content or ""
     decoder = json.JSONDecoder()
     calls = []
@@ -416,10 +510,6 @@ def parse_tool_calls(message, valid_names):
 # ------------------------------------------------------------
 
 def make_system_prompt(driver_name, kernel_version):
-    """
-    Чистый промпт без подсказок по конкретным коммитам ядра:
-    агент ориентируется только на код драйвера и ошибки компилятора из консоли.
-    """
     return f"""You are an autonomous Linux kernel driver repair agent.
 Your task is to fix compilation errors in the out-of-tree driver `{driver_name}` so that it builds cleanly against Linux {kernel_version}.
 
@@ -437,39 +527,72 @@ Rules:
 """
 
 
-def run_agent_on_driver(client, model, src_driver_dir, kernel_dir, max_iterations, num_ctx, is_ollama):
+def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kernel_dir, max_iterations, num_ctx, is_ollama):
     driver_name = get_driver_label(src_driver_dir)
     kernel_version = get_kernel_version(kernel_dir)
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
 
-    work_dir = prepare_workdir(src_driver_dir, PROJECT_ROOT / "workspaces" / run_id / driver_name.replace("@", "_"))
-    log_dir = PROJECT_ROOT / "logs" / "agent_runs" / run_id
-    res_dir = PROJECT_ROOT / "results" / "agent_runs" / run_id
-    log_dir.mkdir(parents=True, exist_ok=True)
-    res_dir.mkdir(parents=True, exist_ok=True)
+    safe_pair = re.sub(r"[^A-Za-z0-9._-]+", "_", f"{driver_name}__linux-{kernel_version}")
+    run_id = f"{trial_id}__{safe_pair}"
 
-    tools = make_tools(work_dir, kernel_dir, kernel_version, log_dir)
+    # Все артефакты конкретного (драйвер × ядро) складываются в одну понятную папку внутри trial_dir/runs/
+    run_dir = trial_dir / "runs" / safe_pair
+    if run_dir.exists():
+        run_dir = trial_dir / "runs" / f"{safe_pair}_{uuid.uuid4().hex[:4]}"
+    builds_dir = run_dir / "builds"
+    builds_dir.mkdir(parents=True, exist_ok=True)
+
+    work_dir = prepare_workdir(src_driver_dir, PROJECT_ROOT / "workspaces" / trial_id / safe_pair)
+    tools, stats = make_tools(work_dir, kernel_dir, kernel_version, builds_dir)
+
     transcript = []
     started = time.time()
+    started_utc = datetime.now(timezone.utc).isoformat()
 
-    print(f"\n=== [{driver_name}] на ядре Linux {kernel_version} (run: {run_id}) ===")
+    print(f"\n=== [{driver_name}] -> Linux {kernel_version} ===")
 
-    # Шаг 0: проверяем сборку до запуска LLM.
-    # Если драйвер уже собирается на этом ядре — не тратим время GPU.
-    initial_build = tools["build_driver"]()
-    transcript.append({"iteration": 0, "tool": "build_driver", "result": initial_build})
+    # Шаг 0: базовая сборка до вызова LLM
+    initial_build_short = tools["build_driver"]()
+    initial_full_log = stats["last_full_build_log"]
+    (run_dir / "initial_build.log").write_text(initial_full_log, encoding="utf-8")
 
-    if "BUILD STATUS: PASS" in initial_build:
-        print(f"  -> Уже собирается без ошибок (0 итераций LLM).")
-        return save_run_result(
-            run_id, driver_name, src_driver_dir, work_dir, kernel_dir, kernel_version,
-            model, "already_passes", 0, time.time() - started, 0, transcript, log_dir, res_dir,
+    initial_error = extract_first_error(initial_full_log)
+    initial_error_count = count_errors(initial_full_log)
+    transcript.append({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "iteration": 0,
+        "tool": "build_driver",
+        "result": initial_build_short,
+    })
+
+    if "BUILD STATUS: PASS" in initial_build_short:
+        print("  -> Уже собирается изначально (0 итераций LLM).")
+        return save_run_details(
+            trial_id=trial_id,
+            run_id=run_id,
+            run_dir=run_dir,
+            driver_name=driver_name,
+            src_dir=src_driver_dir,
+            work_dir=work_dir,
+            kernel_dir=kernel_dir,
+            kernel_version=kernel_version,
+            model=model,
+            status="already_passes",
+            started_utc=started_utc,
+            duration=time.time() - started,
+            iterations=0,
+            prompt_tokens=0,
+            completion_tokens=0,
+            stats=stats,
+            initial_error="",
+            initial_error_count=0,
+            agent_notes="Driver already compiled cleanly without modifications.",
+            transcript=transcript,
         )
 
     user_prompt = (
         f"Fix the driver `{driver_name}` so it compiles on Linux {kernel_version}.\n\n"
         f"Driver files:\n{tools['list_files']()}\n\n"
-        f"Initial build output:\n{initial_build}"
+        f"Initial build output:\n{initial_build_short}"
     )
     messages = [
         {"role": "system", "content": make_system_prompt(driver_name, kernel_version)},
@@ -477,10 +600,12 @@ def run_agent_on_driver(client, model, src_driver_dir, kernel_dir, max_iteration
     ]
 
     status = "failed_max_iterations"
-    total_tokens = 0
+    prompt_tokens = 0
+    completion_tokens = 0
     build_passed = False
     no_tool_turns = 0
     iteration = 0
+    last_assistant_text = ""
 
     for iteration in range(1, max_iterations + 1):
         print(f"  [Итерация {iteration}/{max_iterations}]")
@@ -498,11 +623,15 @@ def run_agent_on_driver(client, model, src_driver_dir, kernel_dir, max_iteration
         except Exception as e:
             print(f"  [API error] {e}")
             status = "api_error"
+            last_assistant_text = f"API error: {e}"
             break
 
         msg = resp.choices[0].message
+        if msg.content:
+            last_assistant_text = msg.content.strip()
         if resp.usage:
-            total_tokens += (resp.usage.prompt_tokens or 0) + (resp.usage.completion_tokens or 0)
+            prompt_tokens += resp.usage.prompt_tokens or 0
+            completion_tokens += resp.usage.completion_tokens or 0
 
         calls = parse_tool_calls(msg, set(tools.keys()))
         native_calls = getattr(msg, "tool_calls", None) or []
@@ -525,7 +654,12 @@ def run_agent_on_driver(client, model, src_driver_dir, kernel_dir, max_iteration
 
         if not calls:
             no_tool_turns += 1
-            transcript.append({"iteration": iteration, "type": "text", "content": msg.content or ""})
+            transcript.append({
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "iteration": iteration,
+                "type": "assistant_text",
+                "content": msg.content or "",
+            })
             if build_passed:
                 status = "repaired"
                 break
@@ -552,6 +686,7 @@ def run_agent_on_driver(client, model, src_driver_dir, kernel_dir, max_iteration
                 result = f"Tool error: {e}"
 
             transcript.append({
+                "timestamp": datetime.now(timezone.utc).isoformat(),
                 "iteration": iteration,
                 "tool": t_name,
                 "arguments": t_args,
@@ -572,61 +707,241 @@ def run_agent_on_driver(client, model, src_driver_dir, kernel_dir, max_iteration
         if text_outputs:
             messages.append({"role": "user", "content": "\n\n".join(text_outputs)})
 
+        # Сохраняем промежуточный transcript на каждом шаге, чтобы ничего не пропало при прерывании
+        (run_dir / "transcript.json").write_text(
+            json.dumps(transcript, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+
         if build_passed:
             status = "repaired"
-            print(f"  -> УСПЕХ! Драйвер исправлен за {iteration} итер.")
+            print(f"  -> УСПЕХ! Исправлен за {iteration} итер.")
             break
 
-    return save_run_result(
-        run_id, driver_name, src_driver_dir, work_dir, kernel_dir, kernel_version,
-        model, status, iteration, time.time() - started, total_tokens, transcript, log_dir, res_dir,
+    return save_run_details(
+        trial_id=trial_id,
+        run_id=run_id,
+        run_dir=run_dir,
+        driver_name=driver_name,
+        src_dir=src_driver_dir,
+        work_dir=work_dir,
+        kernel_dir=kernel_dir,
+        kernel_version=kernel_version,
+        model=model,
+        status=status,
+        started_utc=started_utc,
+        duration=time.time() - started,
+        iterations=iteration,
+        prompt_tokens=prompt_tokens,
+        completion_tokens=completion_tokens,
+        stats=stats,
+        initial_error=initial_error,
+        initial_error_count=initial_error_count,
+        agent_notes=last_assistant_text,
+        transcript=transcript,
     )
 
 
-def save_run_result(
-    run_id, driver_name, src_dir, work_dir, kernel_dir, kernel_version,
-    model, status, iterations, duration, total_tokens, transcript, log_dir, res_dir,
+def save_run_details(
+    trial_id, run_id, run_dir, driver_name, src_dir, work_dir, kernel_dir, kernel_version,
+    model, status, started_utc, duration, iterations, prompt_tokens, completion_tokens,
+    stats, initial_error, initial_error_count, agent_notes, transcript,
 ):
+    """Сохраняет абсолютно все детали одного запуска (патч, логи до/после, транскрипт, метрики)."""
     diff = run_git(work_dir, "diff", "--").stdout
-    (res_dir / "final.diff").write_text(diff, encoding="utf-8")
-    (log_dir / "transcript.json").write_text(json.dumps(transcript, indent=2, ensure_ascii=False), encoding="utf-8")
+    changed_files = [
+        f.strip() for f in run_git(work_dir, "diff", "--name-only").stdout.splitlines() if f.strip()
+    ]
+    lines_added = sum(
+        1 for ln in diff.splitlines() if ln.startswith("+") and not ln.startswith("+++")
+    )
+    lines_removed = sum(
+        1 for ln in diff.splitlines() if ln.startswith("-") and not ln.startswith("---")
+    )
+
+    final_log = stats["last_full_build_log"]
+    (run_dir / "final_build.log").write_text(final_log, encoding="utf-8")
+    (run_dir / "final.diff").write_text(diff, encoding="utf-8")
+    (run_dir / "transcript.json").write_text(
+        json.dumps(transcript, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    works_now = status in {"already_passes", "repaired"}
+    final_error = "" if works_now else extract_first_error(final_log)
+    final_error_count = 0 if works_now else count_errors(final_log)
 
     summary = {
+        "trial_id": trial_id,
         "run_id": run_id,
+        "started_at_utc": started_utc,
+        "finished_at_utc": datetime.now(timezone.utc).isoformat(),
         "driver": driver_name,
         "kernel": kernel_version,
         "model": model,
         "status": status,
+        "compiles_at_end": works_now,
         "iterations": iterations,
         "duration_sec": round(duration, 2),
-        "total_tokens": total_tokens,
+        "prompt_tokens": prompt_tokens,
+        "completion_tokens": completion_tokens,
+        "total_tokens": prompt_tokens + completion_tokens,
+        "build_attempts": stats["builds"],
+        "edit_attempts": stats["edits"],
+        "reset_attempts": stats["resets"],
+        "changed_files": changed_files,
+        "lines_added": lines_added,
+        "lines_removed": lines_removed,
+        "built_modules": stats["built_modules"],
+        "initial_error_count": initial_error_count,
+        "initial_first_error": initial_error,
+        "final_error_count": final_error_count,
+        "final_first_error": final_error,
+        "agent_explanation": agent_notes[:1500],
         "source_dir": str(src_dir),
         "work_dir": str(work_dir),
         "kernel_dir": str(kernel_dir),
-        "diff_path": str(res_dir / "final.diff"),
+        "run_dir": str(run_dir),
+        "diff_path": str(run_dir / "final.diff"),
     }
-    (res_dir / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
+    (run_dir / "summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     return summary
 
 
 # ------------------------------------------------------------
-# Сводная таблица по всем драйверам и ядрам + точка входа CLI
+# Сохранение матричного отчёта и общего журнала прогресса всех Trial-ов
 # ------------------------------------------------------------
 
-def save_matrix_report(drivers, kernels, results_grid, all_runs):
-    batch_id = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    out_dir = PROJECT_ROOT / "results" / f"batch_{batch_id}"
-    out_dir.mkdir(parents=True, exist_ok=True)
+def compute_trial_metrics(trial_config, driver_labels, kernel_labels, all_runs):
+    total_pairs = len(all_runs)
+    already_ok = sum(1 for r in all_runs if r["status"] == "already_passes")
+    broken_at_start = total_pairs - already_ok
+    repaired = sum(1 for r in all_runs if r["status"] == "repaired")
+    still_failing = broken_at_start - repaired
 
-    # Печатаем понятную таблицу в консоль
+    # Главная метрика прогресса: какой % реально сломанных драйверов агент смог починить!
+    repair_rate = round((repaired / broken_at_start) * 100.0, 2) if broken_at_start > 0 else 0.0
+    pass_rate_after = round(((already_ok + repaired) / total_pairs) * 100.0, 2) if total_pairs > 0 else 0.0
+
+    repaired_iters = [r["iterations"] for r in all_runs if r["status"] == "repaired"]
+    avg_iters = round(sum(repaired_iters) / len(repaired_iters), 2) if repaired_iters else 0.0
+
+    return {
+        "trial_id": trial_config["trial_id"],
+        "started_at_utc": trial_config["started_at_utc"],
+        "updated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "tag": trial_config["tag"],
+        "note": trial_config["note"],
+        "git_commit": trial_config["git_commit"],
+        "model": trial_config["model"],
+        "num_ctx": trial_config["num_ctx"],
+        "max_iterations": trial_config["max_iterations"],
+        "drivers_count": len(driver_labels),
+        "kernels_count": len(kernel_labels),
+        "total_pairs": total_pairs,
+        "already_passing": already_ok,
+        "broken_at_start": broken_at_start,
+        "repaired_by_agent": repaired,
+        "still_failing": still_failing,
+        "repair_rate_pct": repair_rate,
+        "overall_working_pct": pass_rate_after,
+        "avg_iterations_when_repaired": avg_iters,
+        "total_tokens": sum(r["total_tokens"] for r in all_runs),
+        "total_duration_sec": round(sum(r["duration_sec"] for r in all_runs), 2),
+    }
+
+
+def write_trial_files(trial_dir, trial_config, drivers, kernels, results_grid, all_runs):
+    """
+    Вызывается после КАЖДОГО драйвера: обновляет matrix.csv, runs_detailed.csv
+    и trial_summary.json внутри папки текущего trial_NNN.
+    Даже если сервер прервётся посередине ночи, все готовые результаты уже сохранены!
+    """
+    metrics = compute_trial_metrics(trial_config, drivers, kernels, all_runs)
+
+    # 1. Матрица Драйвер × Ядро
+    matrix_rows = [["driver", *kernels]]
+    for d in drivers:
+        row = [d]
+        for k in kernels:
+            r = results_grid.get((d, k))
+            if not r:
+                row.append("-")
+            elif r["status"] == "already_passes":
+                row.append("OK (baseline)")
+            elif r["status"] == "repaired":
+                row.append(f"FIXED ({r['iterations']} it)")
+            else:
+                row.append(f"FAIL ({r['status']})")
+        matrix_rows.append(row)
+
+    with (trial_dir / "matrix.csv").open("w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(matrix_rows)
+
+    # 2. Подробная плоская таблица по каждому запуску (удобно фильтровать в Excel / pandas)
+    detail_fields = [
+        "driver", "kernel", "status", "compiles_at_end", "iterations",
+        "build_attempts", "edit_attempts", "reset_attempts",
+        "lines_added", "lines_removed", "duration_sec", "total_tokens",
+        "initial_error_count", "initial_first_error",
+        "final_error_count", "final_first_error", "diff_path",
+    ]
+    with (trial_dir / "runs_detailed.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=detail_fields, extrasaction="ignore")
+        writer.writeheader()
+        for r in all_runs:
+            writer.writerow(r)
+
+    # 3. Полный JSON со сводкой и всеми запусками
+    payload = {
+        "metrics": metrics,
+        "config": trial_config,
+        "runs": all_runs,
+    }
+    (trial_dir / "trial_summary.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return metrics
+
+
+def append_to_global_history(metrics, trial_dir):
+    """
+    Добавляет строку в общий журнал `results/trials_history.csv` и `trials_history.jsonl`.
+    Этот файл ТОЛЬКО дописывается в конец (append-only) — по нему видно весь прогресс проекта!
+    """
+    HISTORY_CSV.parent.mkdir(parents=True, exist_ok=True)
+    record = dict(metrics)
+    record["trial_dir"] = str(trial_dir)
+
+    columns = [
+        "trial_id", "started_at_utc", "tag", "git_commit", "model",
+        "drivers_count", "kernels_count", "total_pairs",
+        "already_passing", "broken_at_start", "repaired_by_agent", "still_failing",
+        "repair_rate_pct", "overall_working_pct", "avg_iterations_when_repaired",
+        "total_tokens", "total_duration_sec", "note", "trial_dir",
+    ]
+    file_exists = HISTORY_CSV.is_file()
+    with HISTORY_CSV.open("a", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
+        if not file_exists:
+            writer.writeheader()
+        writer.writerow(record)
+
+    with HISTORY_JSONL.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def print_trial_summary_table(trial_dir, drivers, kernels, results_grid, metrics):
     col_w = 18
     drv_w = max([len(d) for d in drivers] + [16]) + 2
     header = "Driver".ljust(drv_w) + "| " + " | ".join(k.ljust(col_w) for k in kernels)
+
     print("\n" + "=" * len(header))
+    print(f"TRIAL: {metrics['trial_id']}  (model: {metrics['model']}, commit: {metrics['git_commit']})")
+    print("=" * len(header))
     print(header)
     print("-" * len(header))
 
-    csv_rows = [["driver", *kernels]]
     for d in drivers:
         cells = []
         for k in kernels:
@@ -634,29 +949,64 @@ def save_matrix_report(drivers, kernels, results_grid, all_runs):
             if not r:
                 cell = "-"
             elif r["status"] == "already_passes":
-                cell = "OK (no fix needed)"
+                cell = "OK (baseline)"
             elif r["status"] == "repaired":
                 cell = f"FIXED ({r['iterations']} it)"
             else:
                 cell = "FAIL"
             cells.append(cell)
         print(d.ljust(drv_w) + "| " + " | ".join(c.ljust(col_w) for c in cells))
-        csv_rows.append([d, *cells])
 
+    print("-" * len(header))
+    print(
+        f"Всего пар: {metrics['total_pairs']} | "
+        f"Уже собирались: {metrics['already_passing']} | "
+        f"Были сломаны: {metrics['broken_at_start']} | "
+        f"Починено агентом: {metrics['repaired_by_agent']} ({metrics['repair_rate_pct']}%) | "
+        f"Остались сломаны: {metrics['still_failing']}"
+    )
+    print(f"Папка этого эксперимента : {trial_dir}")
+    print(f"Общий журнал прогресса   : {HISTORY_CSV}")
     print("=" * len(header))
 
-    with (out_dir / "matrix.csv").open("w", newline="", encoding="utf-8") as f:
-        csv.writer(f).writerows(csv_rows)
-    (out_dir / "runs.json").write_text(json.dumps(all_runs, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Отчёт сохранён: {out_dir / 'matrix.csv'} и {out_dir / 'runs.json'}")
 
+def show_history():
+    """Печатает таблицу всех прошлых экспериментов из results/trials_history.csv."""
+    if not HISTORY_CSV.is_file():
+        print("Журнал экспериментов пока пуст (results/trials_history.csv ещё не создан).")
+        return
+
+    with HISTORY_CSV.open("r", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+
+    print(f"\n{'Trial ID':<38} {'Model':<20} {'Pairs':<6} {'Broken':<7} {'Fixed':<6} {'Repair%':<8} {'AvgIt':<6} {'Note'}")
+    print("-" * 115)
+    for r in rows:
+        print(
+            f"{r['trial_id'][:37]:<38} "
+            f"{r['model'][:19]:<20} "
+            f"{r['total_pairs']:<6} "
+            f"{r['broken_at_start']:<7} "
+            f"{r['repaired_by_agent']:<6} "
+            f"{(r['repair_rate_pct'] + '%'):<8} "
+            f"{r['avg_iterations_when_repaired']:<6} "
+            f"{r.get('note', '')}"
+        )
+
+
+# ------------------------------------------------------------
+# Точка входа CLI
+# ------------------------------------------------------------
 
 def main():
     parser = argparse.ArgumentParser(description="Simple Baseline Linux Driver Repair Agent")
+    parser.add_argument("--history", action="store_true", help="Показать таблицу прогресса всех прошлых экспериментов")
     parser.add_argument("--driver", type=Path, help="Папка одного драйвера")
     parser.add_argument("--drivers-dir", type=Path, help="Папка со множеством драйверов (например ./drivers)")
     parser.add_argument("--kernel", type=Path, help="Папка одного ядра Linux")
     parser.add_argument("--kernels-dir", type=Path, help="Папка с несколькими ядрами Linux (например ./kernels)")
+    parser.add_argument("--tag", default="baseline", help="Короткая метка эксперимента для имени папки (например baseline_v1)")
+    parser.add_argument("--note", default="", help="Комментарий к эксперименту (запишется в журнал прогресса)")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"Модель (по умолчанию {DEFAULT_MODEL})")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="URL Ollama / OpenAI API")
     parser.add_argument("--api-key", default="ollama", help="API ключ")
@@ -664,14 +1014,16 @@ def main():
     parser.add_argument("--max-iterations", type=int, default=DEFAULT_MAX_ITERATIONS, help="Лимит шагов агента")
     args = parser.parse_args()
 
-    # Собираем список драйверов
+    if args.history:
+        show_history()
+        return
+
     drivers = []
     if args.driver:
         drivers.append(args.driver.resolve())
     if args.drivers_dir:
         drivers.extend(collect_driver_dirs(args.drivers_dir.resolve()))
 
-    # Собираем список ядер
     kernels = []
     if args.kernel:
         kernels.append(args.kernel.resolve())
@@ -682,47 +1034,77 @@ def main():
 
     if not drivers or not kernels:
         parser.print_help()
-        print("\nПример запуска на одном драйвере:")
-        print("  python3 agent.py --driver ./drivers/v4l2loopback/v0.12.7 --kernel ./kernels/linux-6.12")
-        print("\nПример запуска на куче драйверов и всех ядрах:")
-        print("  python3 dataset/download_manager.py --top 20 --versions 1 --strategy older")
-        print("  python3 agent.py --drivers-dir ./drivers --kernels-dir ./kernels")
+        print("\nПосмотреть историю всех прошлых экспериментов:")
+        print("  python3 agent.py --history")
+        print("\nЗапуск эксперимента с меткой и заметкой для журнала прогресса:")
+        print("  python3 dataset/download_manager.py --top 20 --versions 1 --older")
+        print('  python3 agent.py --drivers-dir ./drivers --kernels-dir ./kernels --tag baseline_v1 --note "Qwen 14B console errors only"')
         sys.exit(1)
+
+    valid_drivers = [d for d in drivers if d.is_dir()]
+    valid_kernels = [k for k in kernels if (k / "Makefile").is_file()]
+    if not valid_drivers or not valid_kernels:
+        print("Error: Не найдено валидных папок драйверов или ядер.")
+        sys.exit(1)
+
+    trial_id, trial_dir, trial_config = create_trial_directory(
+        tag=args.tag,
+        model=args.model,
+        note=args.note,
+        drivers=valid_drivers,
+        kernels=valid_kernels,
+        max_iterations=args.max_iterations,
+        num_ctx=args.num_ctx,
+    )
+    print(f"[*] Создан новый эксперимент: {trial_id}")
+    print(f"[*] Все детали сохраняются в : {trial_dir}")
 
     client = OpenAI(base_url=args.base_url, api_key=args.api_key)
     is_ollama = ("11434" in args.base_url) or (args.api_key == "ollama")
 
     driver_labels = []
-    kernel_labels = [f"linux-{get_kernel_version(k)}" for k in kernels]
+    kernel_labels = [f"linux-{get_kernel_version(k)}" for k in valid_kernels]
     grid = {}
     all_runs = []
+    metrics = None
 
-    for d_dir in drivers:
-        if not d_dir.is_dir():
-            print(f"[Пропуск] Папка драйвера не найдена: {d_dir}")
-            continue
-        d_label = get_driver_label(d_dir)
-        driver_labels.append(d_label)
+    try:
+        for d_dir in valid_drivers:
+            d_label = get_driver_label(d_dir)
+            if d_label in driver_labels:
+                d_label = f"{d_label}_{len(driver_labels) + 1}"
+            driver_labels.append(d_label)
 
-        for k_dir, k_label in zip(kernels, kernel_labels):
-            if not (k_dir / "Makefile").is_file():
-                print(f"[Пропуск] Некорректная папка ядра: {k_dir}")
-                continue
+            for k_dir, k_label in zip(valid_kernels, kernel_labels):
+                summary = run_agent_on_driver(
+                    client=client,
+                    model=args.model,
+                    trial_id=trial_id,
+                    trial_dir=trial_dir,
+                    src_driver_dir=d_dir,
+                    kernel_dir=k_dir,
+                    max_iterations=args.max_iterations,
+                    num_ctx=args.num_ctx,
+                    is_ollama=is_ollama,
+                )
+                grid[(d_label, k_label)] = summary
+                all_runs.append(summary)
 
-            summary = run_agent_on_driver(
-                client=client,
-                model=args.model,
-                src_driver_dir=d_dir,
-                kernel_dir=k_dir,
-                max_iterations=args.max_iterations,
-                num_ctx=args.num_ctx,
-                is_ollama=is_ollama,
+                # Сразу сохраняем прогресс на диск после каждого драйвера
+                metrics = write_trial_files(
+                    trial_dir, trial_config, driver_labels, kernel_labels, grid, all_runs
+                )
+    except KeyboardInterrupt:
+        print("\n[!] Прервано пользователем (Ctrl+C). Сохраняем уже выполненные запуски...")
+        if all_runs:
+            trial_config["note"] = (trial_config["note"] + " [INTERRUPTED]").strip()
+            metrics = write_trial_files(
+                trial_dir, trial_config, driver_labels, kernel_labels, grid, all_runs
             )
-            grid[(d_label, k_label)] = summary
-            all_runs.append(summary)
 
-    if len(all_runs) > 1:
-        save_matrix_report(driver_labels, kernel_labels, grid, all_runs)
+    if metrics:
+        append_to_global_history(metrics, trial_dir)
+        print_trial_summary_table(trial_dir, driver_labels, kernel_labels, grid, metrics)
 
 
 if __name__ == "__main__":
