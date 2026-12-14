@@ -15,10 +15,11 @@ from openai import OpenAI
 
 
 # Базовые настройки (локальная Ollama + Qwen 14B под 16 ГБ VRAM)
+# num_ctx=8192 целиком помещается в 16 ГБ VRAM (~11.5 ГБ) без медленного сброса слоёв на CPU.
 DEFAULT_MODEL = "qwen2.5-coder:14b"
 DEFAULT_BASE_URL = "http://localhost:11434/v1"
-DEFAULT_NUM_CTX = 16384
-DEFAULT_MAX_ITERATIONS = 20
+DEFAULT_NUM_CTX = 8192
+DEFAULT_MAX_ITERATIONS = 15
 BUILD_TIMEOUT = 180
 MAX_FILE_SIZE = 2_000_000
 
@@ -474,8 +475,9 @@ def parse_tool_calls(message, valid_names):
         if calls:
             return calls
 
+    # strict=False нужен, потому что Qwen иногда вставляет сырой символ табуляции \t внутрь JSON-строк
     content = message.content or ""
-    decoder = json.JSONDecoder()
+    decoder = json.JSONDecoder(strict=False)
     calls = []
     idx = 0
     while idx < len(content):
@@ -805,6 +807,9 @@ def save_run_details(
     (run_dir / "summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+    # Удаляем временную копию исходников из workspaces/, чтобы при прогоне 100 драйверов
+    # не забивать диск сервера сотнями копий (патч final.diff и все логи уже сохранены в run_dir).
+    shutil.rmtree(work_dir, ignore_errors=True)
     return summary
 
 
