@@ -195,6 +195,92 @@ def detect_kernel_version(kernel_dir: Path) -> str:
     return name[len("linux-"):] if name.startswith("linux-") else name
 
 
+def detect_kbuild_module_dir(driver_dir: Path) -> Path:
+    """
+    Автоматически находит подпапку внутри репозитория драйвера, где лежит
+    настоящий ядерный `Kbuild` / `Makefile` (с `obj-m`).
+
+    Зачем это нужно для реальных драйверов из AUR DKMS (`dataset/drivers.db`):
+    - У `v4l2loopback`, `it87`, `zenpower` модуль собирается прямо из корня `.`
+    - У `r8168`, `akvcam` ядерный Makefile лежит в `src/`
+    - У `evdi`, `tty0tty` ядерный Makefile лежит в `module/` (а корневой собирает userspace!)
+    - У `v4l2loopback-dc` (`droidcam`) — в `v4l2loopback/`
+    - У `lenovolegionlinux` — в `kernel_module/`
+    """
+    kbuild_obj_re = re.compile(r"^\s*obj-(?:m|\$\()", re.MULTILINE)
+    skip_dirs = {".git", "tests", "test", "examples", "example", "utils", "doc", "docs", "man", "library"}
+
+    # 1. Если в корне есть Kbuild или корневой Makefile содержит obj-m — собираем из корня
+    if (driver_dir / "Kbuild").is_file():
+        return driver_dir
+    root_mk = driver_dir / "Makefile"
+    if root_mk.is_file():
+        txt = root_mk.read_text(encoding="utf-8", errors="replace")
+        if kbuild_obj_re.search(txt):
+            return driver_dir
+
+    # 2. Проверяем подсказки в dkms.conf (BUILT_MODULE_LOCATION / MAKE[0])
+    dkms_files = [driver_dir / "dkms.conf", *sorted(driver_dir.glob("*/dkms.conf"))]
+    for dkms in dkms_files:
+        if not dkms.is_file():
+            continue
+        dtxt = dkms.read_text(encoding="utf-8", errors="replace")
+        for pat in (
+            r'BUILT_MODULE_LOCATION(?:\[\d+\])?\s*=\s*["\']?([A-Za-z0-9_./-]+)',
+            r'M=\$?\{?[A-Za-z0-9_]+\}?/([A-Za-z0-9_./-]+)',
+            r'make\s+-C\s+([A-Za-z0-9_./-]+)',
+        ):
+            for m in re.finditer(pat, dtxt):
+                rel_sub = m.group(1).strip().strip("/")
+                if not rel_sub or rel_sub.startswith("$"):
+                    continue
+                cand = (dkms.parent / rel_sub).resolve()
+                try:
+                    cand.relative_to(driver_dir.resolve())
+                except ValueError:
+                    continue
+                if cand.is_dir() and ((cand / "Makefile").is_file() or (cand / "Kbuild").is_file()):
+                    return cand
+
+    # 3. Ищем ближайшую подпапку с Kbuild или Makefile, содержащим `obj-m` / `obj-$(...)`
+    candidates: List[Tuple[int, Path]] = []
+    for mk in sorted(driver_dir.rglob("*")):
+        if not mk.is_file() or mk.name not in {"Kbuild", "Makefile"}:
+            continue
+        rel_parts = mk.relative_to(driver_dir).parts
+        if any(p.lower() in skip_dirs for p in rel_parts[:-1]):
+            continue
+        depth = len(rel_parts)
+        if mk.name == "Kbuild":
+            candidates.append((depth, mk.parent))
+        else:
+            txt = mk.read_text(encoding="utf-8", errors="replace")
+            if kbuild_obj_re.search(txt):
+                candidates.append((depth, mk.parent))
+
+    if candidates:
+        candidates.sort(key=lambda item: item[0])
+        return candidates[0][1]
+
+    return driver_dir
+
+
+def format_driver_display_name(driver_dir: Path) -> str:
+    """
+    Формирует понятное имя драйвера для логов и сводной матрицы.
+    Если драйвер скачан через `download_manager.py` в `drivers/v4l2loopback/v0.12.7`,
+    возвращает `v4l2loopback@v0.12.7` вместо просто `v0.12.7`.
+    """
+    generic_parents = {
+        "drivers", "downloads", "driver_pool", "experiments",
+        "independent", "cumulative", "workspaces",
+    }
+    parent_name = driver_dir.parent.name
+    if parent_name and parent_name.lower() not in generic_parents and not parent_name.startswith("."):
+        return f"{parent_name}@{driver_dir.name}"
+    return driver_dir.name
+
+
 def is_build_artifact(path: Path) -> bool:
     """Проверяет, является ли файл временным артефактом сборки Kbuild."""
     name = path.name
@@ -732,15 +818,18 @@ class DriverRepairToolbox:
                 except OSError:
                     pass
 
+        module_dir = detect_kbuild_module_dir(self.ctx.driver_dir)
         command = [
             "make",
             f"-j{max(1, self.ctx.make_jobs)}",
             "-C", str(self.ctx.kernel_dir),
-            f"M={self.ctx.driver_dir}",
+            f"M={module_dir}",
             "modules",
         ]
 
         print(f"\n  [СБОРКА #{self.ctx.build_attempt}] Ядро: Linux {self.ctx.kernel_version}")
+        if module_dir != self.ctx.driver_dir:
+            print(f"  [СБОРКА #{self.ctx.build_attempt}] Найдена подпапка модуля Kbuild: {module_dir.relative_to(self.ctx.driver_dir)}")
         print(f"  [СБОРКА #{self.ctx.build_attempt}] Команда: {' '.join(command)}")
 
         started = time.time()
@@ -1697,10 +1786,35 @@ def _finalize_run(
 # ==============================================================================
 
 def discover_subdirectories(parent_dir: Path) -> List[Path]:
-    """Находит все подпапки первого уровня (например, все драйверы в `drivers/` или ядра в `kernels/`)."""
+    """Находит все подпапки первого уровня (например, все ядра в `kernels/`)."""
     if not parent_dir.is_dir():
         raise RuntimeError(f"Директория не найдена: {parent_dir}")
     return sorted(p for p in parent_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
+
+
+def discover_driver_targets(parent_dir: Path) -> List[Path]:
+    """
+    Умно находит папки драйверов внутри `parent_dir`.
+    Поддерживает ОБА формата раскладки:
+    1) Плоский (`drivers/r8168`, `drivers/v4l2loopback`) — когда драйвер лежит сразу в подпапке.
+    2) Двухуровневый из `dataset/download_manager.py` (`drivers/v4l2loopback/v0.12.7`,
+       `drivers/v4l2loopback/v0.15.4`) — когда папка драйвера содержит только подпапки версий!
+    """
+    if not parent_dir.is_dir():
+        raise RuntimeError(f"Директория драйверов не найдена: {parent_dir}")
+
+    targets: List[Path] = []
+    for child in sorted(parent_dir.iterdir()):
+        if not child.is_dir() or child.name.startswith("."):
+            continue
+        has_root_files = any(item.is_file() for item in child.iterdir())
+        subdirs = sorted(item for item in child.iterdir() if item.is_dir() and not item.name.startswith("."))
+        # Если в папке `drivers/<name>` нет файлов в корне, а внутри лежат подпапки версий — разворачиваем их
+        if not has_root_files and subdirs:
+            targets.extend(subdirs)
+        else:
+            targets.append(child)
+    return targets
 
 
 def format_cell_status(summary: Optional[Dict[str, Any]]) -> str:
@@ -1890,7 +2004,9 @@ def run_batch_matrix(
 
     for ddir in driver_dirs:
         ddir = ddir.resolve()
-        dname = ddir.name
+        dname = format_driver_display_name(ddir)
+        if dname in driver_names:
+            dname = f"{dname}_{len(driver_names) + 1}"
         driver_names.append(dname)
 
         drv_ok, drv_reason = validate_driver_dir(ddir)
@@ -1987,10 +2103,19 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         ),
     )
 
-    # Выбор драйверов
+    # Выбор драйверов на диске
     parser.add_argument("--driver", type=Path, help="Путь к папке одного драйвера")
     parser.add_argument("--drivers", type=Path, nargs="+", help="Список путей к нескольким драйверам")
-    parser.add_argument("--drivers-dir", type=Path, help="Папка, внутри которой лежат подпапки с драйверами")
+    parser.add_argument("--drivers-dir", type=Path, help="Папка с драйверами (поддерживает и drivers/<name>, и drivers/<name>/<ver>)")
+
+    # Автоматическая загрузка драйверов напрямую из базы AUR DKMS (dataset/drivers.db)
+    parser.add_argument("--from-db", action="store_true", help="Автоматически скачать драйверы из базы dataset/drivers.db (100 драйверов AUR DKMS) и запустить ремонт")
+    parser.add_argument("--db-drivers", type=str, nargs="+", help="Имена драйверов из базы dataset/drivers.db (например: v4l2loopback r8168 it87)")
+    parser.add_argument("--top-drivers", type=int, help="Взять топ-N самых популярных драйверов из dataset/drivers.db")
+    parser.add_argument("--subsystem", type=str, help="Фильтр подсистемы из базы (например: 'Wireless', 'Media', 'HWMON', 'Input')")
+    parser.add_argument("--versions-per-driver", type=int, default=1, help="Сколько версий брать на каждый драйвер из базы (по умолчанию: 1)")
+    parser.add_argument("--version-strategy", choices=["latest", "older", "spread"], default="latest", help="Стратегия выбора версий из базы: latest (свежие), older (старые — чаще ломаются на новых ядрах!), spread (срез истории)")
+    parser.add_argument("--exclude-drivers", type=str, nargs="*", default=[], help="Исключить драйверы по имени (например: nvidia-open-beta vmware-host-modules)")
 
     # Выбор ядер Linux
     parser.add_argument("--kernel", type=Path, help="Путь к папке одного подготовленного дерева ядра Linux")
@@ -2082,10 +2207,29 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parse_args(argv)
     project_root = args.project_root.expanduser().resolve()
 
-    # Собираем список драйверов из аргументов или переменных окружения
+    # Собираем список драйверов: сначала из базы AUR DKMS (если включён --from-db), затем с диска
     driver_list: List[Path] = []
+    use_db = bool(args.from_db or args.db_drivers or args.top_drivers or args.subsystem)
+    if use_db:
+        from dataset.download_manager import DEFAULT_DB_PATH, ensure_drivers_downloaded
+
+        db_path = project_root / "dataset" / "drivers.db"
+        if not db_path.is_file():
+            db_path = DEFAULT_DB_PATH
+        downloaded = ensure_drivers_downloaded(
+            db_path=db_path,
+            output_root=project_root / "drivers",
+            driver_names=args.db_drivers,
+            subsystem=args.subsystem,
+            top_n=args.top_drivers,
+            versions_per_driver=args.versions_per_driver,
+            strategy=args.version_strategy,
+            exclude_drivers=args.exclude_drivers,
+        )
+        driver_list.extend(p.resolve() for p in downloaded)
+
     if args.drivers_dir:
-        driver_list.extend(discover_subdirectories(args.drivers_dir.expanduser().resolve()))
+        driver_list.extend(discover_driver_targets(args.drivers_dir.expanduser().resolve()))
     if args.drivers:
         driver_list.extend(p.expanduser().resolve() for p in args.drivers)
     if args.driver:
@@ -2126,8 +2270,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     client = OpenAI(base_url=args.base_url, api_key=args.api_key)
     is_ollama = ("11434" in args.base_url) or (args.api_key.lower() == "ollama")
 
-    # Режим 1: Матричный пакетный прогон (несколько драйверов ИЛИ несколько ядер)
-    is_batch = (len(driver_list) > 1) or (len(kernel_list) > 1) or bool(args.drivers_dir) or bool(args.kernels_dir)
+    # Режим 1: Матричный пакетный прогон (несколько драйверов/ядер или запуск из базы --from-db)
+    is_batch = (len(driver_list) > 1) or (len(kernel_list) > 1) or bool(args.drivers_dir) or bool(args.kernels_dir) or use_db
     if is_batch:
         run_batch_matrix(
             client=client,
