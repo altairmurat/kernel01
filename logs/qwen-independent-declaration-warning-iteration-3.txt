@@ -1,0 +1,21 @@
+```diff
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index 1234567..89abcde 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -123,10 +123,11 @@ static int v4l2loopback_mmap(struct file *filp, struc[5D[K
+struct vm_area_struct *vma)
+         default:
+                 if (offset >= dev->image_size) {
+                         dprintk("mmap() attempt to map beyond all buffers\[8D[K
+buffers\n");
+-                        result = -EINVAL;
++                        result = -EINVAL;
+                         goto exit_mmap_unlock;
+                 }
++                u32 index = offset / dev->buffer_size;
+                 buffer = &dev->buffers[index];
+                 addr = dev->image + offset;
+                 break;
+```
+

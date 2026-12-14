@@ -1,0 +1,178 @@
+TARGET: Linux 6.1.0
+COMMAND: make -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILD TIME: 0.55 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+[STDERR]
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c: In function ‘v4l2_loopback_mmap’:
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2302:21: error: invalid storage class for function ‘v4l2_loopback_poll’
+ 2302 | static unsigned int v4l2_loopback_poll(struct file *file,
+      |                     ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2302:1: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+ 2302 | static unsigned int v4l2_loopback_poll(struct file *file,
+      | ^~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2348:12: error: invalid storage class for function ‘v4l2_loopback_open’
+ 2348 | static int v4l2_loopback_open(struct file *file)
+      |            ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2375:12: error: invalid storage class for function ‘v4l2_loopback_close’
+ 2375 | static int v4l2_loopback_close(struct file *file)
+      |            ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2426:12: error: invalid storage class for function ‘start_fileio’
+ 2426 | static int start_fileio(struct file *file, void *fh, enum v4l2_buf_type type)
+      |            ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2459:16: error: invalid storage class for function ‘v4l2_loopback_read’
+ 2459 | static ssize_t v4l2_loopback_read(struct file *file, char __user *buf,
+      |                ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2498:16: error: invalid storage class for function ‘v4l2_loopback_write’
+ 2498 | static ssize_t v4l2_loopback_write(struct file *file, const char __user *buf,
+      |                ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2546:13: error: invalid storage class for function ‘free_buffers’
+ 2546 | static void free_buffers(struct v4l2_loopback_device *dev)
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2563:13: error: invalid storage class for function ‘free_timeout_buffer’
+ 2563 | static void free_timeout_buffer(struct v4l2_loopback_device *dev)
+      |             ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2582:12: error: invalid storage class for function ‘allocate_buffers’
+ 2582 | static int allocate_buffers(struct v4l2_loopback_device *dev,
+      |            ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2625:12: error: invalid storage class for function ‘allocate_timeout_buffer’
+ 2625 | static int allocate_timeout_buffer(struct v4l2_loopback_device *dev)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2652:13: error: invalid storage class for function ‘init_buffers’
+ 2652 | static void init_buffers(struct v4l2_loopback_device *dev, u32 bytes_used,
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2678:13: error: invalid storage class for function ‘init_vdev’
+ 2678 | static void init_vdev(struct video_device *vdev, int nr)
+      |             ^~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2703:13: error: invalid storage class for function ‘init_capture_param’
+ 2703 | static void init_capture_param(struct v4l2_captureparm *capture_param)
+      |             ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2713:13: error: invalid storage class for function ‘check_timers’
+ 2713 | static void check_timers(struct v4l2_loopback_device *dev)
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2725:13: error: invalid storage class for function ‘sustain_timer_clb’
+ 2725 | static void sustain_timer_clb(struct timer_list *t)
+      |             ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2751:13: error: invalid storage class for function ‘timeout_timer_clb’
+ 2751 | static void timeout_timer_clb(struct timer_list *t)
+      |             ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2777:12: error: invalid storage class for function ‘v4l2_loopback_add’
+ 2777 | static int v4l2_loopback_add(struct v4l2_loopback_config *conf, int *ret_nr)
+      |            ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3021:13: error: invalid storage class for function ‘v4l2_loopback_remove’
+ 3021 | static void v4l2_loopback_remove(struct v4l2_loopback_device *dev)
+      |             ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3037:13: error: invalid storage class for function ‘v4l2loopback_control_ioctl’
+ 3037 | static long v4l2loopback_control_ioctl(struct file *file, unsigned int cmd,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3160:27: error: initializer element is not constant
+ 3160 |         .unlocked_ioctl = v4l2loopback_control_ioctl,
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3160:27: note: (near initialization for ‘v4l2loopback_ctl_fops.unlocked_ioctl’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3161:27: error: initializer element is not constant
+ 3161 |         .compat_ioctl   = v4l2loopback_control_ioctl,
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3161:27: note: (near initialization for ‘v4l2loopback_ctl_fops.compat_ioctl’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3177:27: error: initializer element is not constant
+ 3177 |         .open           = v4l2_loopback_open,
+      |                           ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3177:27: note: (near initialization for ‘v4l2_loopback_fops.open’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3178:27: error: initializer element is not constant
+ 3178 |         .release        = v4l2_loopback_close,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3178:27: note: (near initialization for ‘v4l2_loopback_fops.release’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3179:27: error: initializer element is not constant
+ 3179 |         .read           = v4l2_loopback_read,
+      |                           ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3179:27: note: (near initialization for ‘v4l2_loopback_fops.read’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3180:27: error: initializer element is not constant
+ 3180 |         .write          = v4l2_loopback_write,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3180:27: note: (near initialization for ‘v4l2_loopback_fops.write’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3181:27: error: initializer element is not constant
+ 3181 |         .poll           = v4l2_loopback_poll,
+      |                           ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3181:27: note: (near initialization for ‘v4l2_loopback_fops.poll’)
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3242:12: error: invalid storage class for function ‘free_device_cb’
+ 3242 | static int free_device_cb(int id, void *ptr, void *data)
+      |            ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3248:13: error: invalid storage class for function ‘free_devices’
+ 3248 | static void free_devices(void)
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3254:19: error: invalid storage class for function ‘v4l2loopback_init_module’
+ 3254 | static int __init v4l2loopback_init_module(void)
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3362:13: error: invalid storage class for function ‘v4l2loopback_cleanup_module’
+ 3362 | static void v4l2loopback_cleanup_module(void)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:20:
+./include/linux/module.h:130:49: error: invalid storage class for function ‘__inittest’
+  130 |         static inline initcall_t __maybe_unused __inittest(void)                \
+      |                                                 ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3374:1: note: in expansion of macro ‘module_init’
+ 3374 | module_init(v4l2loopback_init_module);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3374:1: error: ‘alias’ attribute ignored [-Werror=attributes]
+In file included from /home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:20:
+./include/linux/module.h:138:49: error: invalid storage class for function ‘__exittest’
+  138 |         static inline exitcall_t __maybe_unused __exittest(void)                \
+      |                                                 ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3375:1: note: in expansion of macro ‘module_exit’
+ 3375 | module_exit(v4l2loopback_cleanup_module);
+      | ^~~~~~~~~~~
+./include/linux/module.h:138:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  138 |         static inline exitcall_t __maybe_unused __exittest(void)                \
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3375:1: note: in expansion of macro ‘module_exit’
+ 3375 | module_exit(v4l2loopback_cleanup_module);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3375:1: error: ‘alias’ attribute ignored [-Werror=attributes]
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3375:1: error: expected declaration or statement at end of input
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3187:36: error: unused variable ‘v4l2_loopback_ioctl_ops’ [-Werror=unused-variable]
+ 3187 | static const struct v4l2_ioctl_ops v4l2_loopback_ioctl_ops = {
+      |                                    ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:3174:42: error: unused variable ‘v4l2_loopback_fops’ [-Werror=unused-variable]
+ 3174 | static const struct v4l2_file_operations v4l2_loopback_fops = {
+      |                                          ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c: At top level:
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:885:12: error: ‘allocate_buffers’ used but never defined [-Werror]
+  885 | static int allocate_buffers(struct v4l2_loopback_device *dev,
+      |            ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:887:13: error: ‘init_buffers’ used but never defined [-Werror]
+  887 | static void init_buffers(struct v4l2_loopback_device *dev, u32 bytes_used,
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:889:13: error: ‘free_buffers’ used but never defined [-Werror]
+  889 | static void free_buffers(struct v4l2_loopback_device *dev);
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:890:12: error: ‘allocate_timeout_buffer’ used but never defined [-Werror]
+  890 | static int allocate_timeout_buffer(struct v4l2_loopback_device *dev);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:891:13: error: ‘free_timeout_buffer’ declared ‘static’ but never defined [-Werror=unused-function]
+  891 | static void free_timeout_buffer(struct v4l2_loopback_device *dev);
+      |             ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:892:13: error: ‘check_timers’ used but never defined [-Werror]
+  892 | static void check_timers(struct v4l2_loopback_device *dev);
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2713:13: error: ‘check_timers’ defined but not used [-Werror=unused-function]
+ 2713 | static void check_timers(struct v4l2_loopback_device *dev)
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2652:13: error: ‘init_buffers’ defined but not used [-Werror=unused-function]
+ 2652 | static void init_buffers(struct v4l2_loopback_device *dev, u32 bytes_used,
+      |             ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2625:12: error: ‘allocate_timeout_buffer’ defined but not used [-Werror=unused-function]
+ 2625 | static int allocate_timeout_buffer(struct v4l2_loopback_device *dev)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2582:12: error: ‘allocate_buffers’ defined but not used [-Werror=unused-function]
+ 2582 | static int allocate_buffers(struct v4l2_loopback_device *dev,
+      |            ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.c:2226:12: error: ‘v4l2_loopback_mmap’ defined but not used [-Werror=unused-function]
+ 2226 | static int v4l2_loopback_mmap(struct file *file, struct vm_area_struct *vma)
+      |            ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/experiments/independent/declaration-warning/v4l2loopback.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/experiments/independent/declaration-warning] Error 2

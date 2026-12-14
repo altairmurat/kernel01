@@ -1,0 +1,19 @@
+Experiment: independent repair of v4l2loopback v0.12.7
+Target incompatibility: strlcpy unavailable in Linux 6.12 headers
+Original commit: 1ecf810f0d687b647caa3050ae30cf51b5902afd
+
+Agent: qwen2.5-coder:14b
+Model digest: 9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849
+Repair interactions: 2
+Final changes: 4 strlcpy() calls replaced with strscpy()
+
+Final clean-build results:
+Linux 6.1.0: PASS, 0.74 s
+Linux 6.6.0: PASS, 0.84 s
+Linux 6.12.0: PASS, 0.99 s
+
+Important methodology note:
+The agent's proposed unified diffs contained inaccurate context.
+Only source-verified replacement lines were applied.
+Patch application therefore involved human verification.
+Build validation only; runtime behavior not tested.

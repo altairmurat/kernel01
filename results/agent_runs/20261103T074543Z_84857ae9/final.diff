@@ -1,0 +1,18 @@
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index af9ec3e..dd7abe9 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -2272,10 +2272,12 @@ static int v4l2_loopback_mmap(struct file *file, struct vm_area_struct *vma)
+ 			result = -EINVAL;
+ 			goto exit_mmap_unlock;
+ 		}
+-		u32 index = offset / dev->buffer_size;
++		{
++		
+ 		buffer = &dev->buffers[index];
+ 		addr = dev->image + offset;
+ 		break;
++}
+ 	}
+ 
+ 	while (size > 0) {

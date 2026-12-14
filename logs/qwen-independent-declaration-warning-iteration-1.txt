@@ -1,0 +1,33 @@
+Explanation:
+The error occurs because the code declares a variable `u32 index` after exe[3D[K
+executable code within the `default` case of a `switch` statement. In C90, [K
+which is the default language standard used by older versions of the Linux [K
+kernel, mixing declarations and code is not allowed.
+
+Proposed solution:
+Move the declaration of `u32 index` to the beginning of the `default` case [K
+block, before any executable code.
+
+Unified diff:
+```diff
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index 1234567..89abcdef 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -2275,6 +2275,7 @@ static int v4l2loopback_mmap(struct file *file, struc[5D[K
+struct vm_area_struct *vma)
+        default:
+                if (offset >= dev->image_size) {
+                        dprintk("mmap() attempt to map beyond all buffers\n[9D[K
+buffers\n");
++                       u32 index = offset / dev->buffer_size;
+                        result = -EINVAL;
+                        goto exit_mmap_unlock;
+                }
+@@ -2281,7 +2282,6 @@ static int v4l2loopback_mmap(struct file *file, struc[5D[K
+struct vm_area_struct *vma)
+                buffer = &dev->buffers[index];
+                addr = dev->image + offset;
+                break;
+```
+

@@ -1,0 +1,26 @@
+grep: /etc/dkms/framework.conf: No such file or directory
+grep: /etc/dkms/framework.conf.d/*.conf: No such file or directory
+
+++++++ To sign the  module, you must set KBUILD_SIGN_KEY/KBUILD_SIGN_CERT to point to the signing key/certificate!
+++++++ For your convenience, we try to read these variables as 'mok_signing_key' resp. 'mok_certificate' from /etc/dkms/framework.conf /etc/dkms/framework.conf.d/*.conf
+
+++++++ If your certificate requires a password, pass it via the KBUILD_SIGN_PIN env-var!
+grep: /etc/dkms/framework.conf: No such file or directory
+grep: /etc/dkms/framework.conf.d/*.conf: No such file or directory
+++++++ E.g. using 'export KBUILD_SIGN_PIN; read -s -p "Passphrase for signing key : " KBUILD_SIGN_PIN; sudo --preserve-env=KBUILD_SIGN_PIN make sign'
+
+Building v4l2-loopback driver...
+make -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4 KCPPFLAGS="-DSNAPSHOT_VERSION='"0.15.4"'" modules
+make[1]: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.o
+  MODPOST /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/Module.symvers
+  CC [M]  /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.mod.o
+  LD [M]  /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko
+make[1]: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+make -C utils V4L2LOOPBACK_SNAPSHOT_VERSION=0.15.4
+make[1]: Entering directory '/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/utils'
+cc  -I.. -DSNAPSHOT_VERSION='"0.15.4"'  -c -o v4l2loopback-ctl.o v4l2loopback-ctl.c
+cc   v4l2loopback-ctl.o   -o v4l2loopback-ctl
+make[1]: Leaving directory '/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/utils'
+
+BUILD_TIME_SECONDS=1.16

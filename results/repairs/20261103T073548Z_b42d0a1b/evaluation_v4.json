@@ -1,0 +1,156 @@
+{
+  "run_id": "20261103T073548Z_b42d0a1b",
+  "diff": {
+    "lines_added": 2,
+    "lines_removed": 0,
+    "total_changed_lines": 2,
+    "net_line_change": 2,
+    "hunks": [
+      {
+        "operation": "insert",
+        "baseline_lines": [
+          2275,
+          2274
+        ],
+        "repaired_lines": [
+          2275,
+          2275
+        ],
+        "removed_lines": [],
+        "added_lines": [
+          "\t\t{"
+        ]
+      },
+      {
+        "operation": "insert",
+        "baseline_lines": [
+          2279,
+          2278
+        ],
+        "repaired_lines": [
+          2280,
+          2280
+        ],
+        "removed_lines": [],
+        "added_lines": [
+          "}"
+        ]
+      }
+    ]
+  },
+  "agent_activity": {
+    "source_edit_calls": 1,
+    "read_file_calls": 1,
+    "build_attempts": 2
+  },
+  "builds": [
+    {
+      "status": "FAIL",
+      "time_seconds": 1.33
+    },
+    {
+      "status": "PASS",
+      "time_seconds": 1.24
+    }
+  ],
+  "build_summary": {
+    "passed": 1,
+    "failed": 1,
+    "unknown": 0
+  },
+  "code_checks": {
+    "expression_presence": {
+      "status": "PASS",
+      "checks": {
+        "offset / dev->buffer_size": {
+          "in_baseline": true,
+          "in_repaired": true
+        },
+        "buffer = &dev->buffers[index];": {
+          "in_baseline": true,
+          "in_repaired": true
+        },
+        "addr = dev->image + offset;": {
+          "in_baseline": true,
+          "in_repaired": true
+        },
+        "goto exit_mmap_unlock;": {
+          "in_baseline": true,
+          "in_repaired": true
+        }
+      }
+    },
+    "bounds_and_local_block": {
+      "status": "PASS",
+      "description": "Expected bounds check and local block found."
+    },
+    "operation_order": {
+      "status": "PASS",
+      "positions": [
+        148,
+        189,
+        222,
+        252
+      ]
+    },
+    "formatting": {
+      "status": "REVIEW_REQUIRED",
+      "indentation_errors": 5,
+      "opening_indent": "'\\t\\t'",
+      "inner_lines": [
+        {
+          "line": 2276,
+          "actual_indent": "'\\t\\t'",
+          "expected_indent": "'\\t\\t\\t'",
+          "passed": false,
+          "code": "u32 index = offset / dev->buffer_size;"
+        },
+        {
+          "line": 2277,
+          "actual_indent": "'\\t\\t'",
+          "expected_indent": "'\\t\\t\\t'",
+          "passed": false,
+          "code": "buffer = &dev->buffers[index];"
+        },
+        {
+          "line": 2278,
+          "actual_indent": "'\\t\\t'",
+          "expected_indent": "'\\t\\t\\t'",
+          "passed": false,
+          "code": "addr = dev->image + offset;"
+        },
+        {
+          "line": 2279,
+          "actual_indent": "'\\t\\t'",
+          "expected_indent": "'\\t\\t\\t'",
+          "passed": false,
+          "code": "break;"
+        }
+      ],
+      "closing_brace": {
+        "line": 2280,
+        "actual_indent": "''",
+        "expected_indent": "'\\t\\t'",
+        "passed": false
+      },
+      "actual_block": "\t\t{\n\t\tu32 index = offset / dev->buffer_size;\n\t\tbuffer = &dev->buffers[index];\n\t\taddr = dev->image + offset;\n\t\tbreak;\n}"
+    }
+  },
+  "checkpatch": {
+    "status": "PASS",
+    "errors": 0,
+    "raw_warnings": 1,
+    "metadata_warnings": 1,
+    "effective_warnings": 0,
+    "checks": 0,
+    "output": "WARNING: Missing commit description - Add an appropriate one\n\ntotal: 0 errors, 1 warnings, 0 checks, 12 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\n/home/altair/kernel-agent-experiment/results/repairs/20261103T073548Z_b42d0a1b/repair.patch has style problems, please review.\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS."
+  },
+  "overall": {
+    "build_passed": true,
+    "structure_check": "PASS",
+    "operation_order_check": "PASS",
+    "formatting_check": "REVIEW_REQUIRED",
+    "runtime_tested": false,
+    "semantic_equivalence_proven": false
+  }
+}

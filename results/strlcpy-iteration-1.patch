@@ -1,0 +1,13 @@
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index 7e47a43..f02a03f 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -714,7 +714,7 @@ static int vidioc_querycap(struct file *file, void *priv,
+ 			->devicenr;
+ 	__u32 capabilities = V4L2_CAP_STREAMING | V4L2_CAP_READWRITE;
+ 
+-	strlcpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
++	strscpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
+ 	vidioc_fill_name(cap->card, sizeof(cap->card), devnr);
+ 	snprintf(cap->bus_info, sizeof(cap->bus_info),
+ 		 "platform:v4l2loopback-%03d", devnr);

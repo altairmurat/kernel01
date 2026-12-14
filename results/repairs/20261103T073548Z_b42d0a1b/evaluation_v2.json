@@ -1,0 +1,112 @@
+{
+  "run_id": "20261103T073548Z_b42d0a1b",
+  "diff": {
+    "lines_added": 2,
+    "lines_removed": 0,
+    "total_changed_lines": 2,
+    "net_line_change": 2,
+    "hunks": [
+      {
+        "operation": "insert",
+        "baseline_lines": [
+          2275,
+          2274
+        ],
+        "repaired_lines": [
+          2275,
+          2275
+        ],
+        "removed_lines": [],
+        "added_lines": [
+          "\t\t{"
+        ]
+      },
+      {
+        "operation": "insert",
+        "baseline_lines": [
+          2279,
+          2278
+        ],
+        "repaired_lines": [
+          2280,
+          2280
+        ],
+        "removed_lines": [],
+        "added_lines": [
+          "}"
+        ]
+      }
+    ]
+  },
+  "agent_activity": {
+    "source_edit_calls": 1,
+    "read_file_calls": 1,
+    "build_attempts": 2
+  },
+  "builds": [
+    {
+      "status": "FAIL",
+      "time_seconds": 1.33
+    },
+    {
+      "status": "PASS",
+      "time_seconds": 1.24
+    }
+  ],
+  "build_summary": {
+    "passed": 1,
+    "failed": 1,
+    "unknown": 0
+  },
+  "code_checks": {
+    "expression_presence_check": {
+      "status": "PASS",
+      "checks": {
+        "offset / dev->buffer_size": {
+          "in_baseline": true,
+          "in_repaired": true
+        },
+        "buffer = &dev->buffers[index];": {
+          "in_baseline": true,
+          "in_repaired": true
+        },
+        "addr = dev->image + offset;": {
+          "in_baseline": true,
+          "in_repaired": true
+        },
+        "goto exit_mmap_unlock;": {
+          "in_baseline": true,
+          "in_repaired": true
+        }
+      }
+    },
+    "expression_order_check": {
+      "status": "FAIL",
+      "positions": [
+        67358,
+        67387,
+        67420,
+        66702
+      ]
+    },
+    "repaired_structure_check": {
+      "status": "REVIEW_REQUIRED",
+      "description": "Expected structure not found; manual review required."
+    }
+  },
+  "checkpatch": {
+    "status": "REVIEW_REQUIRED",
+    "exit_code": 1,
+    "errors": 0,
+    "warnings": 1,
+    "checks": 0,
+    "output": "WARNING: Missing commit description - Add an appropriate one\n\ntotal: 0 errors, 1 warnings, 0 checks, 12 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\n/home/altair/kernel-agent-experiment/results/repairs/20261103T073548Z_b42d0a1b/repair.patch has style problems, please review.\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS."
+  },
+  "overall": {
+    "build_passed": true,
+    "structure_check": "REVIEW_REQUIRED",
+    "expression_order_check": "FAIL",
+    "runtime_tested": false,
+    "semantic_equivalence_proven": false
+  }
+}

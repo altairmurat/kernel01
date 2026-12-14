@@ -1,0 +1,35 @@
+grep: /etc/dkms/framework.conf: No such file or directory
+grep: /etc/dkms/framework.conf.d/*.conf: No such file or directory
+
+++++++ To sign the  module, you must set KBUILD_SIGN_KEY/KBUILD_SIGN_CERT to point to the signing key/certificate!
+++++++ For your convenience, we try to read these variables as 'mok_signing_key' resp. 'mok_certificate' from /etc/dkms/framework.conf /etc/dkms/framework.conf.d/*.conf
+
+++++++ If your certificate requires a password, pass it via the KBUILD_SIGN_PIN env-var!
+grep: /etc/dkms/framework.conf: No such file or directory
+grep: /etc/dkms/framework.conf.d/*.conf: No such file or directory
+++++++ E.g. using 'export KBUILD_SIGN_PIN; read -s -p "Passphrase for signing key : " KBUILD_SIGN_PIN; sudo --preserve-env=KBUILD_SIGN_PIN make sign'
+
+Building v4l2-loopback driver...
+make -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4 KCPPFLAGS="-DSNAPSHOT_VERSION='"0.15.4"'" modules
+make[1]: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.o
+  MODPOST /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/Module.symvers
+ERROR: modpost: "v4l2_format_info" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_event_unsubscribe" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "video_ioctl2" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_event_queue" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_ctrl_handler_free" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "video_unregister_device" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_device_unregister" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_fill_pixfmt" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_fill_pixfmt_mp" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+ERROR: modpost: "v4l2_ctrl_subscribe_event" [/home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/v4l2loopback.ko] undefined!
+WARNING: modpost: suppressed 14 unresolved symbol warnings because there were too many)
+make[3]: *** [scripts/Makefile.modpost:145: /home/altair/kernel-agent-experiment/drivers/v4l2loopback-v0.15.4/Module.symvers] Error 1
+make[2]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1888: modpost] Error 2
+make[1]: *** [Makefile:224: __sub-make] Error 2
+make[1]: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+make: *** [Makefile:53: v4l2loopback.ko] Error 2
+Command exited with non-zero status 2
+
+BUILD_TIME_SECONDS=1.00

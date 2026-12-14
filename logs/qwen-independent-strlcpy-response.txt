@@ -1,0 +1,30 @@
+### Explanation:
+The error is due to the implicit declaration of the `strlcpy` function. The[3D[K
+The `strlcpy` function is not available in the Linux kernel headers on all [K
+versions. To fix this, we can use the `strscpy` function, which is availabl[8D[K
+available in the Linux kernel and provides bounded string copy behavior.
+
+### Unified Diff:
+```diff
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index 1234567..89abcde 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -714,7 +714,7 @@ static int v4l2loopback_probe(struct platform_device *p[2D[K
+*pdev)
+ 	struct video_device *vdev = video_devdata(file);
+ 	struct v4l2_capability *cap = &vdev->dev->dev.driver->driver_data->cap;
+ 
+-	strlcpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
++	strscpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
+ 
+ 	return 0;
+ }
+```
+
+### Summary:
+This change replaces `strlcpy` with `strscpy`, which is a kernel-supported [K
+function that ensures bounded string copying and avoids buffer overflows. T[1D[K
+This change maintains compatibility with Linux kernels 6.1, 6.6, and 6.12, [K
+and only involves a minimal modification to the source code.
+
