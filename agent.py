@@ -5,6 +5,7 @@ import sys
 import json
 import time
 import uuid
+import signal
 import shutil
 import argparse
 import subprocess
@@ -19,8 +20,9 @@ from openai import OpenAI
 DEFAULT_MODEL = "qwen2.5-coder:14b"
 DEFAULT_BASE_URL = "http://localhost:11434/v1"
 DEFAULT_NUM_CTX = 8192
-DEFAULT_MAX_ITERATIONS = 15
-BUILD_TIMEOUT = 180
+DEFAULT_MAX_ITERATIONS = 12
+BUILD_TIMEOUT = 90
+LLM_TIMEOUT = 240.0
 MAX_FILE_SIZE = 2_000_000
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -70,25 +72,29 @@ def get_kernel_version(kernel_dir):
 
 def find_module_dir(driver_dir):
     """
-    Находит папку, где лежит ядерный Makefile/Kbuild с obj-m.
-    У большинства драйверов это корень, но у некоторых — src/ или module/.
+    Находит папку, где лежит ядерный Makefile/Kbuild с obj-m (или obj-$).
+    Если в репозитории вообще нет ядерного Kbuild-файла (например, там CMake или userspace),
+    возвращает None, чтобы не запускать бесконечный рекурсивный make.
     """
+    kbuild_re = re.compile(r"^\s*obj-(?:m|\$)", re.MULTILINE)
     if (driver_dir / "Kbuild").is_file():
         return driver_dir
 
     root_mk = driver_dir / "Makefile"
-    if root_mk.is_file() and "obj-m" in root_mk.read_text(errors="replace"):
+    if root_mk.is_file() and kbuild_re.search(root_mk.read_text(errors="replace")):
         return driver_dir
 
     skip = {".git", "tests", "test", "examples", "utils", "doc", "docs"}
-    for mk in sorted(driver_dir.rglob("Makefile")):
+    for mk in sorted(driver_dir.rglob("*")):
+        if not mk.is_file() or mk.name not in {"Kbuild", "Makefile"}:
+            continue
         parts = set(mk.relative_to(driver_dir).parts[:-1])
         if parts & skip:
             continue
-        if "obj-m" in mk.read_text(errors="replace"):
+        if mk.name == "Kbuild" or kbuild_re.search(mk.read_text(errors="replace")):
             return mk.parent
 
-    return driver_dir
+    return None
 
 
 def prepare_workdir(src_dir, work_dir):
@@ -398,19 +404,35 @@ def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
         jobs = max(1, os.cpu_count() or 4)
         cmd = ["make", f"-j{jobs}", "-C", str(kernel_dir), f"M={module_dir}", "modules"]
         t0 = time.time()
+        proc = None
         try:
-            res = subprocess.run(
+            # stdin=DEVNULL + start_new_session защищают от зависания дочерних процессов make!
+            proc = subprocess.Popen(
                 cmd,
                 cwd=str(driver_dir),
-                capture_output=True,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
                 text=True,
                 errors="replace",
-                timeout=BUILD_TIMEOUT,
+                start_new_session=(os.name != "nt"),
             )
+            out_s, err_s = proc.communicate(timeout=BUILD_TIMEOUT)
             elapsed = time.time() - t0
-            output = (res.stdout or "") + ("\n" + res.stderr if res.stderr else "")
+            returncode = proc.returncode
+            output = (out_s or "") + ("\n" + err_s if err_s else "")
         except subprocess.TimeoutExpired:
+            if proc is not None:
+                if os.name != "nt":
+                    try:
+                        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                    except Exception:
+                        proc.kill()
+                else:
+                    proc.kill()
+                proc.communicate()
             stats["last_full_build_log"] = f"BUILD STATUS: TIMEOUT (exceeded {BUILD_TIMEOUT}s)"
+            print(f"  [build #{stats['builds']}] TIMEOUT ({BUILD_TIMEOUT}s)", flush=True)
             return stats["last_full_build_log"]
 
         ko_files = [
@@ -418,14 +440,14 @@ def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
             for p in driver_dir.rglob("*.ko")
             if ".git" not in p.parts and p.stat().st_size > 0
         ]
-        passed = (res.returncode == 0) and (len(ko_files) > 0)
+        passed = (returncode == 0) and (len(ko_files) > 0)
         status = "PASS" if passed else "FAIL"
         stats["built_modules"] = ko_files
 
         header = (
             f"TARGET KERNEL: Linux {kernel_version}\n"
             f"COMMAND: {' '.join(cmd)}\n"
-            f"EXIT CODE: {res.returncode}\n"
+            f"EXIT CODE: {returncode}\n"
             f"BUILD STATUS: {status}\n"
             f"BUILT MODULES: {', '.join(ko_files) if ko_files else 'none'}\n"
             f"BUILD TIME: {elapsed:.2f} seconds\n\n"
@@ -435,7 +457,7 @@ def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
         (builds_log_dir / f"build_{stats['builds']:02d}_{status.lower()}.log").write_text(
             full_log, encoding="utf-8"
         )
-        print(f"  [build #{stats['builds']}] {status} ({elapsed:.2f}s)")
+        print(f"  [build #{stats['builds']}] {status} ({elapsed:.2f}s)", flush=True)
 
         if len(output) > 8000:
             output = output[:6000] + "\n\n... [middle of compiler output truncated] ...\n\n" + output[-2000:]
@@ -543,6 +565,43 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
     builds_dir = run_dir / "builds"
     builds_dir.mkdir(parents=True, exist_ok=True)
 
+    if find_module_dir(src_driver_dir) is None:
+        now_s = datetime.now().strftime("%H:%M:%S")
+        print(f"\n[{now_s}] === [{driver_name}] -> Linux {kernel_version} [SKIP: no Kbuild/obj-m] ===", flush=True)
+        return {
+            "trial_id": trial_id,
+            "run_id": run_id,
+            "started_at_utc": datetime.now(timezone.utc).isoformat(),
+            "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+            "driver": driver_name,
+            "kernel": kernel_version,
+            "model": model,
+            "status": "skipped_no_kbuild",
+            "compiles_at_end": False,
+            "iterations": 0,
+            "duration_sec": 0.0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+            "build_attempts": 0,
+            "edit_attempts": 0,
+            "reset_attempts": 0,
+            "changed_files": [],
+            "lines_added": 0,
+            "lines_removed": 0,
+            "built_modules": [],
+            "initial_error_count": 0,
+            "initial_first_error": "No Kbuild/Makefile with obj-m found",
+            "final_error_count": 0,
+            "final_first_error": "No Kbuild/Makefile with obj-m found",
+            "agent_explanation": "Skipped non-Kbuild repository.",
+            "source_dir": str(src_driver_dir),
+            "work_dir": "",
+            "kernel_dir": str(kernel_dir),
+            "run_dir": str(run_dir),
+            "diff_path": "",
+        }
+
     work_dir = prepare_workdir(src_driver_dir, PROJECT_ROOT / "workspaces" / trial_id / safe_pair)
     tools, stats = make_tools(work_dir, kernel_dir, kernel_version, builds_dir)
 
@@ -550,7 +609,8 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
     started = time.time()
     started_utc = datetime.now(timezone.utc).isoformat()
 
-    print(f"\n=== [{driver_name}] -> Linux {kernel_version} ===")
+    now_s = datetime.now().strftime("%H:%M:%S")
+    print(f"\n[{now_s}] === [{driver_name}] -> Linux {kernel_version} ===", flush=True)
 
     # Шаг 0: базовая сборка до вызова LLM
     initial_build_short = tools["build_driver"]()
@@ -610,7 +670,8 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
     last_assistant_text = ""
 
     for iteration in range(1, max_iterations + 1):
-        print(f"  [Итерация {iteration}/{max_iterations}]")
+        now_s = datetime.now().strftime("%H:%M:%S")
+        print(f"  [{now_s}] [Итерация {iteration}/{max_iterations}] запрос к LLM...", flush=True)
         kwargs = {
             "model": model,
             "messages": messages,
@@ -818,10 +879,11 @@ def save_run_details(
 # ------------------------------------------------------------
 
 def compute_trial_metrics(trial_config, driver_labels, kernel_labels, all_runs):
-    total_pairs = len(all_runs)
-    already_ok = sum(1 for r in all_runs if r["status"] == "already_passes")
+    valid_runs = [r for r in all_runs if r["status"] != "skipped_no_kbuild"]
+    total_pairs = len(valid_runs)
+    already_ok = sum(1 for r in valid_runs if r["status"] == "already_passes")
     broken_at_start = total_pairs - already_ok
-    repaired = sum(1 for r in all_runs if r["status"] == "repaired")
+    repaired = sum(1 for r in valid_runs if r["status"] == "repaired")
     still_failing = broken_at_start - repaired
 
     # Главная метрика прогресса: какой % реально сломанных драйверов агент смог починить!
@@ -1064,7 +1126,7 @@ def main():
     print(f"[*] Создан новый эксперимент: {trial_id}")
     print(f"[*] Все детали сохраняются в : {trial_dir}")
 
-    client = OpenAI(base_url=args.base_url, api_key=args.api_key)
+    client = OpenAI(base_url=args.base_url, api_key=args.api_key, timeout=LLM_TIMEOUT, max_retries=1)
     is_ollama = ("11434" in args.base_url) or (args.api_key == "ollama")
 
     driver_labels = []
