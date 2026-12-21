@@ -51,5 +51,7 @@ python3 -u agent.py \
     --model qwen2.5-coder:14b \
     --base-url "http://${OLLAMA_HOST}/v1" \
     --num-ctx 16384 \
-    --tag baseline_100drivers_gpusystem \
-    --note "Baseline Qwen 14B on BASE Lab RTX PRO 6000 Blackwell via Slurm gpurun"
+    --max-iterations 30 \
+    --tag baseline_100drivers_30iter \
+    --note "Ablation: Baseline Qwen 14B with max_iterations=30 (vs 12 in trial_002)" \
+    "$@"
