@@ -1,0 +1,13 @@
+diff --git a/goodix-gt7868q.c b/goodix-gt7868q.c
+index 846f827..c51018d 100644
+--- a/goodix-gt7868q.c
++++ b/goodix-gt7868q.c
+@@ -9,7 +9,7 @@
+ #include <linux/module.h>
+ #include "hid-multitouch.c"
+ 
+-static __u8 *goodix_gt7868q_report_fixup(struct hid_device *hdev, __u8 *rdesc, unsigned int *rsize)
++static const __u8 *goodix_gt7868q_report_fixup(struct hid_device *hdev, __u8 *rdesc, unsigned int *rsize)
+ {
+     if (rdesc[607] == 0x15) {
+         rdesc[607] = 0x25;

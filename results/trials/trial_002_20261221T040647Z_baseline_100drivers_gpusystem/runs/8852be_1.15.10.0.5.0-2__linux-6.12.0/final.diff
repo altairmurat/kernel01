@@ -1,0 +1,13 @@
+diff --git a/src/phl/pltfm_ops_linux.h b/src/phl/pltfm_ops_linux.h
+index a4b14b3..ae02eaf 100644
+--- a/src/phl/pltfm_ops_linux.h
++++ b/src/phl/pltfm_ops_linux.h
+@@ -669,7 +669,7 @@ static inline u8 _os_tasklet_init(void *drv_priv, _os_tasklet *task,
+ 	void (*call_back_func)(void* context), void *context)
+ {
+ 	rtw_tasklet_init(task,
+-			 (void(*)(unsigned long))call_back_func,
++			 (void(*)(void *))call_back_func,
+ 			 (unsigned long)task);
+ 	return 0;
+ }

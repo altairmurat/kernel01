@@ -1,0 +1,39 @@
+diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
+index be5cee6..07c53d1 100644
+--- a/drivers/gpu/drm/i915/i915_driver.c
++++ b/drivers/gpu/drm/i915/i915_driver.c
+@@ -1818,7 +1818,7 @@ static const struct file_operations i915_driver_fops = {
+ #ifdef CONFIG_PROC_FS
+ 	.show_fdinfo = drm_show_fdinfo,
+ #endif
+-	.fop_flags = FOP_UNSIGNED_OFFSET,
++	.fop_flags = FMODE_UNSIGNED_OFFSET,
+ };
+ 
+ static int
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h
+index 7d9a8a2..40f2e08 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h
+@@ -7,7 +7,7 @@
+ #define _XE_SRIOV_PF_MIGRATION_TYPES_H_
+ 
+ #include <linux/types.h>
+-#include <linux/mutex_types.h>
++#include <linux/mutex.h>
+ #include <linux/wait.h>
+ 
+ /**
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_types.h b/drivers/gpu/drm/xe/xe_sriov_vf_types.h
+index d5f72d6..5db799f 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf_types.h
++++ b/drivers/gpu/drm/xe/xe_sriov_vf_types.h
+@@ -7,7 +7,7 @@
+ #define _XE_SRIOV_VF_TYPES_H_
+ 
+ #include <linux/types.h>
+-#include <linux/workqueue_types.h>
++#include <linux/workqueue.h>
+ 
+ #include "xe_sriov_vf_ccs_types.h"
+ 

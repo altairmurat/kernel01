@@ -1,0 +1,25 @@
+diff --git a/src/core/rtw_he.c b/src/core/rtw_he.c
+index b539dba..c1251fa 100644
+--- a/src/core/rtw_he.c
++++ b/src/core/rtw_he.c
+@@ -66,7 +66,7 @@ const u16 HE_MCS_DATA_RATE[3][MAX_HE_GI_TYPE][MAX_HE_MCS_INDEX] = {
+ 
+ u16 rtw_he_mcs_to_data_rate(u8 bw, u8 guard_int, u8 he_mcs_rate)
+ {
+-	u8 gi = 2; /* use 0.8us GI since 2XLTF_0.8us GI is mandatory in HE */
++	u8 gi = 0; /* use 0.8us GI since 2XLTF_0.8us GI is mandatory in HE */
+ 	u8 mcs_idx = he_mcs_rate - MGN_HE1SS_MCS0;
+ 
+ 	return HE_MCS_DATA_RATE[bw][gi][mcs_idx];
+diff --git a/src/core/rtw_mlme_ext.c b/src/core/rtw_mlme_ext.c
+index 462455c..6a986fc 100644
+--- a/src/core/rtw_mlme_ext.c
++++ b/src/core/rtw_mlme_ext.c
+@@ -1810,6 +1810,7 @@ void mgt_dispatcher(_adapter *padapter, union recv_frame *precv_frame)
+ 			ptable->func = &OnAuthClient;
+ 		/* fall through */
+ 	case WIFI_ASSOCREQ:
++				__attribute__((fallthrough));
+ 	case WIFI_REASSOCREQ:
+ 		_mgt_dispatcher(padapter, ptable, precv_frame);
+ 		#ifdef CONFIG_HOSTAPD_MLME

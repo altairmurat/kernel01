@@ -1,0 +1,59 @@
+diff --git a/bbswitch.c b/bbswitch.c
+index ca79e0d..d810590 100644
+--- a/bbswitch.c
++++ b/bbswitch.c
+@@ -11,6 +11,54 @@
+  */
+ #include <linux/pci.h>
+ #include <linux/acpi.h>
++#include <linux/acpi.h>
++#include <linux/proc_fs.h>
++#include <linux/seq_file.h>
++#include <linux/fs.h>
++
++static int bbswitch_open(struct inode *inode, struct file *file);
++static int bbswitch_show(struct seq_file *m, void *v);
++static int is_card_disabled(void);
++
++static int bbswitch_open(struct inode *inode, struct file *file);
++static int bbswitch_show(struct seq_file *m, void *v);
++static int is_card_disabled(void);
++
++static int bbswitch_open(struct inode *inode, struct file *file);
++static int bbswitch_show(struct seq_file *m, void *v);
++static int is_card_disabled(void);
++
++static const struct proc_ops bbswitch_fops = {
++    .proc_open = bbswitch_open,
++    .proc_read = seq_read,
++    .proc_lseek = seq_lseek,
++    .proc_release = single_release,
++};
++
++
++    .proc_open = bbswitch_open,
++    .proc_read = seq_read,
++    .proc_lseek = seq_lseek,
++    .proc_release = single_release,
++};
++
++static int bbswitch_open(struct inode *inode, struct file *file)
++{
++    return single_open(file, bbswitch_show, NULL);
++}
++
++static int bbswitch_show(struct seq_file *m, void *v)
++{
++    seq_printf(m, "%s\n", is_card_disabled() ? "OFF" : "ON");
++    return 0;
++}
++    .proc_open = bbswitch_open,
++    .proc_read = seq_read,
++    .proc_lseek = seq_lseek,
++    .proc_release = single_release,
++};
++#include <linux/acpi.h>
++#include <linux/acpi.h>
+ #include <linux/module.h>
+ #include <asm/uaccess.h>
+ #include <linux/suspend.h>

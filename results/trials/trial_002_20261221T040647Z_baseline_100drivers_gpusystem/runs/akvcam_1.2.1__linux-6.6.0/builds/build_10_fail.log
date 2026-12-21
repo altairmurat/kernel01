@@ -1,0 +1,33 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.73 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/device.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/buffers.h:28,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/device.c:30:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/device.c: In function ‘akvcam_device_new’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/utils.h:91:36: error: cast between incompatible function types from ‘void (*)(struct akvcam_device *, __u32,  __s32)’ {aka ‘void (*)(struct akvcam_device *, unsigned int,  int)’} to ‘int (*)(void *, __u32,  __s32)’ {aka ‘int (*)(void *, unsigned int,  int)’} [-Werror=cast-function-type]
+   91 |         signal_callback.callback = (akvcam_##class##_##signal##_proc) method; \
+      |                                    ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/device.c:138:5: note: in expansion of macro ‘akvcam_connect’
+  138 |     akvcam_connect(controls, self->controls, updated, self, akvcam_device_controls_updated);
+      |     ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/utils.h:91:36: error: cast between incompatible function types from ‘void (*)(struct akvcam_device *)’ to ‘int (*)(void *)’ [-Werror=cast-function-type]
+   91 |         signal_callback.callback = (akvcam_##class##_##signal##_proc) method; \
+      |                                    ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/device.c:140:5: note: in expansion of macro ‘akvcam_connect’
+  140 |     akvcam_connect(buffers, self->buffers, streaming_stopped, self, akvcam_device_stop_streaming);
+      |     ^~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src/device.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/akvcam_1.2.1__linux-6.6.0/src] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

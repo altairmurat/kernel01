@@ -1,0 +1,22 @@
+diff --git a/ddcci/ddcci.c b/ddcci/ddcci.c
+index a43f16b..2739961 100644
+--- a/ddcci/ddcci.c
++++ b/ddcci/ddcci.c
+@@ -1251,7 +1251,7 @@ static int ddcci_device_probe(struct device *dev)
+ 	return ret;
+ }
+ 
+-static int ddcci_device_remove(struct device *dev)
++static void ddcci_device_remove(struct device *dev)
+ {
+ 	struct ddcci_device	*device = ddcci_verify_device(dev);
+ 	struct ddcci_driver	*driver;
+@@ -1728,7 +1728,7 @@ static int ddcci_remove_helper(struct device *dev, void *p)
+ }
+ 
+ /* I2C driver remove callback: unregister all subdevices */
+-static int ddcci_remove(struct i2c_client *client)
++static void ddcci_remove(struct i2c_client *client)
+ {
+ 	struct ddcci_bus_drv_data *drv_data = i2c_get_clientdata(client);
+ 	struct device *dev;

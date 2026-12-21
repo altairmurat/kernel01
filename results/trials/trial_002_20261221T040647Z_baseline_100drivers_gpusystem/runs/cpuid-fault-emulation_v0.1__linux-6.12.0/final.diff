@@ -1,0 +1,13 @@
+diff --git a/src/cpuid_fault_emulation.c b/src/cpuid_fault_emulation.c
+index cf2e306..964c3a2 100644
+--- a/src/cpuid_fault_emulation.c
++++ b/src/cpuid_fault_emulation.c
+@@ -305,7 +305,7 @@ static void restore_host_state(struct ProcessorStatus* status) {
+  * wrmsr/rdmsr to the cpuid_fault register, cpuid and runvm (required by
+  * the processor)), the guest's state is saved and the hypervisor calls
+  * this function */
+-u64 handle_vm_exit(struct ProcessorStatus* status) {
++static u64 handle_vm_exit(struct ProcessorStatus* status) {
+ 	status->guest_registers.rsp = status->vmcb.state_area.rsp;
+ 	status->guest_registers.rax = status->vmcb.state_area.rax;
+ 

@@ -1,0 +1,21 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.78 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0/auth/crypto.o
+  LD [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0/xone_gip.o
+  MODPOST /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0/Module.symvers
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+ERROR: modpost: "crypto_ecdh_encode_key" [/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0/xone_gip.ko] undefined!
+ERROR: modpost: "crypto_ecdh_key_len" [/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0/xone_gip.ko] undefined!
+make[2]: *** [scripts/Makefile.modpost:145: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/xone_v0.4.6__linux-6.6.0/Module.symvers] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1865: modpost] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

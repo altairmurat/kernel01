@@ -1,0 +1,1077 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.55 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c: In function ‘gigabyte_laptop_hwmon_write’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:243:51: error: expected identifier or ‘(’ before ‘int’
+  243 |                                         u32 attr, int channel, long val)
+      |                                                   ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:249:41: error: storage class specified for parameter ‘gigabyte_laptop_hwmon_info’
+  249 | static const struct hwmon_channel_info *gigabyte_laptop_hwmon_info[] = {
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:249:21: error: parameter ‘gigabyte_laptop_hwmon_info’ is initialized
+  249 | static const struct hwmon_channel_info *gigabyte_laptop_hwmon_info[] = {
+      |                     ^~~~~~~~~~~~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:12:
+./include/linux/hwmon.h:437:9: error: initialization of ‘const struct hwmon_channel_info **’ from incompatible pointer type ‘const struct hwmon_channel_info *’ [-Werror=incompatible-pointer-types]
+  437 |         (&(const struct hwmon_channel_info) {   \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:250:9: note: in expansion of macro ‘HWMON_CHANNEL_INFO’
+  250 |         HWMON_CHANNEL_INFO(temp,
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/hwmon.h:437:9: note: (near initialization for ‘gigabyte_laptop_hwmon_info’)
+  437 |         (&(const struct hwmon_channel_info) {   \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:250:9: note: in expansion of macro ‘HWMON_CHANNEL_INFO’
+  250 |         HWMON_CHANNEL_INFO(temp,
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/hwmon.h:437:9: error: excess elements in scalar initializer [-Werror]
+  437 |         (&(const struct hwmon_channel_info) {   \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:254:9: note: in expansion of macro ‘HWMON_CHANNEL_INFO’
+  254 |         HWMON_CHANNEL_INFO(fan,
+      |         ^~~~~~~~~~~~~~~~~~
+./include/linux/hwmon.h:437:9: note: (near initialization for ‘gigabyte_laptop_hwmon_info’)
+  437 |         (&(const struct hwmon_channel_info) {   \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:254:9: note: in expansion of macro ‘HWMON_CHANNEL_INFO’
+  254 |         HWMON_CHANNEL_INFO(fan,
+      |         ^~~~~~~~~~~~~~~~~~
+In file included from ./include/uapi/linux/posix_types.h:5,
+                 from ./include/uapi/linux/types.h:14,
+                 from ./include/linux/types.h:6,
+                 from ./include/linux/kasan-checks.h:5,
+                 from ./include/asm-generic/rwonce.h:26,
+                 from ./arch/x86/include/generated/asm/rwonce.h:1,
+                 from ./include/linux/compiler.h:317,
+                 from ./include/linux/build_bug.h:5,
+                 from ./include/linux/bits.h:22,
+                 from ./include/linux/ioport.h:13,
+                 from ./include/linux/acpi.h:12,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:10:
+./include/linux/stddef.h:8:14: error: excess elements in scalar initializer [-Werror]
+    8 | #define NULL ((void *)0)
+      |              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:259:9: note: in expansion of macro ‘NULL’
+  259 |         NULL
+      |         ^~~~
+./include/linux/stddef.h:8:14: note: (near initialization for ‘gigabyte_laptop_hwmon_info’)
+    8 | #define NULL ((void *)0)
+      |              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:259:9: note: in expansion of macro ‘NULL’
+  259 |         NULL
+      |         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:262:31: error: storage class specified for parameter ‘gigabyte_laptop_hwmon_ops’
+  262 | static const struct hwmon_ops gigabyte_laptop_hwmon_ops = {
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:262:21: error: parameter ‘gigabyte_laptop_hwmon_ops’ is initialized
+  262 | static const struct hwmon_ops gigabyte_laptop_hwmon_ops = {
+      |                     ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:268:37: error: storage class specified for parameter ‘gigabyte_laptop_chip_info’
+  268 | static const struct hwmon_chip_info gigabyte_laptop_chip_info = {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:268:21: error: parameter ‘gigabyte_laptop_chip_info’ is initialized
+  268 | static const struct hwmon_chip_info gigabyte_laptop_chip_info = {
+      |                     ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:285:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  285 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:307:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  307 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:391:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  391 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:398:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  398 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:454:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  454 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:461:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  461 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:525:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  525 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:532:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  532 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:561:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  561 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:568:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  568 | {
+      | ^
+In file included from ./include/linux/acpi.h:14:
+./include/linux/device.h:181:33: error: storage class specified for parameter ‘dev_attr_fan_mode’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                 ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:16: error: parameter ‘dev_attr_fan_mode’ is initialized
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |        ^~~~~~~~~~~~~~
+In file included from ./include/linux/kobject.h:20,
+                 from ./include/linux/energy_model.h:7,
+                 from ./include/linux/device.h:16:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:23: error: ‘fan_mode_show’ undeclared (first use in this function)
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |                       ^~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:23: note: each undeclared identifier is reported only once for each function it appears in
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |                       ^~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:23: error: ‘fan_mode_store’ undeclared (first use in this function); did you mean ‘wr_node_store’?
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |                       ^~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:591:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  591 | static DEVICE_ATTR_RW(fan_mode);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:33: error: storage class specified for parameter ‘dev_attr_fan_custom_speed’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                 ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:592:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  592 | static DEVICE_ATTR_RW(fan_custom_speed);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:16: error: parameter ‘dev_attr_fan_custom_speed’ is initialized
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:592:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  592 | static DEVICE_ATTR_RW(fan_custom_speed);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:592:23: error: ‘fan_custom_speed_show’ undeclared (first use in this function)
+  592 | static DEVICE_ATTR_RW(fan_custom_speed);
+      |                       ^~~~~~~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:592:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  592 | static DEVICE_ATTR_RW(fan_custom_speed);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:592:23: error: ‘fan_custom_speed_store’ undeclared (first use in this function)
+  592 | static DEVICE_ATTR_RW(fan_custom_speed);
+      |                       ^~~~~~~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:592:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  592 | static DEVICE_ATTR_RW(fan_custom_speed);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:33: error: storage class specified for parameter ‘dev_attr_charge_mode’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                 ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:593:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  593 | static DEVICE_ATTR_RW(charge_mode);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:16: error: parameter ‘dev_attr_charge_mode’ is initialized
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:593:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  593 | static DEVICE_ATTR_RW(charge_mode);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:593:23: error: ‘charge_mode_show’ undeclared (first use in this function)
+  593 | static DEVICE_ATTR_RW(charge_mode);
+      |                       ^~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:593:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  593 | static DEVICE_ATTR_RW(charge_mode);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:593:23: error: ‘charge_mode_store’ undeclared (first use in this function); did you mean ‘wr_node_store’?
+  593 | static DEVICE_ATTR_RW(charge_mode);
+      |                       ^~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:593:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  593 | static DEVICE_ATTR_RW(charge_mode);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:33: error: storage class specified for parameter ‘dev_attr_charge_limit’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                 ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:594:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  594 | static DEVICE_ATTR_RW(charge_limit);
+      |        ^~~~~~~~~~~~~~
+./include/linux/device.h:181:16: error: parameter ‘dev_attr_charge_limit’ is initialized
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:594:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  594 | static DEVICE_ATTR_RW(charge_limit);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:594:23: error: ‘charge_limit_show’ undeclared (first use in this function)
+  594 | static DEVICE_ATTR_RW(charge_limit);
+      |                       ^~~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:594:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  594 | static DEVICE_ATTR_RW(charge_limit);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:594:23: error: ‘charge_limit_store’ undeclared (first use in this function)
+  594 | static DEVICE_ATTR_RW(charge_limit);
+      |                       ^~~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:594:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  594 | static DEVICE_ATTR_RW(charge_limit);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:596:26: error: storage class specified for parameter ‘gigabyte_laptop_attributes’
+  596 | static struct attribute *gigabyte_laptop_attributes[] = {
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:596:15: error: parameter ‘gigabyte_laptop_attributes’ is initialized
+  596 | static struct attribute *gigabyte_laptop_attributes[] = {
+      |               ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:597:9: error: initialization of ‘struct attribute **’ from incompatible pointer type ‘struct attribute *’ [-Werror=incompatible-pointer-types]
+  597 |         &dev_attr_fan_mode.attr,
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:597:9: note: (near initialization for ‘gigabyte_laptop_attributes’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:598:9: error: excess elements in scalar initializer [-Werror]
+  598 |         &dev_attr_fan_custom_speed.attr,
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:598:9: note: (near initialization for ‘gigabyte_laptop_attributes’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:599:9: error: excess elements in scalar initializer [-Werror]
+  599 |         &dev_attr_charge_mode.attr,
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:599:9: note: (near initialization for ‘gigabyte_laptop_attributes’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:600:9: error: excess elements in scalar initializer [-Werror]
+  600 |         &dev_attr_charge_limit.attr,
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:600:9: note: (near initialization for ‘gigabyte_laptop_attributes’)
+./include/linux/stddef.h:8:14: error: excess elements in scalar initializer [-Werror]
+    8 | #define NULL ((void *)0)
+      |              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:601:9: note: in expansion of macro ‘NULL’
+  601 |         NULL
+      |         ^~~~
+./include/linux/stddef.h:8:14: note: (near initialization for ‘gigabyte_laptop_attributes’)
+    8 | #define NULL ((void *)0)
+      |              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:601:9: note: in expansion of macro ‘NULL’
+  601 |         NULL
+      |         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:604:37: error: storage class specified for parameter ‘gigabyte_laptop_attr_group’
+  604 | static const struct attribute_group gigabyte_laptop_attr_group = {
+      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:604:21: error: parameter ‘gigabyte_laptop_attr_group’ is initialized
+  604 | static const struct attribute_group gigabyte_laptop_attr_group = {
+      |                     ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:615:35: error: storage class specified for parameter ‘gigabyte_laptop_known_working_platforms’
+  615 | static const struct dmi_system_id gigabyte_laptop_known_working_platforms[] = {
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:615:21: error: parameter ‘gigabyte_laptop_known_working_platforms’ is initialized
+  615 | static const struct dmi_system_id gigabyte_laptop_known_working_platforms[] = {
+      |                     ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: error: braces around scalar initializer [-Werror]
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:610:11: error: field name not in record or union initializer
+  610 |         { .matches = { \
+      |           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:610:11: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  610 |         { .matches = { \
+      |           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: error: braces around scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: error: braces around scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+In file included from ./include/linux/acpi.h:15:
+./include/linux/mod_devicetable.h:602:35: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:35: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:33: error: initialization of ‘const struct dmi_system_id *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                 ^~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:33: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                 ^~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:51: error: excess elements in scalar initializer [-Werror]
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                                   ^~~~~~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:51: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                                   ^~~~~~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: error: excess elements in scalar initializer [-Werror]
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: error: braces around scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+./include/linux/mod_devicetable.h:602:35: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:35: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:33: error: initialization of ‘const struct dmi_system_id *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                                 ^~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:33: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                                 ^~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:46: error: excess elements in scalar initializer [-Werror]
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |                                              ^~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:46: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |                                              ^~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: error: excess elements in scalar initializer [-Werror]
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:33: error: excess elements in scalar initializer [-Werror]
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                 ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:33: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                 ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:616:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  616 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AERO"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: error: braces around scalar initializer [-Werror]
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:610:11: error: field name not in record or union initializer
+  610 |         { .matches = { \
+      |           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:610:11: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  610 |         { .matches = { \
+      |           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: error: braces around scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: error: braces around scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+./include/linux/mod_devicetable.h:602:35: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:35: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:33: error: initialization of ‘const struct dmi_system_id *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                 ^~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:33: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                 ^~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:51: error: excess elements in scalar initializer [-Werror]
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                                   ^~~~~~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:51: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                                                   ^~~~~~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: error: excess elements in scalar initializer [-Werror]
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:611:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  611 |                 DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "GIGABYTE"), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: error: braces around scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+./include/linux/mod_devicetable.h:602:35: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:35: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:33: error: initialization of ‘const struct dmi_system_id *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                                 ^~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:33: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                                 ^~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:43: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:46: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                              ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:46: error: excess elements in scalar initializer [-Werror]
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |                                              ^~~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:46: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |                                              ^~~~~~~
+./include/linux/mod_devicetable.h:602:56: note: in definition of macro ‘DMI_EXACT_MATCH’
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                        ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: error: field name not in record or union initializer
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:59: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: error: excess elements in scalar initializer [-Werror]
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:74: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                                                          ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:33: error: excess elements in scalar initializer [-Werror]
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                 ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/mod_devicetable.h:602:33: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  602 | #define DMI_EXACT_MATCH(a, b)   { .slot = a, .substr = b, .exact_match = 1 }
+      |                                 ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:612:17: note: in expansion of macro ‘DMI_EXACT_MATCH’
+  612 |                 DMI_EXACT_MATCH(DMI_PRODUCT_FAMILY, name), \
+      |                 ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:610:9: error: excess elements in scalar initializer [-Werror]
+  610 |         { .matches = { \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:610:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+  610 |         { .matches = { \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:617:9: note: in expansion of macro ‘DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME’
+  617 |         DMI_EXACT_MATCH_GIGABYTE_LAPTOP_NAME("AORUS"),
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:618:9: error: braces around scalar initializer [-Werror]
+  618 |         { }
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:618:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:618:9: error: empty scalar initializer
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:618:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:618:9: error: excess elements in scalar initializer [-Werror]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:618:9: note: (near initialization for ‘gigabyte_laptop_known_working_platforms’)
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:624:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  624 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:662:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  662 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:731:31: error: storage class specified for parameter ‘platform_driver’
+  731 | static struct platform_driver platform_driver = {
+      |                               ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:731:15: error: parameter ‘platform_driver’ is initialized
+  731 | static struct platform_driver platform_driver = {
+      |               ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:739:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  739 | {
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:752:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  752 | {
+      | ^
+In file included from ./include/linux/device/driver.h:21,
+                 from ./include/linux/device.h:32:
+./include/linux/module.h:132:9: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  132 |         { return initfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+In file included from ././include/linux/compiler_types.h:89,
+                 from <command-line>:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:13: error: ‘gigabyte_laptop_init’ undeclared (first use in this function); did you mean ‘gigabyte_laptop_wmi’?
+  829 | module_init(gigabyte_laptop_init);
+      |             ^~~~~~~~~~~~~~~~~~~~
+./include/linux/compiler_attributes.h:92:65: note: in definition of macro ‘__copy’
+   92 | # define __copy(symbol)                 __attribute__((__copy__(symbol)))
+      |                                                                 ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+./include/linux/module.h:132:9: error: ‘alias’ attribute ignored [-Werror=attributes]
+  132 |         { return initfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+./include/linux/compiler.h:189:45: error: storage class specified for parameter ‘__UNIQUE_ID___addressable_init_module333’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                             ^~~~~~~~~~~~
+././include/linux/compiler_types.h:83:23: note: in definition of macro ‘___PASTE’
+   83 | #define ___PASTE(a,b) a##b
+      |                       ^
+./include/linux/compiler.h:189:29: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                             ^~~~~~~
+././include/linux/compiler_types.h:84:22: note: in expansion of macro ‘___PASTE’
+   84 | #define __PASTE(a,b) ___PASTE(a,b)
+      |                      ^~~~~~~~
+./include/linux/compiler.h:189:37: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                     ^~~~~~~
+./include/linux/compiler.h:227:9: note: in expansion of macro ‘__UNIQUE_ID’
+  227 |         __UNIQUE_ID(__PASTE(__addressable_,sym)) = (void *)(uintptr_t)&sym;
+      |         ^~~~~~~~~~~
+./include/linux/module.h:135:9: note: in expansion of macro ‘___ADDRESSABLE’
+  135 |         ___ADDRESSABLE(init_module, __initdata);
+      |         ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+./include/linux/module.h:132:9: error: parameter ‘__UNIQUE_ID___addressable_init_module333’ is initialized
+  132 |         { return initfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+./include/linux/module.h:132:9: error: ‘used’ attribute ignored [-Werror=attributes]
+  132 |         { return initfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+./include/linux/compiler.h:189:45: error: section attribute not allowed for ‘__UNIQUE_ID___addressable_init_module333’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                             ^~~~~~~~~~~~
+././include/linux/compiler_types.h:83:23: note: in definition of macro ‘___PASTE’
+   83 | #define ___PASTE(a,b) a##b
+      |                       ^
+./include/linux/compiler.h:189:29: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                             ^~~~~~~
+././include/linux/compiler_types.h:84:22: note: in expansion of macro ‘___PASTE’
+   84 | #define __PASTE(a,b) ___PASTE(a,b)
+      |                      ^~~~~~~~
+./include/linux/compiler.h:189:37: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                     ^~~~~~~
+./include/linux/compiler.h:227:9: note: in expansion of macro ‘__UNIQUE_ID’
+  227 |         __UNIQUE_ID(__PASTE(__addressable_,sym)) = (void *)(uintptr_t)&sym;
+      |         ^~~~~~~~~~~
+./include/linux/module.h:135:9: note: in expansion of macro ‘___ADDRESSABLE’
+  135 |         ___ADDRESSABLE(init_module, __initdata);
+      |         ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+./include/linux/module.h:135:48: error: expected declaration specifiers before ‘;’ token
+  135 |         ___ADDRESSABLE(init_module, __initdata);
+      |                                                ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:1: note: in expansion of macro ‘module_init’
+  829 | module_init(gigabyte_laptop_init);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:829:34: error: expected declaration specifiers before ‘;’ token
+  829 | module_init(gigabyte_laptop_init);
+      |                                  ^
+./include/linux/module.h:140:9: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘{’ token
+  140 |         { return exitfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:13: error: ‘gigabyte_laptop_exit’ undeclared (first use in this function); did you mean ‘gigabyte_laptop_wmi’?
+  830 | module_exit(gigabyte_laptop_exit);
+      |             ^~~~~~~~~~~~~~~~~~~~
+./include/linux/compiler_attributes.h:92:65: note: in definition of macro ‘__copy’
+   92 | # define __copy(symbol)                 __attribute__((__copy__(symbol)))
+      |                                                                 ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+./include/linux/module.h:140:9: error: ‘alias’ attribute ignored [-Werror=attributes]
+  140 |         { return exitfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+./include/linux/compiler.h:189:45: error: storage class specified for parameter ‘__UNIQUE_ID___addressable_cleanup_module334’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                             ^~~~~~~~~~~~
+././include/linux/compiler_types.h:83:23: note: in definition of macro ‘___PASTE’
+   83 | #define ___PASTE(a,b) a##b
+      |                       ^
+./include/linux/compiler.h:189:29: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                             ^~~~~~~
+././include/linux/compiler_types.h:84:22: note: in expansion of macro ‘___PASTE’
+   84 | #define __PASTE(a,b) ___PASTE(a,b)
+      |                      ^~~~~~~~
+./include/linux/compiler.h:189:37: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                     ^~~~~~~
+./include/linux/compiler.h:227:9: note: in expansion of macro ‘__UNIQUE_ID’
+  227 |         __UNIQUE_ID(__PASTE(__addressable_,sym)) = (void *)(uintptr_t)&sym;
+      |         ^~~~~~~~~~~
+./include/linux/module.h:143:9: note: in expansion of macro ‘___ADDRESSABLE’
+  143 |         ___ADDRESSABLE(cleanup_module, __exitdata);
+      |         ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+./include/linux/module.h:140:9: error: parameter ‘__UNIQUE_ID___addressable_cleanup_module334’ is initialized
+  140 |         { return exitfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+./include/linux/module.h:140:9: error: ‘used’ attribute ignored [-Werror=attributes]
+  140 |         { return exitfn; }                                      \
+      |         ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+./include/linux/compiler.h:189:45: error: section attribute not allowed for ‘__UNIQUE_ID___addressable_cleanup_module334’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                             ^~~~~~~~~~~~
+././include/linux/compiler_types.h:83:23: note: in definition of macro ‘___PASTE’
+   83 | #define ___PASTE(a,b) a##b
+      |                       ^
+./include/linux/compiler.h:189:29: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                             ^~~~~~~
+././include/linux/compiler_types.h:84:22: note: in expansion of macro ‘___PASTE’
+   84 | #define __PASTE(a,b) ___PASTE(a,b)
+      |                      ^~~~~~~~
+./include/linux/compiler.h:189:37: note: in expansion of macro ‘__PASTE’
+  189 | #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+      |                                     ^~~~~~~
+./include/linux/compiler.h:227:9: note: in expansion of macro ‘__UNIQUE_ID’
+  227 |         __UNIQUE_ID(__PASTE(__addressable_,sym)) = (void *)(uintptr_t)&sym;
+      |         ^~~~~~~~~~~
+./include/linux/module.h:143:9: note: in expansion of macro ‘___ADDRESSABLE’
+  143 |         ___ADDRESSABLE(cleanup_module, __exitdata);
+      |         ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+./include/linux/module.h:143:51: error: expected declaration specifiers before ‘;’ token
+  143 |         ___ADDRESSABLE(cleanup_module, __exitdata);
+      |                                                   ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:1: note: in expansion of macro ‘module_exit’
+  830 | module_exit(gigabyte_laptop_exit);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:34: error: expected declaration specifiers before ‘;’ token
+  830 | module_exit(gigabyte_laptop_exit);
+      |                                  ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:242:12: error: old-style parameter declarations in prototyped function definition
+  242 | static int gigabyte_laptop_hwmon_write(struct device *dev, enum hwmon_sensor_types type, u32 attr, int channel, long val)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:831: error: expected ‘{’ at end of input
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:830:34: error: no return statement in function returning non-void [-Werror=return-type]
+  830 | module_exit(gigabyte_laptop_exit);
+      |                                  ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:242:12: error: ‘gigabyte_laptop_hwmon_write’ defined but not used [-Werror=unused-function]
+  242 | static int gigabyte_laptop_hwmon_write(struct device *dev, enum hwmon_sensor_types type, u32 attr, int channel, long val)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:104:12: error: ‘gigabyte_laptop_set_devstate’ defined but not used [-Werror=unused-function]
+  104 | static int gigabyte_laptop_set_devstate(u32 arg1, u32 arg2, int *result)
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.c:60:32: error: ‘platform_device’ defined but not used [-Werror=unused-variable]
+   60 | static struct platform_device *platform_device;
+      |                                ^~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0/gigabyte-laptop.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/gigabyte-laptop-wmi_0.0.2-run1__linux-6.12.0] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

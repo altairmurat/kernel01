@@ -1,0 +1,34 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.52 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c: In function ‘bbswitch_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:346:18: error: implicit declaration of function ‘DEVICE_ACPI_HANDLE’ [-Werror=implicit-function-declaration]
+  346 |         handle = DEVICE_ACPI_HANDLE(&pdev->dev);
+      |                  ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:346:16: error: assignment to ‘acpi_handle’ {aka ‘void *’} from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  346 |         handle = DEVICE_ACPI_HANDLE(&pdev->dev);
+      |                ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:393:18: error: implicit declaration of function ‘proc_create’ [-Werror=implicit-function-declaration]
+  393 |     acpi_entry = proc_create("bbswitch", 0664, acpi_root_dir, &bbswitch_fops);
+      |                  ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:393:16: error: assignment to ‘struct proc_dir_entry *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  393 |     acpi_entry = proc_create("bbswitch", 0664, acpi_root_dir, &bbswitch_fops);
+      |                ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c: In function ‘bbswitch_exit’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:414:5: error: implicit declaration of function ‘remove_proc_entry’ [-Werror=implicit-function-declaration]
+  414 |     remove_proc_entry("bbswitch", acpi_root_dir);
+      |     ^~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0] Error 2

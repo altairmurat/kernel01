@@ -1,0 +1,30 @@
+diff --git a/silk.c b/silk.c
+index d2f9d3c..3fe6dfa 100644
+--- a/silk.c
++++ b/silk.c
+@@ -6,7 +6,7 @@
+ 
+ #include <linux/proc_fs.h>
+ 
+-#include "config.h"
++#include <linux/kconfig.h>
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Greg Kroah-Hartman and Nate Brune, adjusted by kmille");
+@@ -97,6 +97,16 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 
+ 
+ 
++static const struct usb_device_id whitelist_table[] = {
++    { USB_DEVICE(0x1234, 0x5678) },
++    { } /* Terminating entry */
++};
++
++static const struct usb_device_id whitelist_table[] = {
++    { USB_DEVICE(0x1234, 0x5678) },
++    { } /* Terminating entry */
++};
++
+ static void panic_time(struct usb_device *usb)
+ {
+   int ret = 0;

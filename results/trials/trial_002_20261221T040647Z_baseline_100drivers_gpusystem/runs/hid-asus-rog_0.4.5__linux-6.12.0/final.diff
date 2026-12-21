@@ -1,0 +1,16 @@
+diff --git a/src/hid-asus-rog.c b/src/hid-asus-rog.c
+index 6e216ff..8076573 100644
+--- a/src/hid-asus-rog.c
++++ b/src/hid-asus-rog.c
+@@ -309,6 +309,11 @@ static int asus_event(struct hid_device *hdev, struct hid_field *field,
+ 	return 0;
+ }
+ 
++static const __u8 *asus_report_fixup(struct hid_device *hdev, const __u8 *report, unsigned int *size)
++{
++    return report;
++}
++
+ static int asus_raw_event(struct hid_device *hdev,
+ 		struct hid_report *report, u8 *data, int size)
+ {

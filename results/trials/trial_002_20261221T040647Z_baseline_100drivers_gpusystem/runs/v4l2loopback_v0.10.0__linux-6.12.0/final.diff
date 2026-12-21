@@ -1,0 +1,45 @@
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index 701d684..81b0ebc 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -643,7 +643,8 @@ static int vidioc_querycap(struct file *file, void *priv, struct v4l2_capability
+ 	struct v4l2_loopback_device *dev = v4l2loopback_getdevice(file);
+ 	int devnr = ((struct v4l2loopback_private *)video_get_drvdata(dev->vdev))->devicenr;
+ 
+-	strlcpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
++	strncpy(cap->driver, "v4l2 loopback", sizeof(cap->driver) - 1);
++cap->driver[sizeof(cap->driver) - 1] = '\0';
+ 
+ 	vidioc_fill_name(cap->card, sizeof(cap->card), devnr);
+ 
+@@ -1254,7 +1255,8 @@ static int vidioc_enum_output(struct file *file, void *fh, struct v4l2_output *o
+ 	memset(outp, 0, sizeof(*outp));
+ 
+ 	outp->index = index;
+-	strlcpy(outp->name, "loopback in", sizeof(outp->name));
++	strncpy(outp->name, "loopback in", sizeof(outp->name) - 1);
++outp->name[sizeof(outp->name) - 1] = '\0';
+ 	outp->type = V4L2_OUTPUT_TYPE_ANALOG;
+ 	outp->audioset = 0;
+ 	outp->modulator = 0;
+@@ -1316,7 +1318,8 @@ static int vidioc_enum_input(struct file *file, void *fh, struct v4l2_input *inp
+ 	memset(inp, 0, sizeof(*inp));
+ 
+ 	inp->index = index;
+-	strlcpy(inp->name, "loopback", sizeof(inp->name));
++	strncpy(inp->name, "loopback", sizeof(inp->name) - 1);
++inp->name[sizeof(inp->name) - 1] = '\0';
+ 	inp->type = V4L2_INPUT_TYPE_CAMERA;
+ 	inp->audioset = 0;
+ 	inp->tuner = 0;
+@@ -1515,7 +1518,9 @@ static int vidioc_qbuf(struct file *file, void *private_data, struct v4l2_buffer
+ 	case V4L2_BUF_TYPE_VIDEO_OUTPUT:
+ 		dprintkrw("output QBUF pos: %d index: %d\n", dev->write_position, index);
+ 		if (buf->timestamp.tv_sec == 0 && buf->timestamp.tv_usec == 0)
+-			do_gettimeofday(&b->buffer.timestamp);
++			ktime_get_real_ts64(&ts);
++b->buffer.timestamp.tv_sec = ts.tv_sec;
++b->buffer.timestamp.tv_usec = ts.tv_nsec / 1000;
+ 		else
+ 			b->buffer.timestamp = buf->timestamp;
+ 		b->buffer.bytesused = buf->bytesused;

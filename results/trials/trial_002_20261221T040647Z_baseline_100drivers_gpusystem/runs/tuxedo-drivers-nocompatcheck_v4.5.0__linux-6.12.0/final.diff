@@ -1,0 +1,44 @@
+diff --git a/src/clevo_wmi.c b/src/clevo_wmi.c
+index 254746c..4b14c3e 100644
+--- a/src/clevo_wmi.c
++++ b/src/clevo_wmi.c
+@@ -55,12 +55,12 @@ static int clevo_wmi_evaluate(u32 wmi_method_id, u32 wmi_arg, union acpi_object
+ 	return return_status;
+ }
+ 
+-int clevo_wmi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
++static int clevo_wmi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
+ {
+ 	return clevo_wmi_evaluate(cmd, arg, result_value);
+ }
+ 
+-int clevo_wmi_interface_method_call_pkgbuf(u8 cmd, u8 *arg, u32 length, union acpi_object **result_value)
++static int clevo_wmi_interface_method_call_pkgbuf(u8 cmd, u8 *arg, u32 length, union acpi_object **result_value)
+ {
+ 	pr_info("%s: unsupported wmi method call; ignoring cmd 0x%02x; please use acpi interface\n",
+ 			__func__, cmd);
+diff --git a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+index 60bb902..dfae23c 100644
+--- a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
++++ b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+@@ -34,13 +34,13 @@
+ // This check was not in place before 2023, so we continue to assume
+ // compatibility for devices <= Intel Core i 12th Gen and <= AMD Ryzen 5th Gen
+ static const struct x86_cpu_id skip_tuxedo_dmi_string_check_match[] = {
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE_YONAH, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_MEROM, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_MEROM_L, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_PENRYN, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_DUNNINGTON, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM_G, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_CORE_YONAH, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_CORE2_MEROM, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_CORE2_MEROM_L, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_CORE2_PENRYN, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_CORE2_DUNNINGTON, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_NEHALEM, NULL),
++	X86_MATCH_VENDOR_FAM_MODEL(INTEL, INTEL_FAM6_NEHALEM_G, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM_EP, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM_EX, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(WESTMERE, NULL),

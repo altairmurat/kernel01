@@ -1,0 +1,52 @@
+diff --git a/src/clevo_acpi.c b/src/clevo_acpi.c
+index f0dc8c8..60071e1 100644
+--- a/src/clevo_acpi.c
++++ b/src/clevo_acpi.c
+@@ -125,7 +125,7 @@ static int clevo_acpi_evaluate_pkgbuf(struct acpi_device *device, u8 cmd, u8 *ar
+ 	return status;
+ }
+ 
+-int clevo_acpi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
++static int clevo_acpi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
+ {
+ 	int status = 0;
+ 
+diff --git a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+index 60bb902..1bc2e53 100644
+--- a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
++++ b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+@@ -34,7 +34,7 @@
+ // This check was not in place before 2023, so we continue to assume
+ // compatibility for devices <= Intel Core i 12th Gen and <= AMD Ryzen 5th Gen
+ static const struct x86_cpu_id skip_tuxedo_dmi_string_check_match[] = {
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE_YONAH, NULL),
++	#define X86_MATCH_INTEL_FAM6_MODEL(family, model) { X86_VENDOR_INTEL, family, model, X86_FEATURE_MASK_ANY, 0, X86_FEATURE_MASK_ANY }
+ 	X86_MATCH_INTEL_FAM6_MODEL(CORE2_MEROM, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(CORE2_MEROM_L, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(CORE2_PENRYN, NULL),
+diff --git a/src/tuxedo_io/tuxedo_io.c b/src/tuxedo_io/tuxedo_io.c
+index 2ba6ded..9ee4d8b 100644
+--- a/src/tuxedo_io/tuxedo_io.c
++++ b/src/tuxedo_io/tuxedo_io.c
+@@ -115,7 +115,7 @@ static int tdp_max_gmxxgxx[] = { 0x50, 0x50, 0x64 };
+ static int *tdp_min_defs = NULL;
+ static int *tdp_max_defs = NULL;
+ 
+-void uw_id_tdp(void)
++static void uw_id_tdp(void)
+ {
+ 	if (uw_feats->model == UW_MODEL_PH4TUX) {
+ 		tdp_min_defs = tdp_min_ph4tux;
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+index 59fd9be..b0b6ff7 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+@@ -76,7 +76,7 @@ static int __nb05_wmi_aa_method(struct wmi_device *wdev, u32 wmi_method_id,
+ 	return 0;
+ }
+ 
+-int nb05_wmi_aa_method(u32 wmi_method_id, u64 *in, u64 *out)
++static int nb05_wmi_aa_method(u32 wmi_method_id, u64 *in, u64 *out)
+ {
+ 	if (__wmi_dev)
+ 		return __nb05_wmi_aa_method(__wmi_dev, wmi_method_id, in, out);

@@ -1,0 +1,45 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.41 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:35:5: error: expected identifier or ‘(’ before ‘.’ token
+   35 |     .proc_open = bbswitch_open,
+      |     ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:51:5: error: expected identifier or ‘(’ before ‘.’ token
+   51 |     .proc_open = bbswitch_open,
+      |     ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:366:31: error: conflicting type qualifiers for ‘bbswitch_fops’
+  366 | static struct file_operations bbswitch_fops = {
+      |                               ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:27:30: note: previous definition of ‘bbswitch_fops’ with type ‘const struct proc_ops’
+   27 | static const struct proc_ops bbswitch_fops = {
+      |                              ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c: In function ‘bbswitch_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:390:18: error: implicit declaration of function ‘DEVICE_ACPI_HANDLE’ [-Werror=implicit-function-declaration]
+  390 |         handle = DEVICE_ACPI_HANDLE(&pdev->dev);
+      |                  ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:390:16: error: assignment to ‘acpi_handle’ {aka ‘void *’} from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  390 |         handle = DEVICE_ACPI_HANDLE(&pdev->dev);
+      |                ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:437:63: error: passing argument 4 of ‘proc_create’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  437 |     acpi_entry = proc_create("bbswitch", 0664, acpi_root_dir, &bbswitch_fops);
+      |                                                               ^~~~~~~~~~~~~~
+      |                                                               |
+      |                                                               struct file_operations *
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.c:15:
+./include/linux/proc_fs.h:110:122: note: expected ‘const struct proc_ops *’ but argument is of type ‘struct file_operations *’
+  110 | struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct proc_ops *proc_ops);
+      |                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0/bbswitch.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/bbswitch_v0.4.2__linux-6.1.0] Error 2

@@ -1,0 +1,190 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.50 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c: In function ‘ch341_spi_set_cs’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:406:26: error: comparison between pointer and integer [-Werror]
+  406 |     if (spi->chip_select > CH341_SPI_MAX_NUM_DEVICES)
+      |                          ^
+In file included from ./include/linux/device.h:15,
+                 from ./include/linux/usb.h:19,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:48:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:30:38: error: format ‘%d’ expects argument of type ‘int’, but argument 4 has type ‘u8 *’ {aka ‘unsigned char *’} [-Werror=format=]
+   30 | #define DEV_ERR(d,f,...)  dev_err (d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                                      ^~~~~~
+./include/linux/dev_printk.h:110:30: note: in definition of macro ‘dev_printk_index_wrap’
+  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+      |                              ^~~
+./include/linux/dev_printk.h:154:56: note: in expansion of macro ‘dev_fmt’
+  154 |         dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
+      |                                                        ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:30:27: note: in expansion of macro ‘dev_err’
+   30 | #define DEV_ERR(d,f,...)  dev_err (d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:408:9: note: in expansion of macro ‘DEV_ERR’
+  408 |         DEV_ERR (CH341_IF_ADDR, "invalid CS value %d, 0~%d are available",
+      |         ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:413:40: error: invalid operands to binary << (have ‘int’ and ‘u8 *’ {aka ‘unsigned char *’})
+  413 |         ch341_dev->gpio_io_data &= ~(1 << spi->chip_select);
+      |                                        ^~
+      |                                        |
+      |                                        u8 * {aka unsigned char *}
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:415:39: error: invalid operands to binary << (have ‘int’ and ‘u8 *’ {aka ‘unsigned char *’})
+  415 |         ch341_dev->gpio_io_data |= (1 << spi->chip_select);
+      |                                       ^~
+      |                                       |
+      |                                       u8 * {aka unsigned char *}
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c: In function ‘ch341_spi_setup’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:647:26: error: invalid operands to binary << (have ‘int’ and ‘u8 *’ {aka ‘unsigned char *’})
+  647 |     uint8_t cs_mask = (1 << spi->chip_select);
+      |                          ^~
+      |                          |
+      |                          u8 * {aka unsigned char *}
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c: In function ‘ch341_spi_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:671:23: error: assignment to ‘struct spi_master *’ from incompatible pointer type ‘struct spi_controller *’ [-Werror=incompatible-pointer-types]
+  671 |     ch341_dev->master = spi_alloc_master(CH341_IF_ADDR, sizeof(struct ch341_device*));
+      |                       ^
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:679:38: error: passing argument 1 of ‘spi_controller_get_devdata’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  679 |     ch341_spi_maser_to_dev (ch341_dev->master) = ch341_dev;
+      |                             ~~~~~~~~~^~~~~~~~
+      |                                      |
+      |                                      struct spi_master *
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:333:87: note: in definition of macro ‘ch341_spi_maser_to_dev’
+  333 | #define ch341_spi_maser_to_dev(m) *((struct ch341_device**)spi_controller_get_devdata(m))
+      |                                                                                       ^
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:49:
+./include/linux/spi/spi.h:777:71: note: expected ‘struct spi_controller *’ but argument is of type ‘struct spi_master *’
+  777 | static inline void *spi_controller_get_devdata(struct spi_controller *ctlr)
+      |                                                ~~~~~~~~~~~~~~~~~~~~~~~^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:682:22: error: invalid use of undefined type ‘struct spi_master’
+  682 |     ch341_dev->master->bus_num = -1;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:683:22: error: invalid use of undefined type ‘struct spi_master’
+  683 |     ch341_dev->master->num_chipselect = CH341_SPI_MAX_NUM_DEVICES;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:684:22: error: invalid use of undefined type ‘struct spi_master’
+  684 |     ch341_dev->master->mode_bits = SPI_MODE_3 | SPI_LSB_FIRST | SPI_NO_CS;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:686:22: error: invalid use of undefined type ‘struct spi_master’
+  686 |     ch341_dev->master->flags = SPI_CONTROLLER_MUST_RX | SPI_CONTROLLER_MUST_TX;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:693:22: error: invalid use of undefined type ‘struct spi_master’
+  693 |     ch341_dev->master->bits_per_word_mask = SPI_BPW_MASK(8);
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:695:22: error: invalid use of undefined type ‘struct spi_master’
+  695 |     ch341_dev->master->transfer_one_message = ch341_spi_transfer_one_message;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:696:22: error: invalid use of undefined type ‘struct spi_master’
+  696 |     ch341_dev->master->setup = ch341_spi_setup;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:697:22: error: invalid use of undefined type ‘struct spi_master’
+  697 |     ch341_dev->master->max_speed_hz = CH341_SPI_MAX_FREQ;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:698:22: error: invalid use of undefined type ‘struct spi_master’
+  698 |     ch341_dev->master->min_speed_hz = CH341_SPI_MIN_FREQ;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:701:19: error: implicit declaration of function ‘spi_register_master’; did you mean ‘spi_register_driver’? [-Werror=implicit-function-declaration]
+  701 |     if ((result = spi_register_master (ch341_dev->master)))
+      |                   ^~~~~~~~~~~~~~~~~~~
+      |                   spi_register_driver
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:704:9: error: implicit declaration of function ‘spi_master_put’; did you mean ‘spi_dev_put’? [-Werror=implicit-function-declaration]
+  704 |         spi_master_put(ch341_dev->master);
+      |         ^~~~~~~~~~~~~~
+      |         spi_dev_put
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:710:85: error: invalid use of undefined type ‘struct spi_master’
+  710 |     DEV_INFO (CH341_IF_ADDR, "SPI master connected to SPI bus %d", ch341_dev->master->bus_num);
+      |                                                                                     ^~
+./include/linux/dev_printk.h:110:37: note: in definition of macro ‘dev_printk_index_wrap’
+  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+      |                                     ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:32:27: note: in expansion of macro ‘dev_info’
+   32 | #define DEV_INFO(d,f,...) dev_info(d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:710:5: note: in expansion of macro ‘DEV_INFO’
+  710 |     DEV_INFO (CH341_IF_ADDR, "SPI master connected to SPI bus %d", ch341_dev->master->bus_num);
+      |     ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:720:57: error: invalid use of undefined type ‘struct spi_master’
+  720 |         ch341_spi_devices[i].bus_num = ch341_dev->master->bus_num;
+      |                                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:721:61: error: passing argument 1 of ‘spi_new_device’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  721 |         if ((ch341_dev->slaves[i] = spi_new_device(ch341_dev->master, &ch341_spi_devices[i])))
+      |                                                    ~~~~~~~~~^~~~~~~~
+      |                                                             |
+      |                                                             struct spi_master *
+./include/linux/spi/spi.h:1682:16: note: expected ‘struct spi_controller *’ but argument is of type ‘struct spi_master *’
+ 1682 | spi_new_device(struct spi_controller *, struct spi_board_info *);
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:724:40: error: invalid use of undefined type ‘struct spi_master’
+  724 |                       ch341_dev->master->bus_num, ch341_spi_devices[i].chip_select);
+      |                                        ^~
+./include/linux/dev_printk.h:110:37: note: in definition of macro ‘dev_printk_index_wrap’
+  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+      |                                     ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:32:27: note: in expansion of macro ‘dev_info’
+   32 | #define DEV_INFO(d,f,...) dev_info(d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:723:13: note: in expansion of macro ‘DEV_INFO’
+  723 |             DEV_INFO (CH341_IF_ADDR, "SPI device /dev/spidev%d.%d created",
+      |             ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c: In function ‘ch341_spi_remove’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:744:9: error: implicit declaration of function ‘spi_unregister_master’; did you mean ‘spi_unregister_driver’? [-Werror=implicit-function-declaration]
+  744 |         spi_unregister_master (ch341_dev->master);
+      |         ^~~~~~~~~~~~~~~~~~~~~
+      |         spi_unregister_driver
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:753:6: error: no previous prototype for ‘ch341_irq_enable_disable’ [-Werror=missing-prototypes]
+  753 | void ch341_irq_enable_disable (struct irq_data *data, bool enable)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:773:6: error: no previous prototype for ‘ch341_irq_enable’ [-Werror=missing-prototypes]
+  773 | void ch341_irq_enable (struct irq_data *data)
+      |      ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:778:6: error: no previous prototype for ‘ch341_irq_disable’ [-Werror=missing-prototypes]
+  778 | void ch341_irq_disable (struct irq_data *data)
+      |      ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:783:5: error: no previous prototype for ‘ch341_irq_set_type’ [-Werror=missing-prototypes]
+  783 | int ch341_irq_set_type (struct irq_data *data, unsigned int type)
+      |     ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:900:6: error: no previous prototype for ‘ch341_gpio_read_inputs’ [-Werror=missing-prototypes]
+  900 | void ch341_gpio_read_inputs (struct ch341_device* ch341_dev)
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1011:5: error: no previous prototype for ‘ch341_gpio_get’ [-Werror=missing-prototypes]
+ 1011 | int ch341_gpio_get (struct gpio_chip *chip, unsigned offset)
+      |     ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1032:5: error: no previous prototype for ‘ch341_gpio_get_multiple’ [-Werror=missing-prototypes]
+ 1032 | int ch341_gpio_get_multiple (struct gpio_chip *chip,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1059:6: error: no previous prototype for ‘ch341_gpio_set’ [-Werror=missing-prototypes]
+ 1059 | void ch341_gpio_set (struct gpio_chip *chip, unsigned offset, int value)
+      |      ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1081:6: error: no previous prototype for ‘ch341_gpio_set_multiple’ [-Werror=missing-prototypes]
+ 1081 | void ch341_gpio_set_multiple (struct gpio_chip *chip,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1113:5: error: no previous prototype for ‘ch341_gpio_get_direction’ [-Werror=missing-prototypes]
+ 1113 | int ch341_gpio_get_direction (struct gpio_chip *chip, unsigned offset)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1132:5: error: no previous prototype for ‘ch341_gpio_set_direction’ [-Werror=missing-prototypes]
+ 1132 | int ch341_gpio_set_direction (struct gpio_chip *chip, unsigned offset, bool input)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1163:5: error: no previous prototype for ‘ch341_gpio_direction_input’ [-Werror=missing-prototypes]
+ 1163 | int ch341_gpio_direction_input (struct gpio_chip *chip, unsigned offset)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1168:5: error: no previous prototype for ‘ch341_gpio_direction_output’ [-Werror=missing-prototypes]
+ 1168 | int ch341_gpio_direction_output (struct gpio_chip *chip, unsigned offset, int value)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.c:1179:5: error: no previous prototype for ‘ch341_gpio_to_irq’ [-Werror=missing-prototypes]
+ 1179 | int ch341_gpio_to_irq (struct gpio_chip *chip, unsigned offset)
+      |     ^~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0/spi-ch341-usb.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/spi-ch341-usb_legacy__linux-6.12.0] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

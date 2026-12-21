@@ -1,0 +1,15 @@
+diff --git a/hid-ftec.c b/hid-ftec.c
+index 54cbfc4..e5d1e44 100644
+--- a/hid-ftec.c
++++ b/hid-ftec.c
+@@ -437,8 +437,8 @@ static int ftec_client_ll_raw_request(struct hid_device *hdev,
+ 	params = (__type*)buf;
+ 
+ #define	get_effect \
+-	struct ff_effect *effect; \
+-	if (!(effect = get_effect(drv_data, params->id, reportnum)))  \
++	
++	struct ff_effect *effect; \n	if (!(effect = get_effect(drv_data, params->id, reportnum)))  \
+ 	    return 0; \
+ 
+ 	switch (reportnum) {

@@ -1,0 +1,83 @@
+diff --git a/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c b/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c
+index bdba575..77623b9 100644
+--- a/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c
++++ b/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c
+@@ -40,7 +40,10 @@ int	rwnx_plat_userconfig_load_8800d80(struct rwnx_hw *rwnx_hw){
+     char *filename = FW_USERCONFIG_NAME_8800D80;
+ 
+ #ifndef ANDROID_PLATFORM
+-            sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800D80");
++            char temp_path[FW_PATH_MAX_LEN];
++        snprintf(temp_path, sizeof(temp_path), "%s/%s", aic_fw_path, "aic8800D80");
++        strncpy(aic_fw_path, temp_path, sizeof(aic_fw_path));
++        aic_fw_path[sizeof(aic_fw_path) - 1] = '\0';
+ #endif
+ 
+     AICWFDBG(LOGINFO, "userconfig file path:%s \r\n", filename);
+diff --git a/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80x2.c b/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80x2.c
+index ef62e86..457e298 100644
+--- a/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80x2.c
++++ b/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80x2.c
+@@ -41,7 +41,10 @@ int	rwnx_plat_userconfig_load_8800d80x2(struct rwnx_hw *rwnx_hw){
+     char *filename = FW_USERCONFIG_NAME_8800D80X2;
+ 
+ #ifndef ANDROID_PLATFORM
+-    sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800D80X2");
++    char temp_path[FW_PATH_MAX_LEN];
++        snprintf(temp_path, sizeof(temp_path), "%s/%s", aic_fw_path, "aic8800D80X2");
++        strncpy(aic_fw_path, temp_path, sizeof(aic_fw_path));
++        aic_fw_path[sizeof(aic_fw_path) - 1] = '\0';
+ #endif
+ 
+     AICWFDBG(LOGINFO, "userconfig file path:%s \r\n", filename);
+diff --git a/drivers/aic8800/aic8800_fdrv/rwnx_msg_rx.c b/drivers/aic8800/aic8800_fdrv/rwnx_msg_rx.c
+index b02a116..2585a87 100644
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_msg_rx.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_msg_rx.c
+@@ -825,7 +825,7 @@ static inline int rwnx_rx_scanu_result_ind(struct rwnx_hw *rwnx_hw,
+ #endif
+ 
+     }
+-putbss:
++// putbss:
+     if (bss != NULL)
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 9, 0)
+ 	cfg80211_put_bss(bss);
+diff --git a/drivers/aic8800/aic8800_fdrv/rwnx_platform.c b/drivers/aic8800/aic8800_fdrv/rwnx_platform.c
+index b85aa5b..e298695 100644
+--- a/drivers/aic8800/aic8800_fdrv/rwnx_platform.c
++++ b/drivers/aic8800/aic8800_fdrv/rwnx_platform.c
+@@ -14,6 +14,9 @@
+ #include <linux/vmalloc.h>
+ 
+ #include "rwnx_platform.h"
++#include "aic8800_common.h"
++#include "aic8800_common.h"
++#include "aic8800_common.h"
+ #include "reg_access.h"
+ #include "hal_desc.h"
+ #include "rwnx_main.h"
+@@ -1808,7 +1811,10 @@ static int rwnx_plat_patch_load(struct rwnx_hw *rwnx_hw)
+         }
+     } else if(rwnx_hw->usbdev->chipid == PRODUCT_ID_AIC8800D80N) {
+ #ifndef ANDROID_PLATFORM
+-        sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800D80N");
++        char temp_path[FW_PATH_MAX_LEN];
++        snprintf(temp_path, sizeof(temp_path), "%s/%s", aic_fw_path, "aic8800D80N");
++        strncpy(aic_fw_path, temp_path, sizeof(aic_fw_path));
++        aic_fw_path[sizeof(aic_fw_path) - 1] = '\0';
+ #endif
+         if (testmode == FW_NORMAL_MODE) {
+             ret = aicwf_plat_patch_load_8800d80n(rwnx_hw);
+@@ -1838,7 +1844,10 @@ static int rwnx_plat_patch_load(struct rwnx_hw *rwnx_hw)
+     }
+     else if(rwnx_hw->usbdev->chipid == PRODUCT_ID_AIC8800DLN) {
+ #ifndef ANDROID_PLATFORM
+-        sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800DLN");
++        char temp_path[FW_PATH_MAX_LEN];
++        snprintf(temp_path, sizeof(temp_path), "%s/%s", aic_fw_path, "aic8800DLN");
++        strncpy(aic_fw_path, temp_path, sizeof(aic_fw_path));
++        aic_fw_path[sizeof(aic_fw_path) - 1] = '\0';
+ #endif
+         if (testmode == FW_NORMAL_MODE) {
+             aicwf_patch_config_8800dln(rwnx_hw);

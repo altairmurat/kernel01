@@ -1,0 +1,22 @@
+diff --git a/gslx680_ts_acpi.c b/gslx680_ts_acpi.c
+index 748cedb..07c67b9 100644
+--- a/gslx680_ts_acpi.c
++++ b/gslx680_ts_acpi.c
+@@ -663,7 +663,7 @@ release:
+ 	return 0;
+ }
+ 
+-int gsl_ts_remove(struct i2c_client *client) {
++static int gsl_ts_remove(struct i2c_client *client) {
+ 	/* Power the device off */
+ 	gsl_ts_power(client, true);
+ 	return 0;
+@@ -749,7 +749,7 @@ MODULE_DEVICE_TABLE(of, gsl_ts_of_match);
+ #endif
+ 
+ static struct i2c_driver gslx680_ts_driver = {
+-	.probe = gsl_ts_probe,
++	.probe = (int (*)(struct i2c_client *, const struct i2c_device_id *))gsl_ts_probe,
+ 	.remove = gsl_ts_remove,
+ 	.id_table = gsl_ts_i2c_id,
+ 	.driver = {

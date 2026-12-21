@@ -1,0 +1,62 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.47 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c: In function ‘asus_fan_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:709:22: error: statement with no effect [-Werror=unused-value]
+  709 |                      &platform_attribute_group);
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:709:47: error: expected ‘;’ before ‘)’ token
+  709 |                      &platform_attribute_group);
+      |                                               ^
+      |                                               ;
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:709:47: error: expected statement before ‘)’ token
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:722:12: error: invalid storage class for function ‘asus_fan_remove’
+  722 | static int asus_fan_remove(struct platform_device *device) {
+      |            ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:753:19: error: invalid storage class for function ‘fan_init’
+  753 | static int __init fan_init(void) {
+      |                   ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:803:20: error: invalid storage class for function ‘fan_exit’
+  803 | static void __exit fan_exit(void) {
+      |                    ^~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:8:
+./include/linux/module.h:131:49: error: invalid storage class for function ‘__inittest’
+  131 |         static inline initcall_t __maybe_unused __inittest(void)                \
+      |                                                 ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:811:1: note: in expansion of macro ‘module_init’
+  811 | module_init(fan_init);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:811:1: error: ‘alias’ attribute ignored [-Werror=attributes]
+./include/linux/module.h:139:49: error: invalid storage class for function ‘__exittest’
+  139 |         static inline exitcall_t __maybe_unused __exittest(void)                \
+      |                                                 ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:812:1: note: in expansion of macro ‘module_exit’
+  812 | module_exit(fan_exit);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:812:1: error: ‘alias’ attribute ignored [-Werror=attributes]
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:812:1: error: expected declaration or statement at end of input
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:209:12: error: ‘asus_fan_remove’ declared ‘static’ but never defined [-Werror=unused-function]
+  209 | static int asus_fan_remove(struct platform_device *device);
+      |            ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:218:20: error: ‘fan_exit’ declared ‘static’ but never defined [-Werror=unused-function]
+  218 | static void __exit fan_exit(void);
+      |                    ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.c:219:19: error: ‘fan_init’ declared ‘static’ but never defined [-Werror=unused-function]
+  219 | static int __init fan_init(void);
+      |                   ^~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0/asus_fan.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/asus-fan_v0.9.1__linux-6.6.0] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

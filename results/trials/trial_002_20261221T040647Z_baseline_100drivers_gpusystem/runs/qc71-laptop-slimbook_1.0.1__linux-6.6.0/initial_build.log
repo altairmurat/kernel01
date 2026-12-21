@@ -1,0 +1,63 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.75 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/ec.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/features.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/main.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/misc.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/pdev.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/events.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/debugfs.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_lightbar.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/battery.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/hwmon.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/hwmon_fan.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/hwmon_pwm.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/fan.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/fan.c: In function ‘qc71_fan_set_mode’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/fan.c:197:32: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  197 |                         (void) ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/fan.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/pdev.c: In function ‘custom_tdp_store’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/pdev.c:409:25: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  409 |                         ec_write_byte(0x727, status);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/pdev.c:418:25: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  418 |                         ec_write_byte(0x727, status);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.c: In function ‘qc71_keyboard_led_set_brightness’:
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.c:33:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   33 |     ec_write_byte(KBD_BACKLIGHT_RGB_RED_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, red) );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.c:34:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   34 |     ec_write_byte(KBD_BACKLIGHT_RGB_GREEN_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, green) );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.c:35:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   35 |     ec_write_byte(KBD_BACKLIGHT_RGB_BLUE_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, blue) );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.c:39:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   39 |     ec_write_byte(TRIGGER_1_ADDR, data | 0x20);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.c:43:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   43 |     ec_write_byte(CTRL_2_ADDR, data);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/led_keyboard.o] Error 1
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0/pdev.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_002_20261221T040647Z_baseline_100drivers_gpusystem/qc71-laptop-slimbook_1.0.1__linux-6.6.0] Error 2
+make: *** [Makefile:234: __sub-make] Error 2
