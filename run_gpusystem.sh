@@ -41,17 +41,19 @@ for i in $(seq 1 30); do
     sleep 1
 done
 
-echo "=== [3/4] Проверка модели qwen2.5-coder:14b ==="
-"$OLLAMA_BIN" pull qwen2.5-coder:14b
+MODEL="${MODEL:-qwen2.5-coder:32b}"
 
-echo "=== [4/4] Запуск ремонта драйверов на выделенной GPU ==="
+echo "=== [3/4] Проверка / скачивание модели ${MODEL} ==="
+"$OLLAMA_BIN" pull "$MODEL"
+
+echo "=== [4/4] Запуск ремонта драйверов на выделенной GPU (${MODEL}) ==="
 python3 -u agent.py \
     --drivers-dir ./driver_pool \
     --kernels-dir ./kernels \
-    --model qwen2.5-coder:14b \
+    --model "$MODEL" \
     --base-url "http://${OLLAMA_HOST}/v1" \
     --num-ctx 16384 \
-    --max-iterations 30 \
-    --tag baseline_100drivers_30iter \
-    --note "Ablation: Baseline Qwen 14B with max_iterations=30 (vs 12 in trial_002)" \
+    --max-iterations 12 \
+    --tag baseline_100drivers_qwen32b \
+    --note "Ablation: Stronger model qwen2.5-coder:32b (vanilla baseline, 12 iter vs 14b in trial_002)" \
     "$@"
