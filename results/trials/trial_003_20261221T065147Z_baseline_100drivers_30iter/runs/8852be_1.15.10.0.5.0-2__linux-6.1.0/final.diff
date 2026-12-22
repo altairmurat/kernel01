@@ -1,0 +1,66 @@
+diff --git a/src/os_dep/linux/os_intfs.c b/src/os_dep/linux/os_intfs.c
+index 84b22d7..a9292bd 100644
+--- a/src/os_dep/linux/os_intfs.c
++++ b/src/os_dep/linux/os_intfs.c
+@@ -291,7 +291,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 	rtw_adapter_proc_init(dev);
+ 
+ #ifdef CONFIG_RTW_NAPI
+-	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
++	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll);
+ #endif /* CONFIG_RTW_NAPI */
+ 
+ 	return 0;
+diff --git a/src/os_dep/osdep_service_linux.c b/src/os_dep/osdep_service_linux.c
+index f18987e..4f1e580 100644
+--- a/src/os_dep/osdep_service_linux.c
++++ b/src/os_dep/osdep_service_linux.c
+@@ -847,7 +847,7 @@ u64 rtw_division64(u64 x, u64 y)
+ inline u32 rtw_random32(void)
+ {
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
+-	return prandom_u32();
++	return prandom_u32_max(U32_MAX);
+ #elif (LINUX_VERSION_CODE <= KERNEL_VERSION(2, 6, 18))
+ 	u32 random_int;
+ 	get_random_bytes(&random_int , 4);
+diff --git a/src/platform/platform_linux_pc_pci.c b/src/platform/platform_linux_pc_pci.c
+index 7d36710..c538944 100644
+--- a/src/platform/platform_linux_pc_pci.c
++++ b/src/platform/platform_linux_pc_pci.c
+@@ -27,7 +27,7 @@ void pci_cache_wback(struct pci_dev *hwdev,
+ 		if (g_pcie_reserved_mem_dev)
+ 			hwdev->dev.dma_mask = NULL;
+ #endif
+-	  	pci_dma_sync_single_for_device(hwdev, *bus_addr, size,
++	  	dma_sync_single_for_device(hwdev, *bus_addr, size,
+ 					direction);
+ 	} else
+ 		RTW_ERR("pcie hwdev handle or bus addr is NULL!\n");
+@@ -40,7 +40,7 @@ void pci_cache_inv(struct pci_dev *hwdev,
+ 		if (g_pcie_reserved_mem_dev)
+ 			hwdev->dev.dma_mask = NULL;
+ #endif
+-		pci_dma_sync_single_for_cpu(hwdev, *bus_addr, size, direction);
++		dma_sync_single_for_cpu(hwdev, *bus_addr, size, direction);
+ 	} else
+ 		RTW_ERR("pcie hwdev handle or bus addr is NULL!\n");
+ }
+@@ -53,7 +53,7 @@ void pci_get_bus_addr(struct pci_dev *hwdev,
+ 		if (g_pcie_reserved_mem_dev)
+ 			hwdev->dev.dma_mask = NULL;
+ #endif
+-		*bus_addr = pci_map_single(hwdev, vir_addr, size, direction);
++		*bus_addr = dma_map_single(hwdev, vir_addr, size, direction);
+ 	} else {
+ 		RTW_ERR("pcie hwdev handle is NULL!\n");
+ 		*bus_addr = (dma_addr_t)virt_to_phys(vir_addr);
+@@ -68,7 +68,7 @@ void pci_unmap_bus_addr(struct pci_dev *hwdev,
+ 		if (g_pcie_reserved_mem_dev)
+ 			hwdev->dev.dma_mask = NULL;
+ #endif
+-		pci_unmap_single(hwdev, *bus_addr, size, direction);
++		dma_unmap_single(hwdev, *bus_addr, size, direction);
+ 	} else
+ 		RTW_ERR("pcie hwdev handle or bus addr is NULL!\n");
+ }

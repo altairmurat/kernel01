@@ -1,0 +1,13 @@
+diff --git a/asus_fan.c b/asus_fan.c
+index ce634bd..84a8453 100644
+--- a/asus_fan.c
++++ b/asus_fan.c
+@@ -705,7 +705,7 @@ static int asus_fan_probe(struct platform_device *pdev) {
+   wdrv->platform_device = pdev;
+   platform_set_drvdata(asus->platform_device, asus);
+ 
+-  sysfs_create_group(&asus->platform_device->dev.kobj,
++  if (sysfs_create_group(&asus->platform_device->dev.kobj, &platform_attribute_group)) {
+                      &platform_attribute_group);
+ 
+   err = asus_fan_hwmon_init(asus);

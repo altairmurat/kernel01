@@ -1,0 +1,26 @@
+diff --git a/fan.c b/fan.c
+index 09fec88..ac6b8b8 100644
+--- a/fan.c
++++ b/fan.c
+@@ -194,7 +194,7 @@ int qc71_fan_set_mode(uint8_t mode)
+ 
+ 		err = qc71_fan_set_pwm(0, oldpwm);
+ 		if (err < 0)
+-			(void) ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
++			err = ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
+ 			/* try to restore automatic fan control */
+ 
+ 		break;
+diff --git a/led_keyboard.c b/led_keyboard.c
+index a8dfea6..1e169d3 100644
+--- a/led_keyboard.c
++++ b/led_keyboard.c
+@@ -30,7 +30,7 @@ static int qc71_keyboard_led_set_brightness(struct led_classdev *led_cdev,
+     int green = mcled_cdev->subled_info[1].intensity ;
+     int blue =  mcled_cdev->subled_info[2].intensity ;
+ 
+-    ec_write_byte(KBD_BACKLIGHT_RGB_RED_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, red) );
++    if (ec_write_byte(KBD_BACKLIGHT_RGB_RED_SETUP_ADDR, fixp_linear_interpolate(0, 0, U8_MAX, 0x32, red)) != 0) { return -EIO; }
+     ec_write_byte(KBD_BACKLIGHT_RGB_GREEN_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, green) );
+     ec_write_byte(KBD_BACKLIGHT_RGB_BLUE_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, blue) );
+ 

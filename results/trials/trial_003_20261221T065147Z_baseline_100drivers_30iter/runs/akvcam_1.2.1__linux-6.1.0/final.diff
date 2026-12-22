@@ -1,0 +1,13 @@
+diff --git a/src/utils.h b/src/utils.h
+index d1ff44c..2970496 100644
+--- a/src/utils.h
++++ b/src/utils.h
+@@ -88,7 +88,7 @@
+     do { \
+         akvcam_##class##_##signal##_callback signal_callback; \
+         signal_callback.user_data = receiver; \
+-        signal_callback.callback = (akvcam_##class##_##signal##_proc) method; \
++        signal_callback.callback = (void (*)(struct akvcam_device *, __u32, __s32)) method; \
+         akvcam_##class##_set_##signal##_callback(sender, signal_callback); \
+     } while (false)
+ 

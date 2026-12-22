@@ -1,0 +1,13 @@
+diff --git a/module/evdi_platform_drv.c b/module/evdi_platform_drv.c
+index c731c69..bcdfea4 100644
+--- a/module/evdi_platform_drv.c
++++ b/module/evdi_platform_drv.c
+@@ -175,7 +175,7 @@ int evdi_platform_device_count(struct device *device)
+ 
+ static struct platform_driver evdi_platform_driver = {
+ 	.probe = evdi_platform_device_probe,
+-	.remove = evdi_platform_device_remove,
++	.remove = (void (*)(struct platform_device *))evdi_platform_device_remove,
+ 	.driver = {
+ 		   .name = DRIVER_NAME,
+ 		   .mod_name = KBUILD_MODNAME,

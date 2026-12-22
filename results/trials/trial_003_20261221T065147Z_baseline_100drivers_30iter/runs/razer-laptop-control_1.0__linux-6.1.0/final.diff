@@ -1,0 +1,22 @@
+diff --git a/driver/src/razer_common.c b/driver/src/razer_common.c
+index 5ad402e..e697e41 100644
+--- a/driver/src/razer_common.c
++++ b/driver/src/razer_common.c
+@@ -51,7 +51,7 @@ static ssize_t key_colour_map_store(struct device *dev, struct device_attribute
+ static ssize_t brightness_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count) {
+ 	struct razer_laptop *laptop;
+ 	laptop = dev_get_drvdata(dev);
+-	unsigned long brightness;
++	unsigned long brightness = 0;
+ 	if (kstrtol(buf, 10, &brightness)) { // Convert users input to integer
+ 		dev_warn(dev, "User entered an invalid input for brightness");
+ 		return -EINVAL;
+@@ -75,7 +75,7 @@ static ssize_t brightness_show(struct device *dev, struct device_attribute *attr
+ 	struct razer_laptop *laptop;
+ 	laptop = dev_get_drvdata(dev);
+ 	dev_warn(dev, "Reading brightness");
+-	char req[90];
++	char req[90] = {0};
+ 	char resp[90];
+ 	memset(resp, 0x00, sizeof(resp));
+ 	memset(req, 0x00, sizeof(req));

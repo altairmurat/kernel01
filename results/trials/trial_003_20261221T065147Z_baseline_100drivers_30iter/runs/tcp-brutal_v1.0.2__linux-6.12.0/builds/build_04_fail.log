@@ -1,0 +1,24 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/tcp-brutal_v1.0.2__linux-6.12.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.12 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/tcp-brutal_v1.0.2__linux-6.12.0/brutal.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/tcp-brutal_v1.0.2__linux-6.12.0/brutal.c:38:5: error: no previous prototype for ‘tcp_sock_get_sec’ [-Werror=missing-prototypes]
+   38 | u64 tcp_sock_get_sec(const struct tcp_sock *tp)
+      |     ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/tcp-brutal_v1.0.2__linux-6.12.0/brutal.c:280:21: error: cast between incompatible function types from ‘void (*)(struct sock *, const struct rate_sample *)’ to ‘void (*)(struct sock *, u32,  int,  const struct rate_sample *)’ {aka ‘void (*)(struct sock *, unsigned int,  int,  const struct rate_sample *)’} [-Werror=cast-function-type]
+  280 |     .cong_control = (void (*)(struct sock *, u32, int, const struct rate_sample *))brutal_main,
+      |                     ^
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/tcp-brutal_v1.0.2__linux-6.12.0/brutal.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/tcp-brutal_v1.0.2__linux-6.12.0] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

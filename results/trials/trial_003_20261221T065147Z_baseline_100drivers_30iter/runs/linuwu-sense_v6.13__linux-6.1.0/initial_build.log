@@ -1,0 +1,64 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 0.83 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘acer_backlight_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:1793:27: error: ‘BACKLIGHT_POWER_ON’ undeclared (first use in this function)
+ 1793 |         bd->props.power = BACKLIGHT_POWER_ON;
+      |                           ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:1793:27: note: each undeclared identifier is reported only once for each function it appears in
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘acer_wmi_input_setup’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:2624:49: error: passing argument 2 of ‘wmi_install_notify_handler’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+ 2624 |                                                 acer_wmi_notify, NULL);
+      |                                                 ^~~~~~~~~~~~~~~
+      |                                                 |
+      |                                                 void (*)(union acpi_object *, void *)
+In file included from ./include/linux/i2c.h:13,
+                 from ./include/uapi/linux/fb.h:6,
+                 from ./include/linux/fb.h:7,
+                 from ./include/linux/backlight.h:13,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:19:
+./include/linux/acpi.h:424:60: note: expected ‘wmi_notify_handler’ {aka ‘void (*)(unsigned int,  void *)’} but argument is of type ‘void (*)(union acpi_object *, void *)’
+  424 |                                         wmi_notify_handler handler, void *data);
+      |                                         ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘battery_health_query’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:2748:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+ 2748 |         acpi_status status;
+      |         ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘battery_health_set’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:2798:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+ 2798 |         acpi_status status;
+      |         ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘predator_fan_speed_store’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:3033:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+ 3033 |         acpi_status status = acer_set_fan_speed(t_cpu_fan_speed, t_gpu_fan_speed);
+      |         ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘get_per_zone_color’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:3574:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+ 3574 |         struct get_four_zoned_kb_output out;
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: In function ‘per_zoned_rgb_kb_store’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:3638:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+ 3638 |         acpi_status status;
+      |         ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:3949:19: error: initialization of ‘int (*)(struct platform_device *)’ from incompatible pointer type ‘void (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+ 3949 |         .remove = acer_platform_remove,
+      |                   ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:3949:19: note: (near initialization for ‘acer_platform_driver.remove’)
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.c:4014:17: error: initialization discards ‘const’ qualifier from pointer target type [-Werror=discarded-qualifiers]
+ 4014 |         .info = acer_wmi_hwmon_info,
+      |                 ^~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0/src/linuwu_sense.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linuwu-sense_v6.13__linux-6.1.0] Error 2

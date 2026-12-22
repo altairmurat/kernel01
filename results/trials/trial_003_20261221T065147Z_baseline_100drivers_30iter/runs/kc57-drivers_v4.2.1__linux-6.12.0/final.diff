@@ -1,0 +1,60 @@
+diff --git a/src/clevo_acpi.c b/src/clevo_acpi.c
+index f0dc8c8..92a26e7 100644
+--- a/src/clevo_acpi.c
++++ b/src/clevo_acpi.c
+@@ -125,7 +125,7 @@ static int clevo_acpi_evaluate_pkgbuf(struct acpi_device *device, u8 cmd, u8 *ar
+ 	return status;
+ }
+ 
+-int clevo_acpi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
++static int clevo_acpi_interface_method_call(u8 cmd, u32 arg, union acpi_object **result_value)
+ {
+ 	int status = 0;
+ 
+@@ -248,7 +248,7 @@ static const struct acpi_device_id clevo_acpi_device_ids[] = {
+ static struct acpi_driver clevo_acpi_driver = {
+ 	.name = DRIVER_NAME,
+ 	.class = DRIVER_NAME,
+-	.owner = THIS_MODULE,
++	.driver_data = THIS_MODULE,
+ 	.ids = clevo_acpi_device_ids,
+ 	.flags = ACPI_DRIVER_ALL_NOTIFY_EVENTS,
+ 	.ops = {
+diff --git a/src/clevo_keyboard.h b/src/clevo_keyboard.h
+index baada50..8600da2 100644
+--- a/src/clevo_keyboard.h
++++ b/src/clevo_keyboard.h
+@@ -138,7 +138,7 @@ int clevo_evaluate_method2(u8 cmd, u32 arg, union acpi_object **result)
+ }
+ EXPORT_SYMBOL(clevo_evaluate_method2);
+ 
+-int clevo_evaluate_method_pkgbuf(u8 cmd, u8 *arg, u32 length, union acpi_object **result)
++static int clevo_evaluate_method_pkgbuf(u8 cmd, u8 *arg, u32 length, union acpi_object **result)
+ {
+ 	if (IS_ERR_OR_NULL(active_clevo_interface)) {
+ 		pr_err("clevo_keyboard: no active interface while attempting cmd %02x\n", cmd);
+diff --git a/src/tuxedo_keyboard_common.h b/src/tuxedo_keyboard_common.h
+index 1b72910..a109273 100644
+--- a/src/tuxedo_keyboard_common.h
++++ b/src/tuxedo_keyboard_common.h
+@@ -67,7 +67,7 @@ void tuxedo_keyboard_remove_driver(struct tuxedo_keyboard_driver *tk_driver);
+ /**
+  * Basically a copy of the existing report event but doesn't report unknown events
+  */
+-bool sparse_keymap_report_known_event(struct input_dev *dev, unsigned int code,
++static bool sparse_keymap_report_known_event(struct input_dev *dev, unsigned int code,
+ 					unsigned int value, bool autorelease)
+ {
+ 	const struct key_entry *ke =
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c b/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
+index 4515821..d73e47e 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
+@@ -116,6 +116,7 @@ static int tuxedo_nb05_kbd_backlight_remove(struct platform_device *pdev)
+ 
+ static struct platform_device *tuxedo_nb05_kbd_backlight_device;
+ static struct platform_driver tuxedo_nb05_kbd_backlight_driver = {
++	.remove = (int (*)(struct platform_device *))tuxedo_nb05_kbd_backlight_remove,
+ 	.driver.name = "tuxedo_nb05_kbd_backlight",
+ 	.remove = tuxedo_nb05_kbd_backlight_remove
+ };

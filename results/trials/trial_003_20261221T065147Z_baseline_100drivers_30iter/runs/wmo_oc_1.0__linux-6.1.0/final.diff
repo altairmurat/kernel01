@@ -1,0 +1,14 @@
+diff --git a/wmo_oc.c b/wmo_oc.c
+index 37e4798..0d8d875 100644
+--- a/wmo_oc.c
++++ b/wmo_oc.c
+@@ -42,7 +42,8 @@ static unsigned short patch_endpoints(unsigned short interval) {
+ 			 * This is required by the kernel documentation but it seems that some systems won't let you lock the USB device.
+ 			 * Older versions before 1.2 never called this function and still worked so we proceed even if locking fails.
+ 			 */
+-			int ret = usb_lock_device_for_reset(adapter_device, NULL);
++			int ret;
++			ret = usb_lock_device_for_reset(adapter_device, NULL);
+ 			if(ret) {
+ 				printk(KERN_ERR "wmo_oc: Warning! Failed to acquire lock for USB device (error: %d). Resetting device anyway...\n", ret);
+ 			}

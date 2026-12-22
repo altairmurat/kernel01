@@ -1,0 +1,13 @@
+diff --git a/src/buffers.c b/src/buffers.c
+index a7fd4b3..e70208f 100644
+--- a/src/buffers.c
++++ b/src/buffers.c
+@@ -104,7 +104,7 @@ akvcam_buffers_t akvcam_buffers_new(AKVCAM_RW_MODE rw_mode,
+     self->queue.mem_ops = &vb2_vmalloc_memops;
+     self->queue.ops = &akvcam_akvcam_buffers_queue_ops;
+     self->queue.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+-    self->queue.min_buffers_needed = AKVCAM_BUFFERS_MIN;
++    vb2_queue_init(&self->queue);
+ 
+     return self;
+ }

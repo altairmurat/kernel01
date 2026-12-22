@@ -1,0 +1,26 @@
+diff --git a/src/core/rtw_debug.c b/src/core/rtw_debug.c
+index 91dc0d4..c481c2e 100644
+--- a/src/core/rtw_debug.c
++++ b/src/core/rtw_debug.c
+@@ -3751,7 +3751,7 @@ ssize_t proc_set_txbf_cap(struct file *file, const char __user *buffer, size_t c
+ */
+ #ifdef CONFIG_AP_MODE
+ 
+-void dump_phl_tring_status(struct seq_file *m, _adapter *padapter, struct sta_info *psta)
++static void dump_phl_tring_status(struct seq_file *m, _adapter *padapter, struct sta_info *psta)
+ {
+ 	int i = 0;
+ 	u16 tring_len = 0;
+diff --git a/src/include/osdep_service_linux.h b/src/include/osdep_service_linux.h
+index 56ca96c..42b43a9 100644
+--- a/src/include/osdep_service_linux.h
++++ b/src/include/osdep_service_linux.h
+@@ -488,7 +488,7 @@ static inline void rtw_thread_enter(char *name)
+ 
+ static inline void rtw_thread_exit(_completion *comp)
+ {
+-	complete_and_exit(comp, 0);
++	complete(comp); return 0;
+ }
+ 
+ static inline _thread_hdl_ rtw_thread_start(int (*threadfn)(void *data),

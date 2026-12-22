@@ -1,0 +1,35 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 0.61 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c: In function ‘ayaneo_led_mc_intensity_kun’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c:426:1: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  426 | u8 zone_1 = 6;
+      | ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c:433:1: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  433 | u8 zone_2 = 9;
+      | ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c:437:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  437 |         u8 zone_3_color[3] = {color[2], color[1], color[0]};
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c:438:54: error: ‘zone_3’ undeclared (first use in this function); did you mean ‘zone_2’?
+  438 |         ayaneo_led_mc_intensity(zone_3_color, 0x03, &zone_3);
+      |                                                      ^~~~~~
+      |                                                      zone_2
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c:438:54: note: each undeclared identifier is reported only once for each function it appears in
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.c:439:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  439 |         u8 button_color[3] = {color[2], color[0], color[1]};
+      |         ^~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0/ayaneo-platform.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/ayaneo-platform_v0.2.3__linux-6.1.0] Error 2

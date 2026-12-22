@@ -1,0 +1,673 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 0.85 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:173:27: error: expected ‘:’, ‘,’, ‘;’, ‘}’ or ‘__attribute__’ before ‘=’ token
+  173 |     struct gpio_chip gpio = {0};                              // chip descriptor for GPIOs
+      |                           ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_cfg_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:212:14: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  212 |     ch341_dev->gpio_mask   = 0x3f; // default - IN: MISO, IN2 - OUT: MOSI, OUT2, SCK, CS#;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:213:14: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  213 |     ch341_dev->gpio_num    = 0;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:214:14: error: ‘struct ch341_device’ has no member named ‘gpio_thread’
+  214 |     ch341_dev->gpio_thread = 0;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:216:14: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  216 |     ch341_dev->irq_num     = 0;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:217:14: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  217 |     ch341_dev->irq_base    = 0;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:218:14: error: ‘struct ch341_device’ has no member named ‘irq_hw’
+  218 |     ch341_dev->irq_hw      = -1;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:268:22: error: ‘struct ch341_device’ has no member named ‘gpio_names’
+  268 |             ch341_dev->gpio_names  [ch341_dev->gpio_num] = cfg->name;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:268:46: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  268 |             ch341_dev->gpio_names  [ch341_dev->gpio_num] = cfg->name;
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:269:22: error: ‘struct ch341_device’ has no member named ‘gpio_pins’
+  269 |             ch341_dev->gpio_pins   [ch341_dev->gpio_num] = cfg;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:269:46: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  269 |             ch341_dev->gpio_pins   [ch341_dev->gpio_num] = cfg;
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:270:22: error: ‘struct ch341_device’ has no member named ‘gpio_irq_map’
+  270 |             ch341_dev->gpio_irq_map[ch341_dev->gpio_num] = -1; // no valid IRQ
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:270:46: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  270 |             ch341_dev->gpio_irq_map[ch341_dev->gpio_num] = -1; // no valid IRQ
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:275:35: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  275 |                 case 15: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x01; break; // D0/CS0   (default OUT)
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:275:56: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  275 |                 case 15: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x01; break; // D0/CS0   (default OUT)
+      |                                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:276:35: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  276 |                 case 16: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x02; break; // D1/CS1   (default OUT)
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:276:56: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  276 |                 case 16: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x02; break; // D1/CS1   (default OUT)
+      |                                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:277:35: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  277 |                 case 17: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x04; break; // D2/CS2   (default OUT)
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:277:56: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  277 |                 case 17: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x04; break; // D2/CS2   (default OUT)
+      |                                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:278:35: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  278 |                 case 19: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x10; break; // D4/DOUT2 (default OUT)
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:278:56: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  278 |                 case 19: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x10; break; // D4/DOUT2 (default OUT)
+      |                                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:279:35: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  279 |                 case 21: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x40; break; // D6/DIN2  (default IN )
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:279:56: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  279 |                 case 21: ch341_dev->gpio_bits[ch341_dev->gpio_num] = 0x40; break; // D6/DIN2  (default IN )
+      |                                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:283:22: error: ‘struct ch341_device’ has no member named ‘gpio_irq_map’
+  283 |             ch341_dev->gpio_irq_map[ch341_dev->gpio_num] = ch341_dev->irq_num;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:283:46: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  283 |             ch341_dev->gpio_irq_map[ch341_dev->gpio_num] = ch341_dev->irq_num;
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:283:69: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  283 |             ch341_dev->gpio_irq_map[ch341_dev->gpio_num] = ch341_dev->irq_num;
+      |                                                                     ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:284:22: error: ‘struct ch341_device’ has no member named ‘irq_gpio_map’
+  284 |             ch341_dev->irq_gpio_map[ch341_dev->irq_num]  = ch341_dev->gpio_num;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:284:46: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  284 |             ch341_dev->irq_gpio_map[ch341_dev->irq_num]  = ch341_dev->gpio_num;
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:284:69: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  284 |             ch341_dev->irq_gpio_map[ch341_dev->irq_num]  = ch341_dev->gpio_num;
+      |                                                                     ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:288:30: error: ‘struct ch341_device’ has no member named ‘irq_hw’
+  288 |                 if (ch341_dev->irq_hw != -1)
+      |                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:296:26: error: ‘struct ch341_device’ has no member named ‘irq_hw’
+  296 |                 ch341_dev->irq_hw = ch341_dev->irq_num;
+      |                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:296:46: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  296 |                 ch341_dev->irq_hw = ch341_dev->irq_num;
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:301:26: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  301 |                 ch341_dev->gpio_mask &= ~ch341_dev->gpio_bits[ch341_dev->gpio_num];
+      |                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:301:51: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  301 |                 ch341_dev->gpio_mask &= ~ch341_dev->gpio_bits[ch341_dev->gpio_num];
+      |                                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:301:72: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  301 |                 ch341_dev->gpio_mask &= ~ch341_dev->gpio_bits[ch341_dev->gpio_num];
+      |                                                                        ^~
+In file included from ./include/linux/device.h:15,
+                 from ./include/linux/usb.h:19,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:48:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:305:43: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  305 |                       cfg->name, ch341_dev->gpio_num, ch341_dev->irq_num,
+      |                                           ^~
+./include/linux/dev_printk.h:110:37: note: in definition of macro ‘dev_printk_index_wrap’
+  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+      |                                     ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:32:27: note: in expansion of macro ‘dev_info’
+   32 | #define DEV_INFO(d,f,...) dev_info(d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:303:13: note: in expansion of macro ‘DEV_INFO’
+  303 |             DEV_INFO (CH341_IF_ADDR, "%s %s gpio=%d irq=%d %s",
+      |             ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:305:64: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  305 |                       cfg->name, ch341_dev->gpio_num, ch341_dev->irq_num,
+      |                                                                ^~
+./include/linux/dev_printk.h:110:37: note: in definition of macro ‘dev_printk_index_wrap’
+  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+      |                                     ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:32:27: note: in expansion of macro ‘dev_info’
+   32 | #define DEV_INFO(d,f,...) dev_info(d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:303:13: note: in expansion of macro ‘DEV_INFO’
+  303 |             DEV_INFO (CH341_IF_ADDR, "%s %s gpio=%d irq=%d %s",
+      |             ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:308:22: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  308 |             ch341_dev->irq_num++;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:309:22: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+  309 |             ch341_dev->gpio_num++;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_read_inputs’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:342:62: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  342 |     ch341_dev->out_buf[1] = CH341_CMD_UIO_STM_DIR | ch341_dev->gpio_mask;
+      |                                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:348:14: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  348 |     ch341_dev->gpio_io_data &= ch341_dev->gpio_mask;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:348:41: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  348 |     ch341_dev->gpio_io_data &= ch341_dev->gpio_mask;
+      |                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:349:14: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  349 |     ch341_dev->gpio_io_data |= ch341_dev->in_buf[0] & ~ch341_dev->gpio_mask;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:349:65: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  349 |     ch341_dev->gpio_io_data |= ch341_dev->in_buf[0] & ~ch341_dev->gpio_mask;
+      |                                                                 ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_write_outputs’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:363:62: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  363 |     ch341_dev->out_buf[1] = CH341_CMD_UIO_STM_DIR | ch341_dev->gpio_mask;
+      |                                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:364:63: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  364 |     ch341_dev->out_buf[2] = CH341_CMD_UIO_STM_OUT | (ch341_dev->gpio_io_data & ch341_dev->gpio_mask);
+      |                                                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:364:89: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  364 |     ch341_dev->out_buf[2] = CH341_CMD_UIO_STM_OUT | (ch341_dev->gpio_io_data & ch341_dev->gpio_mask);
+      |                                                                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_update_io_data’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:392:63: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  392 |     ch341_dev->out_buf[1]  = CH341_CMD_UIO_STM_DIR | ch341_dev->gpio_mask;
+      |                                                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:393:64: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  393 |     ch341_dev->out_buf[2]  = CH341_CMD_UIO_STM_OUT | (ch341_dev->gpio_io_data & ch341_dev->gpio_mask);
+      |                                                                ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:393:90: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  393 |     ch341_dev->out_buf[2]  = CH341_CMD_UIO_STM_OUT | (ch341_dev->gpio_io_data & ch341_dev->gpio_mask);
+      |                                                                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_set_cs’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:413:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  413 |         ch341_dev->gpio_io_data &= ~(1 << spi->chip_select);
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:415:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  415 |         ch341_dev->gpio_io_data |= (1 << spi->chip_select);
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_bitbang’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:451:31: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  451 |     uint8_t CS_MASK= ch341_dev->gpio_io_data & ((1 << ch341_dev->slave_num) - 1);
+      |                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:452:31: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  452 |     uint8_t DATA   = ch341_dev->gpio_io_data & ch341_dev->gpio_mask;
+      |                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:452:57: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+  452 |     uint8_t DATA   = ch341_dev->gpio_io_data & ch341_dev->gpio_mask;
+      |                                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_transfer_one_message’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:591:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  591 |         ch341_dev->gpio_io_data = (ch341_dev->gpio_io_data & ~SCK_BIT) |
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:591:45: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  591 |         ch341_dev->gpio_io_data = (ch341_dev->gpio_io_data & ~SCK_BIT) |
+      |                                             ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_setup’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:651:20: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  651 |     if (!(ch341_dev->gpio_io_data & cs_mask)) {
+      |                    ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:652:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  652 |         ch341_dev->gpio_io_data |= cs_mask;
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_spi_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:713:14: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  713 |     ch341_dev->gpio_io_data |= (1 << ch341_dev->slave_num) - 1;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_irq_enable_disable’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:761:32: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  761 |     irq = data->irq - ch341_dev->irq_base;
+      |                                ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:764:36: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  764 |     if (irq < 0 || irq >= ch341_dev->irq_num) return;
+      |                                    ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:767:14: error: ‘struct ch341_device’ has no member named ‘irq_enabled’
+  767 |     ch341_dev->irq_enabled[irq] = enable;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:770:35: error: ‘struct ch341_device’ has no member named ‘irq_enabled’
+  770 |               data->irq, ch341_dev->irq_enabled[irq] ? 1 : 0);
+      |                                   ^~
+./include/linux/dev_printk.h:110:37: note: in definition of macro ‘dev_printk_index_wrap’
+  110 |                 _p_func(dev, fmt, ##__VA_ARGS__);                       \
+      |                                     ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:32:27: note: in expansion of macro ‘dev_info’
+   32 | #define DEV_INFO(d,f,...) dev_info(d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:769:5: note: in expansion of macro ‘DEV_INFO’
+  769 |     DEV_INFO (CH341_IF_ADDR, "irq=%d enabled=%d",
+      |     ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_irq_set_type’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:791:32: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  791 |     irq = data->irq - ch341_dev->irq_base;
+      |                                ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:794:36: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  794 |     if (irq < 0 || irq >= ch341_dev->irq_num) return -EINVAL;
+      |                                    ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:796:14: error: ‘struct ch341_device’ has no member named ‘irq_types’
+  796 |     ch341_dev->irq_types[irq] = type;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_irq_check’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:810:37: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  810 |     CHECK_PARAM_RET (irq < ch341_dev->irq_num, -EINVAL);
+      |                                     ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:35:41: note: in definition of macro ‘CHECK_PARAM_RET’
+   35 | #define CHECK_PARAM_RET(cond,err) if (!(cond)) return err;
+      |                                         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:813:36: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  813 |     if (irq < 0 || irq >= ch341_dev->irq_num) return -EINVAL;
+      |                                    ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:816:19: error: ‘struct ch341_device’ has no member named ‘irq_enabled’
+  816 |     if (!ch341_dev->irq_enabled[irq]) return CH341_OK;
+      |                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:818:21: error: ‘struct ch341_device’ has no member named ‘irq_types’
+  818 |     type = ch341_dev->irq_types[irq];
+      |                     ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:821:38: error: ‘struct ch341_device’ has no member named ‘irq_hw’
+  821 |     if (!hardware && irq == ch341_dev->irq_hw && new > old)
+      |                                      ^~
+In file included from ./include/linux/kref.h:16,
+                 from ./include/linux/mm_types.h:8,
+                 from ./include/linux/buildid.h:5,
+                 from ./include/linux/module.h:14,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:45:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:832:37: error: ‘struct ch341_device’ has no member named ‘irq_lock’
+  832 |         spin_lock_irqsave(&ch341_dev->irq_lock, flags);
+      |                                     ^~
+./include/linux/spinlock.h:243:48: note: in definition of macro ‘raw_spin_lock_irqsave’
+  243 |                 flags = _raw_spin_lock_irqsave(lock);   \
+      |                                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:832:9: note: in expansion of macro ‘spin_lock_irqsave’
+  832 |         spin_lock_irqsave(&ch341_dev->irq_lock, flags);
+      |         ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:834:79: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  834 |                 handle_simple_irq (irq_data_to_desc(irq_get_irq_data(ch341_dev->irq_base + irq)));
+      |                                                                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:838:42: error: ‘struct ch341_device’ has no member named ‘irq_lock’
+  838 |         spin_unlock_irqrestore(&ch341_dev->irq_lock, flags);
+      |                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_irq_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:853:14: error: ‘struct ch341_device’ has no member named ‘irq’
+  853 |     ch341_dev->irq.name         = "ch341";
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:854:14: error: ‘struct ch341_device’ has no member named ‘irq’
+  854 |     ch341_dev->irq.irq_enable   = ch341_irq_enable;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:855:14: error: ‘struct ch341_device’ has no member named ‘irq’
+  855 |     ch341_dev->irq.irq_disable  = ch341_irq_disable;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:856:14: error: ‘struct ch341_device’ has no member named ‘irq’
+  856 |     ch341_dev->irq.irq_set_type = ch341_irq_set_type;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:858:19: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  858 |     if (!ch341_dev->irq_num) return CH341_OK;
+      |                   ^~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:55:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:860:51: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  860 |     if ((result = irq_alloc_descs(-1, 0, ch341_dev->irq_num, 0)) < 0)
+      |                                                   ^~
+./include/linux/irq.h:952:38: note: in definition of macro ‘irq_alloc_descs’
+  952 |         __irq_alloc_descs(irq, from, cnt, node, THIS_MODULE, NULL)
+      |                                      ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:866:14: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  866 |     ch341_dev->irq_base = result;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:868:53: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  868 |     DEV_DBG (CH341_IF_ADDR, "irq_base=%d", ch341_dev->irq_base);
+      |                                                     ^~
+./include/linux/dev_printk.h:129:48: note: in definition of macro ‘dev_printk’
+  129 |                 _dev_printk(level, dev, fmt, ##__VA_ARGS__);            \
+      |                                                ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:31:27: note: in expansion of macro ‘dev_dbg’
+   31 | #define DEV_DBG(d,f,...)  dev_dbg (d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:868:5: note: in expansion of macro ‘DEV_DBG’
+  868 |     DEV_DBG (CH341_IF_ADDR, "irq_base=%d", ch341_dev->irq_base);
+      |     ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:870:30: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  870 |     for (i = 0; i < ch341_dev->irq_num; i++)
+      |                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:872:18: error: ‘struct ch341_device’ has no member named ‘irq_enabled’
+  872 |         ch341_dev->irq_enabled[i] = false;
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:874:41: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  874 |         irq_set_chip          (ch341_dev->irq_base + i, &ch341_dev->irq);
+      |                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:874:67: error: ‘struct ch341_device’ has no member named ‘irq’
+  874 |         irq_set_chip          (ch341_dev->irq_base + i, &ch341_dev->irq);
+      |                                                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:875:41: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  875 |         irq_set_chip_data     (ch341_dev->irq_base + i, ch341_dev);
+      |                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:876:41: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  876 |         irq_clear_status_flags(ch341_dev->irq_base + i, IRQ_NOREQUEST | IRQ_NOPROBE);
+      |                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:879:30: error: ‘struct ch341_device’ has no member named ‘irq_lock’
+  879 |     spin_lock_init(&ch341_dev->irq_lock);
+      |                              ^~
+./include/linux/spinlock.h:342:24: note: in definition of macro ‘spin_lock_init’
+  342 |         spinlock_check(_lock);                  \
+      |                        ^~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:879:30: error: ‘struct ch341_device’ has no member named ‘irq_lock’
+  879 |     spin_lock_init(&ch341_dev->irq_lock);
+      |                              ^~
+./include/linux/spinlock.h:343:11: note: in definition of macro ‘spin_lock_init’
+  343 |         *(_lock) = __SPIN_LOCK_UNLOCKED(_lock); \
+      |           ^~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_irq_remove’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:890:18: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  890 |     if (ch341_dev->irq_base)
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:891:34: error: ‘struct ch341_device’ has no member named ‘irq_base’
+  891 |         irq_free_descs (ch341_dev->irq_base, ch341_dev->irq_num);
+      |                                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:891:55: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  891 |         irq_free_descs (ch341_dev->irq_base, ch341_dev->irq_num);
+      |                                                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_read_inputs’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:913:28: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  913 |     old_io_data = ch341_dev->gpio_io_data;
+      |                            ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:918:30: error: ‘struct ch341_device’ has no member named ‘irq_num’
+  918 |     for (i = 0; i < ch341_dev->irq_num; i++)
+      |                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:921:25: error: ‘struct ch341_device’ has no member named ‘irq_gpio_map’
+  921 |         gpio = ch341_dev->irq_gpio_map[i];
+      |                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:924:45: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  924 |         old_value = (old_io_data & ch341_dev->gpio_bits[gpio]) ? 1 : 0;
+      |                                             ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:925:31: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+  925 |         new_value = (ch341_dev->gpio_io_data & ch341_dev->gpio_bits[gpio]) ? 1 : 0;
+      |                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:925:57: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+  925 |         new_value = (ch341_dev->gpio_io_data & ch341_dev->gpio_bits[gpio]) ? 1 : 0;
+      |                                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_get’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1014:60: error: implicit declaration of function ‘gpiochip_get_data’; did you mean ‘acpi_get_data’? [-Werror=implicit-function-declaration]
+ 1014 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                                            ^~~~~~~~~~~~~~~~~
+      |                                                            acpi_get_data
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1014:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1014 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1021:40: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1021 |     CHECK_PARAM_RET (offset < ch341_dev->gpio_num, -EINVAL);
+      |                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:35:41: note: in definition of macro ‘CHECK_PARAM_RET’
+   35 | #define CHECK_PARAM_RET(cond,err) if (!(cond)) return err;
+      |                                         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1023:23: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1023 |     value = (ch341_dev->gpio_io_data & ch341_dev->gpio_bits[offset]) ? 1 : 0;
+      |                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1023:49: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1023 |     value = (ch341_dev->gpio_io_data & ch341_dev->gpio_bits[offset]) ? 1 : 0;
+      |                                                 ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_get_multiple’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1036:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1036 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1046:30: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1046 |     for (i = 0; i < ch341_dev->gpio_num; i++)
+      |                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1050:34: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1050 |             *bits |= (((ch341_dev->gpio_io_data & ch341_dev->gpio_bits[i]) ? 1 : 0) << i);
+      |                                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1050:60: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1050 |             *bits |= (((ch341_dev->gpio_io_data & ch341_dev->gpio_bits[i]) ? 1 : 0) << i);
+      |                                                            ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_set’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1062:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1062 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1068:36: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1068 |     CHECK_PARAM (offset < ch341_dev->gpio_num);
+      |                                    ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:36:41: note: in definition of macro ‘CHECK_PARAM’
+   36 | #define CHECK_PARAM(cond)         if (!(cond)) return;
+      |                                         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1071:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1071 |         ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[offset];
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1071:45: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1071 |         ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[offset];
+      |                                             ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1073:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1073 |         ch341_dev->gpio_io_data &= ~ch341_dev->gpio_bits[offset];
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1073:46: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1073 |         ch341_dev->gpio_io_data &= ~ch341_dev->gpio_bits[offset];
+      |                                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_set_multiple’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1085:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1085 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1095:30: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1095 |     for (i = 0; i < ch341_dev->gpio_num; i++)
+      |                              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1096:42: error: ‘struct ch341_device’ has no member named ‘gpio_pins’
+ 1096 |         if (*mask & (1 << i) && ch341_dev->gpio_pins[i]->mode == CH341_PIN_MODE_OUT)
+      |                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1099:26: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1099 |                 ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[i];
+      |                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1099:53: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1099 |                 ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[i];
+      |                                                     ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1101:26: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1101 |                 ch341_dev->gpio_io_data &= ~ch341_dev->gpio_bits[i];
+      |                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1101:54: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1101 |                 ch341_dev->gpio_io_data &= ~ch341_dev->gpio_bits[i];
+      |                                                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_get_direction’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1116:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1116 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1123:40: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1123 |     CHECK_PARAM_RET (offset < ch341_dev->gpio_num, -EINVAL);
+      |                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:35:41: note: in definition of macro ‘CHECK_PARAM_RET’
+   35 | #define CHECK_PARAM_RET(cond,err) if (!(cond)) return err;
+      |                                         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1125:22: error: ‘struct ch341_device’ has no member named ‘gpio_pins’
+ 1125 |     mode = (ch341_dev->gpio_pins[offset]->mode == CH341_PIN_MODE_IN) ? 1 : 0;
+      |                      ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_set_direction’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1135:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1135 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1141:40: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1141 |     CHECK_PARAM_RET (offset < ch341_dev->gpio_num, -EINVAL);
+      |                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:35:41: note: in definition of macro ‘CHECK_PARAM_RET’
+   35 | #define CHECK_PARAM_RET(cond,err) if (!(cond)) return err;
+      |                                         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1144:18: error: ‘struct ch341_device’ has no member named ‘gpio_pins’
+ 1144 |     if (ch341_dev->gpio_pins[offset]->pin == 21 && !input)
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1152:14: error: ‘struct ch341_device’ has no member named ‘gpio_pins’
+ 1152 |     ch341_dev->gpio_pins[offset]->mode = input ? CH341_PIN_MODE_IN : CH341_PIN_MODE_OUT;
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1155:18: error: ‘struct ch341_device’ has no member named ‘gpio_pins’
+ 1155 |     if (ch341_dev->gpio_pins[offset]->mode == CH341_PIN_MODE_OUT)
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1156:18: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+ 1156 |         ch341_dev->gpio_mask |= ch341_dev->gpio_bits[offset];
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1156:42: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1156 |         ch341_dev->gpio_mask |= ch341_dev->gpio_bits[offset];
+      |                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1158:18: error: ‘struct ch341_device’ has no member named ‘gpio_mask’
+ 1158 |         ch341_dev->gpio_mask &= ~ch341_dev->gpio_bits[offset];
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1158:43: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1158 |         ch341_dev->gpio_mask &= ~ch341_dev->gpio_bits[offset];
+      |                                           ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_to_irq’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1182:38: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
+ 1182 |     struct ch341_device* ch341_dev = (struct ch341_device*)gpiochip_get_data(chip);
+      |                                      ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1189:40: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1189 |     CHECK_PARAM_RET (offset < ch341_dev->gpio_num, -EINVAL);
+      |                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:35:41: note: in definition of macro ‘CHECK_PARAM_RET’
+   35 | #define CHECK_PARAM_RET(cond,err) if (!(cond)) return err;
+      |                                         ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1192:20: error: ‘struct ch341_device’ has no member named ‘gpio_irq_map’
+ 1192 |     irq = ch341_dev->gpio_irq_map[offset];
+      |                    ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1193:32: error: ‘struct ch341_device’ has no member named ‘irq_base’
+ 1193 |     irq = (irq >= 0 ? ch341_dev->irq_base + irq : 0);
+      |                                ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1203:40: error: ‘struct ch341_device’ has no member named ‘gpio’
+ 1203 |     struct gpio_chip *gpio = &ch341_dev->gpio;
+      |                                        ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1210:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1210 |     gpio->label     = "ch341";
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1213:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1213 |     gpio->parent = &ch341_dev->usb_dev->dev;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1218:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1218 |     gpio->owner  = THIS_MODULE;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1219:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1219 |     gpio->request= NULL;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1220:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1220 |     gpio->free   = NULL;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1222:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1222 |     gpio->base   = -1;   // request dynamic ID allocation
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1223:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1223 |     gpio->ngpio  = ch341_dev->gpio_num;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1223:29: error: ‘struct ch341_device’ has no member named ‘gpio_num’
+ 1223 |     gpio->ngpio  = ch341_dev->gpio_num;
+      |                             ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1225:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1225 |     gpio->can_sleep = 1;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1226:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1226 |     gpio->names     = (void*)ch341_dev->gpio_names;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1226:39: error: ‘struct ch341_device’ has no member named ‘gpio_names’
+ 1226 |     gpio->names     = (void*)ch341_dev->gpio_names;
+      |                                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1228:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1228 |     gpio->get_direction     = ch341_gpio_get_direction;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1229:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1229 |     gpio->direction_input   = ch341_gpio_direction_input;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1230:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1230 |     gpio->direction_output  = ch341_gpio_direction_output;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1231:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1231 |     gpio->get               = ch341_gpio_get;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1233:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1233 |     gpio->get_multiple      = ch341_gpio_get_multiple;  // FIXME: NOT TESTED
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1235:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1235 |     gpio->set               = ch341_gpio_set;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1237:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1237 |     gpio->set_multiple      = ch341_gpio_set_multiple;  // FIXME: NOT TESTED
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1240:9: error: invalid use of undefined type ‘struct gpio_chip’
+ 1240 |     gpio->to_irq            = ch341_gpio_to_irq;
+      |         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1243:19: error: implicit declaration of function ‘gpiochip_add_data’ [-Werror=implicit-function-declaration]
+ 1243 |     if ((result = gpiochip_add_data (gpio, ch341_dev)))
+      |                   ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1250:13: error: invalid use of undefined type ‘struct gpio_chip’
+ 1250 |         gpio->base   = -1;
+      |             ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1255:18: error: invalid use of undefined type ‘struct gpio_chip’
+ 1255 |              gpio->base, gpio->base + gpio->ngpio - 1);
+      |                  ^~
+./include/linux/dev_printk.h:129:48: note: in definition of macro ‘dev_printk’
+  129 |                 _dev_printk(level, dev, fmt, ##__VA_ARGS__);            \
+      |                                                ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:31:27: note: in expansion of macro ‘dev_dbg’
+   31 | #define DEV_DBG(d,f,...)  dev_dbg (d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1254:5: note: in expansion of macro ‘DEV_DBG’
+ 1254 |     DEV_DBG (CH341_IF_ADDR, "registered GPIOs from %d to %d",
+      |     ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1255:30: error: invalid use of undefined type ‘struct gpio_chip’
+ 1255 |              gpio->base, gpio->base + gpio->ngpio - 1);
+      |                              ^~
+./include/linux/dev_printk.h:129:48: note: in definition of macro ‘dev_printk’
+  129 |                 _dev_printk(level, dev, fmt, ##__VA_ARGS__);            \
+      |                                                ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:31:27: note: in expansion of macro ‘dev_dbg’
+   31 | #define DEV_DBG(d,f,...)  dev_dbg (d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1254:5: note: in expansion of macro ‘DEV_DBG’
+ 1254 |     DEV_DBG (CH341_IF_ADDR, "registered GPIOs from %d to %d",
+      |     ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1255:43: error: invalid use of undefined type ‘struct gpio_chip’
+ 1255 |              gpio->base, gpio->base + gpio->ngpio - 1);
+      |                                           ^~
+./include/linux/dev_printk.h:129:48: note: in definition of macro ‘dev_printk’
+  129 |                 _dev_printk(level, dev, fmt, ##__VA_ARGS__);            \
+      |                                                ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:31:27: note: in expansion of macro ‘dev_dbg’
+   31 | #define DEV_DBG(d,f,...)  dev_dbg (d,"%s: "f"\n", __FUNCTION__, ##__VA_ARGS__)
+      |                           ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1254:5: note: in expansion of macro ‘DEV_DBG’
+ 1254 |     DEV_DBG (CH341_IF_ADDR, "registered GPIOs from %d to %d",
+      |     ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1284:14: error: ‘struct ch341_device’ has no member named ‘gpio_thread’
+ 1284 |     ch341_dev->gpio_thread = kthread_run (&ch341_gpio_poll_function, ch341_dev, "spi-ch341-usb-poll");
+      |              ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_gpio_remove’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1295:18: error: ‘struct ch341_device’ has no member named ‘gpio_thread’
+ 1295 |     if (ch341_dev->gpio_thread)
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1297:31: error: ‘struct ch341_device’ has no member named ‘gpio_thread’
+ 1297 |         kthread_stop(ch341_dev->gpio_thread);
+      |                               ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1298:35: error: ‘struct ch341_device’ has no member named ‘gpio_thread’
+ 1298 |         wake_up_process (ch341_dev->gpio_thread);
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1301:18: error: ‘struct ch341_device’ has no member named ‘gpio’
+ 1301 |     if (ch341_dev->gpio.base > 0)
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1313:9: error: implicit declaration of function ‘gpiochip_remove’ [-Werror=implicit-function-declaration]
+ 1313 |         gpiochip_remove(&ch341_dev->gpio);
+      |         ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1313:35: error: ‘struct ch341_device’ has no member named ‘gpio’
+ 1313 |         gpiochip_remove(&ch341_dev->gpio);
+      |                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c: In function ‘ch341_usb_complete_intr_urb’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1374:18: error: ‘struct ch341_device’ has no member named ‘gpio_io_data’
+ 1374 |         ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[ch341_dev->irq_gpio_map[ch341_dev->irq_hw]];
+      |                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1374:45: error: ‘struct ch341_device’ has no member named ‘gpio_bits’
+ 1374 |         ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[ch341_dev->irq_gpio_map[ch341_dev->irq_hw]];
+      |                                             ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1374:66: error: ‘struct ch341_device’ has no member named ‘irq_gpio_map’
+ 1374 |         ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[ch341_dev->irq_gpio_map[ch341_dev->irq_hw]];
+      |                                                                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1374:90: error: ‘struct ch341_device’ has no member named ‘irq_hw’
+ 1374 |         ch341_dev->gpio_io_data |= ch341_dev->gpio_bits[ch341_dev->irq_gpio_map[ch341_dev->irq_hw]];
+      |                                                                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.c:1377:46: error: ‘struct ch341_device’ has no member named ‘irq_hw’
+ 1377 |         ch341_irq_check (ch341_dev, ch341_dev->irq_hw, 0, 1, true);
+      |                                              ^~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0/spi-ch341-usb.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/spi-ch341-usb_legacy__linux-6.1.0] Error 2

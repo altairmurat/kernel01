@@ -1,0 +1,13 @@
+diff --git a/zenpower.c b/zenpower.c
+index dc2c8b8..1f5d0d8 100644
+--- a/zenpower.c
++++ b/zenpower.c
+@@ -409,7 +409,7 @@ static int zenpower_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	data->ccd2_visible = false;
+ 	data->node_id = 0;
+ 
+-	for (id = amd_nb_misc_ids; id->vendor; id++) {
++	for (id = amd_nb_misc_ids_table; id->vendor; id++) {
+ 		if (pdev->vendor == id->vendor && pdev->device == id->device) {
+ 			data->kernel_smn_support = true;
+ 			data->read_amdsmn_addr = kernel_smn_read;

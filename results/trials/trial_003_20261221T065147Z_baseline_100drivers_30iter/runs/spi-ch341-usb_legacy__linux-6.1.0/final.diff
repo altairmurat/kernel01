@@ -1,0 +1,13 @@
+diff --git a/spi-ch341-usb.c b/spi-ch341-usb.c
+index 0e401a9..b0b4aef 100644
+--- a/spi-ch341-usb.c
++++ b/spi-ch341-usb.c
+@@ -170,7 +170,7 @@ struct ch341_device
+     bool                last_cpol; // last message CPOL
+ 
+     // GPIO device description
+-    struct gpio_chip         gpio;                              // chip descriptor for GPIOs
++    struct gpio_chip gpio = {0};                              // chip descriptor for GPIOs
+     uint8_t                  gpio_num;                          // number of pins used as GPIOs    
+     uint8_t                  gpio_mask;                         // configuratoin mask defines IN/OUT pins
+     uint8_t                  gpio_io_data;                      // current value of CH341 I/O register

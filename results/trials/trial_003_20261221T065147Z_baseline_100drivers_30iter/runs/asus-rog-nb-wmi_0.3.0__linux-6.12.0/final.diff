@@ -1,0 +1,26 @@
+diff --git a/src/asus-rog-nb-wmi.c b/src/asus-rog-nb-wmi.c
+index c635151..7d82c27 100644
+--- a/src/asus-rog-nb-wmi.c
++++ b/src/asus-rog-nb-wmi.c
+@@ -19,6 +19,21 @@
+ 
+ #define	ASUS_NB_WMI_FILE	"asus-nb-wmi"
+ 
++static const struct platform_device_id asus_wmi_driver_ids[] = {
++	{ .name = ASUS_NB_WMI_FILE },
++	{ },
++};
++MODULE_DEVICE_TABLE(platform, asus_wmi_driver_ids);
++
++static const struct platform_device_id asus_wmi_driver_ids[] = {
++	{ .name = ASUS_NB_WMI_FILE },
++	{ },
++};
++MODULE_DEVICE_TABLE(platform, asus_wmi_driver_ids);
++MODULE_DEVICE_TABLE(platform, asus_wmi_driver_ids);
++
++
++
+ MODULE_AUTHOR("Corentin Chary <corentin.chary@gmail.com>");
+ MODULE_DESCRIPTION("Asus Notebooks WMI Hotkey Driver");
+ MODULE_LICENSE("GPL");

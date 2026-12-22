@@ -1,0 +1,13 @@
+diff --git a/hp-wmi.c b/hp-wmi.c
+index 01db73f..bb8ed50 100644
+--- a/hp-wmi.c
++++ b/hp-wmi.c
+@@ -1210,7 +1210,7 @@ static void hp_wmi_notify(union acpi_object *obj, void *context)
+ 			pr_info("Unknown key code - 0x%x\n", key_code);
+ 		break;
+ 	case HPWMI_FN_P_HOTKEY:
+-		platform_profile_cycle();
++		platform_profile_next();
+ 		break;
+ 	case HPWMI_OMEN_KEY:
+ 		if (event_data) /* Only should be true for HP Omen */

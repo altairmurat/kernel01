@@ -1,0 +1,216 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 0.92 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c: In function ‘huawei_wmi_input_notify’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:294:18: error: implicit declaration of function ‘wmi_get_event_data’; did you mean ‘acpi_get_event_status’? [-Werror=implicit-function-declaration]
+  294 |         status = wmi_get_event_data(value, &response);
+      |                  ^~~~~~~~~~~~~~~~~~
+      |                  acpi_get_event_status
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:310:12: error: invalid storage class for function ‘huawei_wmi_input_setup’
+  310 | static int huawei_wmi_input_setup(struct platform_device *pdev,
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:333:13: error: invalid storage class for function ‘huawei_wmi_micmute_led_set’
+  333 | static void huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:374:12: error: invalid storage class for function ‘huawei_wmi_leds_setup’
+  374 | static int huawei_wmi_leds_setup(struct device *dev)
+      |            ^~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:391:12: error: invalid storage class for function ‘huawei_wmi_battery_get’
+  391 | static int huawei_wmi_battery_get(struct device *dev, int *low, int *high)
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:413:12: error: invalid storage class for function ‘huawei_wmi_battery_set’
+  413 | static int huawei_wmi_battery_set(struct device *dev, int low, int high)
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:440:12: error: invalid storage class for function ‘huawei_wmi_fn_lock_get’
+  440 | static int huawei_wmi_fn_lock_get(struct device *dev, int *on)
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:455:12: error: invalid storage class for function ‘huawei_wmi_fn_lock_set’
+  455 | static int huawei_wmi_fn_lock_set(struct device *dev, int on)
+      |            ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:464:16: error: invalid storage class for function ‘charge_thresholds_store’
+  464 | static ssize_t charge_thresholds_store(struct device *dev,
+      |                ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:479:16: error: invalid storage class for function ‘fn_lock_state_store’
+  479 | static ssize_t fn_lock_state_store(struct device *dev,
+      |                ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:493:16: error: invalid storage class for function ‘charge_thresholds_show’
+  493 | static ssize_t charge_thresholds_show(struct device *dev,
+      |                ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:507:16: error: invalid storage class for function ‘fn_lock_state_show’
+  507 | static ssize_t fn_lock_state_show(struct device *dev,
+      |                ^~~~~~~~~~~~~~~~~~
+In file included from ./include/linux/kobject.h:20,
+                 from ./include/linux/energy_model.h:7,
+                 from ./include/linux/device.h:16,
+                 from ./include/linux/acpi.h:14,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:8:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:23: error: initializer element is not constant
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |                       ^~~~~~~~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:23: note: (near initialization for ‘dev_attr_charge_thresholds.show’)
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |                       ^~~~~~~~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:23: error: initializer element is not constant
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |                       ^~~~~~~~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:23: note: (near initialization for ‘dev_attr_charge_thresholds.store’)
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |                       ^~~~~~~~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:521:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  521 | static DEVICE_ATTR_RW(charge_thresholds);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:23: error: initializer element is not constant
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |                       ^~~~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:23: note: (near initialization for ‘dev_attr_fn_lock_state.show’)
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |                       ^~~~~~~~~~~~~
+./include/linux/sysfs.h:222:19: note: in definition of macro ‘__ATTR’
+  222 |         .show   = _show,                                                \
+      |                   ^~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:23: error: initializer element is not constant
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |                       ^~~~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:23: note: (near initialization for ‘dev_attr_fn_lock_state.store’)
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |                       ^~~~~~~~~~~~~
+./include/linux/sysfs.h:223:19: note: in definition of macro ‘__ATTR’
+  223 |         .store  = _store,                                               \
+      |                   ^~~~~~
+./include/linux/device.h:181:52: note: in expansion of macro ‘__ATTR_RW’
+  181 |         struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
+      |                                                    ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:522:8: note: in expansion of macro ‘DEVICE_ATTR_RW’
+  522 | static DEVICE_ATTR_RW(fn_lock_state);
+      |        ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:536:12: error: invalid storage class for function ‘huawei_wmi_probe’
+  536 | static int huawei_wmi_probe(struct platform_device *pdev)
+      |            ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c: In function ‘huawei_wmi_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:553:33: error: passing argument 2 of ‘wmi_install_notify_handler’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  553 |                                 huawei_wmi_input_notify, huawei->idev[0]);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 void (*)(u32,  void *) {aka void (*)(unsigned int,  void *)}
+./include/linux/acpi.h:404:60: note: expected ‘wmi_notify_handler’ {aka ‘void (*)(union acpi_object *, void *)’} but argument is of type ‘void (*)(u32,  void *)’ {aka ‘void (*)(unsigned int,  void *)’}
+  404 |                                         wmi_notify_handler handler, void *data);
+      |                                         ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:563:33: error: passing argument 2 of ‘wmi_install_notify_handler’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  563 |                                 huawei_wmi_input_notify, huawei->idev[1]);
+      |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                                 |
+      |                                 void (*)(u32,  void *) {aka void (*)(unsigned int,  void *)}
+./include/linux/acpi.h:404:60: note: expected ‘wmi_notify_handler’ {aka ‘void (*)(union acpi_object *, void *)’} but argument is of type ‘void (*)(u32,  void *)’ {aka ‘void (*)(unsigned int,  void *)’}
+  404 |                                         wmi_notify_handler handler, void *data);
+      |                                         ~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c: In function ‘huawei_wmi_input_notify’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:585:12: error: invalid storage class for function ‘huawei_wmi_remove’
+  585 | static int huawei_wmi_remove(struct platform_device *pdev)
+      |            ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:603:18: error: initializer element is not constant
+  603 |         .probe = huawei_wmi_probe,
+      |                  ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:603:18: note: (near initialization for ‘huawei_wmi_driver.probe’)
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:604:19: error: initialization of ‘void (*)(struct platform_device *)’ from incompatible pointer type ‘int (*)(struct platform_device *)’ [-Werror=incompatible-pointer-types]
+  604 |         .remove = huawei_wmi_remove,
+      |                   ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:604:19: note: (near initialization for ‘huawei_wmi_driver.<anonymous>.remove’)
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:604:19: error: initializer element is not computable at load time
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:604:19: note: (near initialization for ‘huawei_wmi_driver.<anonymous>.remove’)
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:607:19: error: invalid storage class for function ‘huawei_wmi_init’
+  607 | static __init int huawei_wmi_init(void)
+      |                   ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:632:20: error: invalid storage class for function ‘huawei_wmi_exit’
+  632 | static __exit void huawei_wmi_exit(void)
+      |                    ^~~~~~~~~~~~~~~
+In file included from ./include/linux/device/driver.h:21,
+                 from ./include/linux/device.h:32:
+./include/linux/module.h:131:49: error: invalid storage class for function ‘__inittest’
+  131 |         static inline initcall_t __maybe_unused __inittest(void)                \
+      |                                                 ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:638:1: note: in expansion of macro ‘module_init’
+  638 | module_init(huawei_wmi_init);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:638:1: error: ‘alias’ attribute ignored [-Werror=attributes]
+./include/linux/module.h:139:49: error: invalid storage class for function ‘__exittest’
+  139 |         static inline exitcall_t __maybe_unused __exittest(void)                \
+      |                                                 ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:639:1: note: in expansion of macro ‘module_exit’
+  639 | module_exit(huawei_wmi_exit);
+      | ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:639:1: error: ‘alias’ attribute ignored [-Werror=attributes]
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.c:646:1: error: expected declaration or statement at end of input
+  646 | MODULE_LICENSE("GPL v2");
+      | ^~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0/huawei-wmi.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/huawei-wmi_v3.1__linux-6.12.0] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

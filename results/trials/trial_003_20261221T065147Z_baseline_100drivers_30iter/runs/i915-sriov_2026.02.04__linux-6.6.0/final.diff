@@ -1,0 +1,52 @@
+diff --git a/drivers/gpu/drm/i915/i915_driver.c b/drivers/gpu/drm/i915/i915_driver.c
+index be5cee6..07c53d1 100644
+--- a/drivers/gpu/drm/i915/i915_driver.c
++++ b/drivers/gpu/drm/i915/i915_driver.c
+@@ -1818,7 +1818,7 @@ static const struct file_operations i915_driver_fops = {
+ #ifdef CONFIG_PROC_FS
+ 	.show_fdinfo = drm_show_fdinfo,
+ #endif
+-	.fop_flags = FOP_UNSIGNED_OFFSET,
++	.fop_flags = FMODE_UNSIGNED_OFFSET,
+ };
+ 
+ static int
+diff --git a/drivers/gpu/drm/i915/i915_drm_client.c b/drivers/gpu/drm/i915/i915_drm_client.c
+index c56026d..d98004f 100644
+--- a/drivers/gpu/drm/i915/i915_drm_client.c
++++ b/drivers/gpu/drm/i915/i915_drm_client.c
+@@ -53,7 +53,7 @@ obj_meminfo(struct drm_i915_gem_object *obj,
+ 					obj->mm.region->id : INTEL_REGION_SMEM;
+ 	const u64 sz = obj->base.size;
+ 
+-	if (drm_gem_object_is_shared_for_memory_stats(&obj->base))
++	if (drm_gem_object_is_shared(&obj->base))
+ 		stats[id].shared += sz;
+ 	else
+ 		stats[id].private += sz;
+diff --git a/drivers/gpu/drm/i915/i915_getparam.c b/drivers/gpu/drm/i915/i915_getparam.c
+index cf47c24..6517314 100644
+--- a/drivers/gpu/drm/i915/i915_getparam.c
++++ b/drivers/gpu/drm/i915/i915_getparam.c
+@@ -158,7 +158,7 @@ int i915_getparam_ioctl(struct drm_device *dev, void *data,
+ 		 */
+ 		value = 1;
+ 		break;
+-	case I915_PARAM_HAS_CONTEXT_FREQ_HINT:
++	case I915_PARAM_HAS_CONTEXT_ISOLATION:
+ 		if (intel_uc_uses_guc_submission(&to_gt(i915)->uc))
+ 			value = 1;
+ 		else
+diff --git a/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h b/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h
+index 7d9a8a2..40f2e08 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h
++++ b/drivers/gpu/drm/xe/xe_sriov_pf_migration_types.h
+@@ -7,7 +7,7 @@
+ #define _XE_SRIOV_PF_MIGRATION_TYPES_H_
+ 
+ #include <linux/types.h>
+-#include <linux/mutex_types.h>
++#include <linux/mutex.h>
+ #include <linux/wait.h>
+ 
+ /**

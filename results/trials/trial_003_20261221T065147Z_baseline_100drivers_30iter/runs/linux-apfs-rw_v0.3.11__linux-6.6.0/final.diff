@@ -1,0 +1,40 @@
+diff --git a/super.c b/super.c
+index 5fc2b2b..6c97030 100644
+--- a/super.c
++++ b/super.c
+@@ -6,6 +6,8 @@
+ #include <linux/backing-dev.h>
+ #include <linux/blkdev.h>
+ #include <linux/module.h>
++
++MODULE_SOFTDEP("pre: crc32c");
+ #include <linux/fs.h>
+ #include <linux/magic.h>
+ #include <linux/slab.h>
+@@ -14,9 +16,6 @@
+ #include <linux/statfs.h>
+ #include <linux/seq_file.h>
+ #include "apfs.h"
+-#include "version.h"
+-
+-#define APFS_MODULE_ID_STRING	"linux-apfs by eafer (" GIT_COMMIT ")"
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 16, 0) /* iversion came in 4.16 */
+ #include <linux/iversion.h>
+@@ -303,7 +302,7 @@ static void apfs_update_software_info(struct super_block *sb)
+ 
+ 	memmove(mod_by + 1, mod_by, (APFS_MAX_HIST - 1) * sizeof(*mod_by));
+ 	memset(mod_by->id, 0, sizeof(mod_by->id));
+-	strscpy(mod_by->id, APFS_MODULE_ID_STRING, sizeof(mod_by->id));
++	strscpy(mod_by->id, "linux-apfs by eafer", sizeof(mod_by->id));
+ 	mod_by->timestamp = cpu_to_le64(ktime_get_real_ns());
+ 	mod_by->last_xid = cpu_to_le64(APFS_NXI(sb)->nx_xid);
+ }
+@@ -1940,7 +1939,6 @@ static void __exit exit_apfs_fs(void)
+ 
+ MODULE_AUTHOR("Ernesto A. Fernández");
+ MODULE_DESCRIPTION("Apple File System");
+-MODULE_VERSION(GIT_COMMIT);
+ MODULE_LICENSE("GPL");
+ module_init(init_apfs_fs)
+ module_exit(exit_apfs_fs)

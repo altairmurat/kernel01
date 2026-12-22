@@ -1,0 +1,32 @@
+diff --git a/src/cpuid_fault_emulation.c b/src/cpuid_fault_emulation.c
+index cf2e306..a9c1a47 100644
+--- a/src/cpuid_fault_emulation.c
++++ b/src/cpuid_fault_emulation.c
+@@ -121,7 +121,7 @@ static bool check_svm_support(void) {
+ 
+ 	/* check for "AuthenticAMD" on leaf 0 */
+ 	do_cpuid_leaf(0, &eax, &ebx, &ecx, &edx);
+-	if (!(ebx == 'htuA' && edx == 'itne' && ecx == 'DMAc'))
++	if (!(ebx == 0x68747541 && edx == 0x69746e65 && ecx == 0x444d4163))
+ 		return false;
+ 
+ 	/* check for SVM support */
+@@ -309,7 +309,8 @@ u64 handle_vm_exit(struct ProcessorStatus* status) {
+ 	status->guest_registers.rsp = status->vmcb.state_area.rsp;
+ 	status->guest_registers.rax = status->vmcb.state_area.rax;
+ 
+-	u64 exitcode = status->vmcb.control_area.exitcode;
++	u64 exitcode = 0;
++exitcode = status->vmcb.control_area.exitcode;
+ 	u64 result = 0;
+ 	switch(exitcode) {
+ 		case VMEXIT_CPUID:
+@@ -332,7 +333,7 @@ static void set_descriptor_from_gdt(struct desc_ptr* gdtr, u16 selector,
+                                     struct SegmentDescriptor* desc) {
+ 	desc->selector = selector;
+ 
+-	u64 idx = selector & ~0b111; /* Mask out the TI and RPL bits */
++	u64 idx;
+ 
+ 	if(!idx) {
+ 		desc->attrib = 0;

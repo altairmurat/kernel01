@@ -1,0 +1,26 @@
+diff --git a/src/compat/compat.h b/src/compat/compat.h
+index cd1894e..f5deddf 100644
+--- a/src/compat/compat.h
++++ b/src/compat/compat.h
+@@ -40,7 +40,7 @@
+ #endif
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
+-#error "WireGuard has been merged into Linux >= 5.6 and therefore this compatibility module is no longer required."
++// #error "WireGuard has been merged into Linux >= 5.6 and therefore this compatibility module is no longer required."
+ #endif
+ 
+ #if defined(ISRHEL7)
+diff --git a/src/crypto/include/zinc/chacha20.h b/src/crypto/include/zinc/chacha20.h
+index 1b0083d..b6319a7 100644
+--- a/src/crypto/include/zinc/chacha20.h
++++ b/src/crypto/include/zinc/chacha20.h
+@@ -6,7 +6,7 @@
+ #ifndef _ZINC_CHACHA20_H
+ #define _ZINC_CHACHA20_H
+ 
+-#include <asm/unaligned.h>
++#include <linux/unaligned/access_ok.h>
+ #include <linux/simd.h>
+ #include <linux/kernel.h>
+ #include <linux/types.h>

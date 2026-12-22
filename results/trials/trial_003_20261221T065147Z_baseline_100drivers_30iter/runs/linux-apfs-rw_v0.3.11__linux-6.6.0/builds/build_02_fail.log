@@ -1,0 +1,40 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 0.76 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c: In function ‘apfs_update_software_info’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c:303:29: error: ‘APFS_MODULE_ID_STRING’ undeclared (first use in this function)
+  303 |         strscpy(mod_by->id, APFS_MODULE_ID_STRING, sizeof(mod_by->id));
+      |                             ^~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c:303:29: note: each undeclared identifier is reported only once for each function it appears in
+In file included from ./include/linux/module.h:22,
+                 from ./include/linux/device/driver.h:21,
+                 from ./include/linux/device.h:32,
+                 from ./include/linux/backing-dev.h:15,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c:6:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c:1940:16: error: expected ‘,’ or ‘;’ before ‘GIT_COMMIT’
+ 1940 | MODULE_VERSION(GIT_COMMIT);
+      |                ^~~~~~~~~~
+./include/linux/moduleparam.h:26:61: note: in definition of macro ‘__MODULE_INFO’
+   26 |                 = __MODULE_INFO_PREFIX __stringify(tag) "=" info
+      |                                                             ^~~~
+./include/linux/module.h:268:34: note: in expansion of macro ‘MODULE_INFO’
+  268 | #define MODULE_VERSION(_version) MODULE_INFO(version, _version)
+      |                                  ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.c:1940:1: note: in expansion of macro ‘MODULE_VERSION’
+ 1940 | MODULE_VERSION(GIT_COMMIT);
+      | ^~~~~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0/super.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/linux-apfs-rw_v0.3.11__linux-6.6.0] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

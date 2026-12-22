@@ -1,0 +1,14 @@
+diff --git a/ddcci/ddcci.c b/ddcci/ddcci.c
+index a43f16b..d3649a6 100644
+--- a/ddcci/ddcci.c
++++ b/ddcci/ddcci.c
+@@ -39,7 +39,8 @@ static int autoprobe_addr_count = 5;
+ static dev_t ddcci_cdev_first;
+ static dev_t ddcci_cdev_next;
+ static dev_t ddcci_cdev_end;
+-static DEFINE_SEMAPHORE(core_lock);
++static DEFINE_SEMAPHORE(core_lock, 1);
++static struct semaphore core_lock;
+ 
+ struct bus_type ddcci_bus_type;
+ EXPORT_SYMBOL_GPL(ddcci_bus_type);

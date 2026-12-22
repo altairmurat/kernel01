@@ -1,0 +1,64 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 2.13 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/attributes.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/controls.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/driver.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/file_read.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/format.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/frame.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/frame_filter.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/ioctl.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/list.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/map.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/rbuffer.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/settings.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/utils.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.h:28,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.c:30:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.c: In function ‘akvcam_device_new’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/utils.h:91:34: error: assignment to ‘akvcam_controls_updated_proc’ {aka ‘void (*)(void *, unsigned int,  int)’} from incompatible pointer type ‘void (*)(struct akvcam_device *, __u32,  __s32)’ {aka ‘void (*)(struct akvcam_device *, unsigned int,  int)’} [-Werror=incompatible-pointer-types]
+   91 |         signal_callback.callback = method; \
+      |                                  ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.c:138:5: note: in expansion of macro ‘akvcam_connect’
+  138 |     akvcam_connect(controls, self->controls, updated, self, akvcam_device_controls_updated);
+      |     ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/utils.h:91:34: error: assignment to ‘akvcam_buffers_streaming_started_proc’ {aka ‘void (*)(void *)’} from incompatible pointer type ‘int (*)(struct akvcam_device *)’ [-Werror=incompatible-pointer-types]
+   91 |         signal_callback.callback = method; \
+      |                                  ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.c:139:5: note: in expansion of macro ‘akvcam_connect’
+  139 |     akvcam_connect(buffers, self->buffers, streaming_started, self, akvcam_device_clock_start);
+      |     ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/utils.h:91:34: error: assignment to ‘akvcam_buffers_streaming_stopped_proc’ {aka ‘void (*)(void *)’} from incompatible pointer type ‘void (*)(struct akvcam_device *)’ [-Werror=incompatible-pointer-types]
+   91 |         signal_callback.callback = method; \
+      |                                  ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.c:140:5: note: in expansion of macro ‘akvcam_connect’
+  140 |     akvcam_connect(buffers, self->buffers, streaming_stopped, self, akvcam_device_stop_streaming);
+      |     ^~~~~~~~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.h:28,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.c:25:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.c: In function ‘akvcam_buffers_start_streaming’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/utils.h:124:16: error: void value not ignored as it ought to be
+  124 |         result = (self)->signal##_callback.callback(self->signal##_callback.user_data); \
+      |                ^
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.c:364:12: note: in expansion of macro ‘akvcam_call_no_args’
+  364 |     return akvcam_call_no_args(self, streaming_started);
+      |            ^~~~~~~~~~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/buffers.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src/device.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/akvcam_1.2.1__linux-6.6.0/src] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

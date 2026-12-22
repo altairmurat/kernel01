@@ -1,0 +1,22 @@
+diff --git a/v4l2loopback.c b/v4l2loopback.c
+index 701d684..6858862 100644
+--- a/v4l2loopback.c
++++ b/v4l2loopback.c
+@@ -643,7 +643,7 @@ static int vidioc_querycap(struct file *file, void *priv, struct v4l2_capability
+ 	struct v4l2_loopback_device *dev = v4l2loopback_getdevice(file);
+ 	int devnr = ((struct v4l2loopback_private *)video_get_drvdata(dev->vdev))->devicenr;
+ 
+-	strlcpy(cap->driver, "v4l2 loopback", sizeof(cap->driver));
++	strncpy(cap->driver, "v4l2 loopback", sizeof(cap->driver) - 1);
+ 
+ 	vidioc_fill_name(cap->card, sizeof(cap->card), devnr);
+ 
+@@ -1515,7 +1515,7 @@ static int vidioc_qbuf(struct file *file, void *private_data, struct v4l2_buffer
+ 	case V4L2_BUF_TYPE_VIDEO_OUTPUT:
+ 		dprintkrw("output QBUF pos: %d index: %d\n", dev->write_position, index);
+ 		if (buf->timestamp.tv_sec == 0 && buf->timestamp.tv_usec == 0)
+-			do_gettimeofday(&b->buffer.timestamp);
++			ktime_get_real_ts64(&b->buffer.timestamp);
+ 		else
+ 			b->buffer.timestamp = buf->timestamp;
+ 		b->buffer.bytesused = buf->bytesused;

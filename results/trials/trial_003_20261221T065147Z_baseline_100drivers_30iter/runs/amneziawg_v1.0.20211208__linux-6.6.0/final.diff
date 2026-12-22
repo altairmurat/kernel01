@@ -1,0 +1,26 @@
+diff --git a/src/compat/compat.h b/src/compat/compat.h
+index cd1894e..2bf9e80 100644
+--- a/src/compat/compat.h
++++ b/src/compat/compat.h
+@@ -40,7 +40,7 @@
+ #endif
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
+-#error "WireGuard has been merged into Linux >= 5.6 and therefore this compatibility module is no longer required."
++
+ #endif
+ 
+ #if defined(ISRHEL7)
+diff --git a/src/netlink.c b/src/netlink.c
+index ef239ab..5b9ce0d 100644
+--- a/src/netlink.c
++++ b/src/netlink.c
+@@ -198,7 +198,7 @@ static int wg_get_device_start(struct netlink_callback *cb)
+ {
+ 	struct wg_device *wg;
+ 
+-	wg = lookup_interface(genl_dumpit_info(cb)->attrs, cb->skb);
++	wg = lookup_interface(genl_dumpit_info(cb)->nlhdr->nlmsg_flags, cb->skb);
+ 	if (IS_ERR(wg))
+ 		return PTR_ERR(wg);
+ 	DUMP_CTX(cb)->wg = wg;

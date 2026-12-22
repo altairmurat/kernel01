@@ -1,0 +1,25 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 0.63 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0/fthd_v4l2.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0/fthd_v4l2.c: In function ‘fthd_v4l2_register’:
+/home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0/fthd_v4l2.c:693:15: error: too few arguments to function ‘vb2_queue_init_name’
+  693 |         ret = vb2_queue_init_name(q);
+      |               ^~~~~~~~~~~~~~~~~~~
+In file included from ./include/media/videobuf2-dma-sg.h:16,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0/fthd_v4l2.c:21:
+./include/media/videobuf2-v4l2.h:246:18: note: declared here
+  246 | int __must_check vb2_queue_init_name(struct vb2_queue *q, const char *name);
+      |                  ^~~~~~~~~~~~~~~~~~~
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0/fthd_v4l2.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_003_20261221T065147Z_baseline_100drivers_30iter/facetimehd_0.6.13__linux-6.1.0] Error 2

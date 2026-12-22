@@ -1,0 +1,22 @@
+diff --git a/hp-wmi.c b/hp-wmi.c
+index 01db73f..40e3b65 100644
+--- a/hp-wmi.c
++++ b/hp-wmi.c
+@@ -14,7 +14,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/acpi.h>
+-#include <linux/cleanup.h>
++
+ #include <linux/compiler_attributes.h>
+ #include <linux/dmi.h>
+ #include <linux/fixp-arith.h>
+@@ -1210,7 +1210,7 @@ static void hp_wmi_notify(union acpi_object *obj, void *context)
+ 			pr_info("Unknown key code - 0x%x\n", key_code);
+ 		break;
+ 	case HPWMI_FN_P_HOTKEY:
+-		platform_profile_cycle();
++		platform_profile_remove();
+ 		break;
+ 	case HPWMI_OMEN_KEY:
+ 		if (event_data) /* Only should be true for HP Omen */

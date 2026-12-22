@@ -1,0 +1,22 @@
+diff --git a/gslx680_ts_acpi.c b/gslx680_ts_acpi.c
+index 748cedb..15182fb 100644
+--- a/gslx680_ts_acpi.c
++++ b/gslx680_ts_acpi.c
+@@ -491,7 +491,7 @@ static void gsl_ts_power(struct i2c_client *client, bool turnoff)
+ 	}
+ }
+ 
+-static int gsl_ts_probe(struct i2c_client *client, const struct i2c_device_id *id)
++static int gsl_ts_probe(struct i2c_client *client)
+ {
+ 	struct gsl_ts_data *ts;
+ 	const struct firmware *fw = NULL;
+@@ -663,7 +663,7 @@ release:
+ 	return 0;
+ }
+ 
+-int gsl_ts_remove(struct i2c_client *client) {
++static void gsl_ts_remove(struct i2c_client *client) {
+ 	/* Power the device off */
+ 	gsl_ts_power(client, true);
+ 	return 0;
