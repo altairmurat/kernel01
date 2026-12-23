@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Прямой запуск на 24 ГБ GPU внутри контейнера (БЕЗ очереди Slurm / gpurun)
+# Автоматически выбирает более свободный из двух 24 ГБ срезов (0 или 1),
+# укладывает память < 24 ГБ (Flash Attention + q8_0 KV-кэш) и сразу освобождает
+# видеопамять после завершения эксперимента.
+#
+# Запуск в фоне:
+#   nohup bash run_direct.sh > run_direct.log 2>&1 &
+#   tail -f run_direct.log
+# ==============================================================================
+set -e
+
+cd "$(dirname "$0")"
+
+MODEL="${MODEL:-qwen2.5-coder:14b}"
+MODEL_SLUG="$(echo "$MODEL" | tr ':/.' '_')"
+
+# Если GPU не задана вручную (GPU=0 или GPU=1), выбираем более свободный 24 ГБ срез
+if [ -z "${CUDA_VISIBLE_DEVICES:-}" ]; then
+    BEST_GPU="$(nvidia-smi --query-gpu=index,memory.free --format=csv,noheader,nounits 2>/dev/null \
+        | sort -t',' -k2 -nr | head -n1 | cut -d',' -f1 | tr -d ' ')"
+    export CUDA_VISIBLE_DEVICES="${BEST_GPU:-0}"
+fi
+
+echo "=== [1/4] Прямой запуск на GPU slice CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES} (<24 GB) ==="
+nvidia-smi
+
+if [ -x "$HOME/ollama/bin/ollama" ]; then
+    OLLAMA_BIN="$HOME/ollama/bin/ollama"
+    export LD_LIBRARY_PATH="$HOME/ollama/lib/ollama:${LD_LIBRARY_PATH:-}"
+elif command -v ollama >/dev/null 2>&1; then
+    OLLAMA_BIN="$(command -v ollama)"
+else
+    echo "[ОШИБКА] Ollama не найдена в ~/ollama/bin/ollama!"
+    exit 1
+fi
+
+PORT="${OLLAMA_PORT:-11439}"
+export OLLAMA_HOST="127.0.0.1:${PORT}"
+export OLLAMA_MODELS="$HOME/.ollama/models"
+export OLLAMA_CONTEXT_LENGTH=8192
+export OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KV_CACHE_TYPE=q8_0
+export OLLAMA_KEEP_ALIVE=2m
+
+echo "=== [2/4] Запуск Ollama на ${OLLAMA_HOST} (ctx=8192, flash_attn=1, kv=q8_0 -> <24GB VRAM) ==="
+"$OLLAMA_BIN" serve > "$HOME/ollama_direct.log" 2>&1 &
+OLLAMA_PID=$!
+# Сразу убиваем ollama serve при выходе, чтобы не держать чужую общую 24 ГБ карту после теста!
+trap 'echo "Освобождаем GPU..."; kill $OLLAMA_PID 2>/dev/null || true' EXIT
+
+for i in $(seq 1 30); do
+    if curl -sf "http://${OLLAMA_HOST}/api/tags" >/dev/null 2>&1; then
+        break
+    fi
+    sleep 1
+done
+
+echo "=== [3/4] Проверка модели ${MODEL} ==="
+"$OLLAMA_BIN" pull "$MODEL"
+
+echo "=== [4/4] Старт эксперимента (${MODEL} + --kernel-context) ==="
+python3 -u agent.py \
+    --drivers-dir ./driver_pool \
+    --kernels-dir ./kernels \
+    --model "$MODEL" \
+    --base-url "http://${OLLAMA_HOST}/v1" \
+    --num-ctx 8192 \
+    --max-iterations 12 \
+    --kernel-context \
+    --tag "kernel_context_${MODEL_SLUG}" \
+    --note "Direct 24GB GPU: +Kernel Context (--kernel-context) on ${MODEL}, 12 iter" \
+    "$@"
