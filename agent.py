@@ -138,6 +138,103 @@ def resolve_driver_path(driver_dir, rel_path):
     return target
 
 
+def resolve_kernel_path(kernel_dir, rel_path):
+    """Разрешает путь ТОЛЬКО внутри папки целевого ядра (строго для чтения заголовков)."""
+    target = Path(rel_path)
+    if not target.is_absolute():
+        target = kernel_dir / target
+    target = target.resolve()
+    try:
+        target.relative_to(kernel_dir.resolve())
+    except ValueError:
+        raise ValueError(f"Access outside kernel directory is forbidden: {rel_path}")
+    return target
+
+
+def grep_kernel_headers(k_dir, query, subdir="include", max_hits=25):
+    """Быстрый read-only поиск идентификатора или .h файла в заголовках ядра."""
+    target = resolve_kernel_path(k_dir, subdir)
+    if not target.exists():
+        return []
+
+    # Если ищут переехавший заголовок (например 'unaligned.h') — ищем по именам файлов
+    if query.endswith(".h"):
+        base_name = Path(query).name
+        found_files = [
+            f"HEADER FILE: {p.relative_to(k_dir).as_posix()}"
+            for p in sorted(target.rglob(f"*{base_name}"))
+            if p.is_file()
+        ]
+        if found_files:
+            return found_files[:max_hits]
+
+    # Быстрый системный rg или grep на Linux
+    for cmd in (
+        ["rg", "-n", "-F", "--no-heading", "--max-count", "15", query, str(target)],
+        ["grep", "-rnF", "--max-count=15", query, str(target)],
+    ):
+        if shutil.which(cmd[0]) is None:
+            continue
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=15)
+            prefix = str(k_dir.resolve())
+            hits = []
+            for ln in res.stdout.splitlines():
+                if not ln.strip():
+                    continue
+                if ln.startswith(prefix):
+                    ln = ln[len(prefix):].lstrip("/\\")
+                hits.append(ln[:200])
+                if len(hits) >= max_hits:
+                    break
+            return hits
+        except Exception:
+            break
+
+    # Python fallback (если нет rg/grep)
+    hits = []
+    files = [target] if target.is_file() else sorted(target.rglob("*.h"))
+    for hdr in files:
+        if not hdr.is_file() or hdr.stat().st_size > MAX_FILE_SIZE:
+            continue
+        rel = hdr.relative_to(k_dir).as_posix()
+        for i, line in enumerate(hdr.read_text(errors="replace").splitlines(), 1):
+            if query in line:
+                hits.append(f"{rel}:{i}: {line.strip()[:160]}")
+                if len(hits) >= max_hits:
+                    return hits
+    return hits
+
+
+def build_auto_kernel_context(build_text, search_kernel_fn):
+    """
+    Автоматически вытаскивает из первой ошибки компилятора проблемные функции/макросы/заголовки
+    и сразу подгружает контекст из целевого ядра к первому шагу агента.
+    """
+    queries = []
+    patterns = [
+        r"fatal error:\s*([\w./+-]+\.h):\s*No such file",
+        r"implicit declaration of function\s*[‘'\"`](\w+)[’'\"`]",
+        r"[‘'\"`](\w+)[’'\"`]\s*undeclared",
+        r"too (?:many|few) arguments to function\s*[‘'\"`](\w+)[’'\"`]",
+        r"struct\s+(\w+)[’'\"`]?\s+has no member named",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, build_text):
+            q = m.group(1).strip()
+            if q and q not in queries:
+                queries.append(q)
+            if len(queries) >= 3:
+                break
+        if len(queries) >= 3:
+            break
+
+    sections = []
+    for q in queries:
+        sections.append(f"[Lookup `{q}`]\n{search_kernel_fn(q)}")
+    return "\n\n".join(sections)
+
+
 def collect_driver_dirs(drivers_dir):
     """Поддерживает и drivers/r8168, и drivers/v4l2loopback/v0.12.7."""
     result = []
@@ -181,7 +278,7 @@ def count_errors(build_text):
 # Ни один старый запуск никогда не перезаписывается!
 # ------------------------------------------------------------
 
-def create_trial_directory(tag, model, note, drivers, kernels, max_iterations, num_ctx):
+def create_trial_directory(tag, model, note, drivers, kernels, max_iterations, num_ctx, kernel_context=False):
     """
     Создаёт новую уникальную папку вида:
       results/trials/trial_001_20261214T163500Z_baseline/
@@ -222,6 +319,7 @@ def create_trial_directory(tag, model, note, drivers, kernels, max_iterations, n
         "note": note or "",
         "git_commit": get_project_git_commit(),
         "model": model,
+        "kernel_context": kernel_context,
         "num_ctx": num_ctx,
         "max_iterations": max_iterations,
         "drivers_requested": [str(d) for d in drivers],
@@ -311,8 +409,46 @@ TOOLS_SCHEMA = [
     },
 ]
 
+# Дополнительные read-only инструменты для режима --kernel-context
+KERNEL_TOOLS_SCHEMA = [
+    {
+        "type": "function",
+        "function": {
+            "name": "search_kernel",
+            "description": (
+                "READ-ONLY: Search target Linux kernel headers (include/) for a function, macro, struct, "
+                "or moved .h header filename. If removed in target kernel, also reports where it lived in older kernels."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "query": {"type": "string", "description": "Symbol name or header filename (e.g. 'strscpy', 'class_create', 'unaligned.h')"},
+                    "subdir": {"type": "string", "description": "Kernel subdirectory to search (default 'include')"},
+                },
+                "required": ["query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "read_kernel_file",
+            "description": "READ-ONLY: Read line-numbered source lines from a header inside the target Linux kernel tree (e.g. 'include/linux/string.h').",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "path": {"type": "string"},
+                    "start_line": {"type": "integer"},
+                    "max_lines": {"type": "integer"},
+                },
+                "required": ["path"],
+            },
+        },
+    },
+]
 
-def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
+
+def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir, use_kernel_context=False):
     module_dir = find_module_dir(driver_dir)
     stats = {
         "builds": 0,
@@ -463,6 +599,52 @@ def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
             output = output[:6000] + "\n\n... [middle of compiler output truncated] ...\n\n" + output[-2000:]
         return header + output
 
+    def search_kernel(query, subdir="include"):
+        query = (query or "").strip()
+        if len(query) < 2:
+            return "Query must be at least 2 characters."
+
+        hits = grep_kernel_headers(kernel_dir, query, subdir=subdir, max_hits=25)
+        if hits:
+            return f"Matches in target Linux {kernel_version} ({subdir}):\n" + "\n".join(hits)
+
+        # Если символ УДАЛЁН в целевом ядре — проверяем соседние версии ядер в папке kernels/,
+        # чтобы подсказать агенту, в каком именно .h-файле он раньше жил и что пришло ему на смену!
+        kernels_parent = kernel_dir.parent
+        if kernels_parent.is_dir():
+            for sib in sorted(kernels_parent.iterdir()):
+                if not sib.is_dir() or sib.resolve() == kernel_dir.resolve() or not (sib / "include").is_dir():
+                    continue
+                sib_hits = grep_kernel_headers(sib, query, subdir="include", max_hits=8)
+                if sib_hits:
+                    sib_ver = get_kernel_version(sib)
+                    first_hdr = sib_hits[0].split(":", 1)[0]
+                    return (
+                        f"`{query}` was NOT found in target Linux {kernel_version} (removed or renamed).\n"
+                        f"Cross-kernel hint — in Linux {sib_ver} it existed at:\n  "
+                        + "\n  ".join(sib_hits)
+                        + f"\nTip: call read_kernel_file('{first_hdr}') to inspect what replaced `{query}` in target Linux {kernel_version}."
+                    )
+        return f"No matches for `{query}` in target Linux {kernel_version} ({subdir})."
+
+    def read_kernel_file(path, start_line=1, max_lines=120):
+        target = resolve_kernel_path(kernel_dir, path)
+        if not target.is_file():
+            return f"Kernel file not found: {path}"
+        if target.stat().st_size > MAX_FILE_SIZE:
+            return "Kernel file is too large."
+
+        start_line = max(1, int(start_line))
+        max_lines = max(1, min(250, int(max_lines)))
+        all_lines = target.read_text(errors="replace").splitlines()
+        if start_line > len(all_lines):
+            return f"File has only {len(all_lines)} lines."
+
+        end_line = min(len(all_lines), start_line + max_lines - 1)
+        out = [f"{i:5d}: {all_lines[i - 1]}" for i in range(start_line, end_line + 1)]
+        rel = target.relative_to(kernel_dir).as_posix()
+        return f"KERNEL FILE (READ-ONLY, Linux {kernel_version}): {rel} (lines {start_line}-{end_line} of {len(all_lines)})\n" + "\n".join(out)
+
     tools_map = {
         "list_files": list_files,
         "read_file": read_file,
@@ -471,6 +653,9 @@ def make_tools(driver_dir, kernel_dir, kernel_version, builds_log_dir):
         "build_driver": build_driver,
         "git_diff": git_diff,
     }
+    if use_kernel_context:
+        tools_map["search_kernel"] = search_kernel
+        tools_map["read_kernel_file"] = read_kernel_file
     return tools_map, stats
 
 
@@ -533,8 +718,9 @@ def parse_tool_calls(message, valid_names):
 # Основной цикл ремонта одного драйвера на одном ядре
 # ------------------------------------------------------------
 
-def make_system_prompt(driver_name, kernel_version):
-    return f"""You are an autonomous Linux kernel driver repair agent.
+def make_system_prompt(driver_name, kernel_version, use_kernel_context=False):
+    if not use_kernel_context:
+        return f"""You are an autonomous Linux kernel driver repair agent.
 Your task is to fix compilation errors in the out-of-tree driver `{driver_name}` so that it builds cleanly against Linux {kernel_version}.
 
 You only have access to the driver's own directory and the compiler output from `build_driver`.
@@ -550,8 +736,24 @@ Rules:
 8. Once `BUILD STATUS: PASS` is achieved, inspect `git_diff` and briefly explain the root cause and fix.
 """
 
+    return f"""You are an autonomous Linux kernel driver repair agent equipped with target kernel header inspection.
+Your task is to fix compilation errors in the out-of-tree driver `{driver_name}` so that it builds cleanly against Linux {kernel_version}.
 
-def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kernel_dir, max_iterations, num_ctx, is_ollama):
+In addition to driver tools, you have READ-ONLY access to the target Linux {kernel_version} headers via:
+- `search_kernel(query, subdir="include")`: find exact function prototypes, struct definitions, macros, or relocated `.h` header paths in Linux {kernel_version} (and cross-version hints if a symbol was removed).
+- `read_kernel_file(path, start_line, max_lines)`: read the exact declaration/comments inside a Linux {kernel_version} header file.
+
+Rules:
+1. Focus on the FIRST compiler error in the log.
+2. Do NOT guess changed kernel API signatures or write fake `#define X 0` stubs — look up the real declaration in Linux {kernel_version} using `search_kernel` and `read_kernel_file`!
+3. Read the broken driver `.c` / `.h` lines with `read_file` and copy exact tab (`\\t`) indentation into `old_text` when calling `replace_text`.
+4. If an edit makes things worse, undo it with `reset_file`.
+5. Do NOT modify `Makefile`, `Kbuild`, or kernel files, and do NOT suppress compiler warnings.
+6. Verify every fix with `build_driver` until `BUILD STATUS: PASS`, then briefly explain the root cause and fix.
+"""
+
+
+def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kernel_dir, max_iterations, num_ctx, is_ollama, use_kernel_context=False):
     driver_name = get_driver_label(src_driver_dir)
     kernel_version = get_kernel_version(kernel_dir)
 
@@ -603,7 +805,7 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
         }
 
     work_dir = prepare_workdir(src_driver_dir, PROJECT_ROOT / "workspaces" / trial_id / safe_pair)
-    tools, stats = make_tools(work_dir, kernel_dir, kernel_version, builds_dir)
+    tools, stats = make_tools(work_dir, kernel_dir, kernel_version, builds_dir, use_kernel_context=use_kernel_context)
 
     transcript = []
     started = time.time()
@@ -661,8 +863,14 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
         f"Driver files:\n{files_preview}\n\n"
         f"Initial build output:\n{initial_build_short}"
     )
+    if use_kernel_context and "search_kernel" in tools:
+        auto_kctx = build_auto_kernel_context(initial_full_log, tools["search_kernel"])
+        if auto_kctx:
+            user_prompt += f"\n\nTarget Linux {kernel_version} header context for initial error:\n{auto_kctx}"
+
+    active_tools_schema = (TOOLS_SCHEMA + KERNEL_TOOLS_SCHEMA) if use_kernel_context else TOOLS_SCHEMA
     messages = [
-        {"role": "system", "content": make_system_prompt(driver_name, kernel_version)},
+        {"role": "system", "content": make_system_prompt(driver_name, kernel_version, use_kernel_context=use_kernel_context)},
         {"role": "user", "content": user_prompt},
     ]
 
@@ -680,7 +888,7 @@ def run_agent_on_driver(client, model, trial_id, trial_dir, src_driver_dir, kern
         kwargs = {
             "model": model,
             "messages": messages,
-            "tools": TOOLS_SCHEMA,
+            "tools": active_tools_schema,
             "temperature": 0.1,
         }
         if is_ollama and num_ctx > 0:
@@ -1084,6 +1292,7 @@ def main():
     parser.add_argument("--api-key", default="ollama", help="API ключ")
     parser.add_argument("--num-ctx", type=int, default=DEFAULT_NUM_CTX, help="Размер контекста для Ollama")
     parser.add_argument("--max-iterations", type=int, default=DEFAULT_MAX_ITERATIONS, help="Лимит шагов агента")
+    parser.add_argument("--kernel-context", action="store_true", help="Включить read-only доступ к заголовкам целевого (и соседних) ядер Linux")
     args = parser.parse_args()
 
     if args.history:
@@ -1127,6 +1336,7 @@ def main():
         kernels=valid_kernels,
         max_iterations=args.max_iterations,
         num_ctx=args.num_ctx,
+        kernel_context=args.kernel_context,
     )
     print(f"[*] Создан новый эксперимент: {trial_id}")
     print(f"[*] Все детали сохраняются в : {trial_dir}")
@@ -1158,6 +1368,7 @@ def main():
                     max_iterations=args.max_iterations,
                     num_ctx=args.num_ctx,
                     is_ollama=is_ollama,
+                    use_kernel_context=args.kernel_context,
                 )
                 grid[(d_label, k_label)] = summary
                 all_runs.append(summary)

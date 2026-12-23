@@ -42,11 +42,12 @@ for i in $(seq 1 30); do
 done
 
 MODEL="${MODEL:-qwen2.5-coder:32b}"
+MODEL_SLUG="$(echo "$MODEL" | tr ':/.' '_')"
 
 echo "=== [3/4] Проверка / скачивание модели ${MODEL} ==="
 "$OLLAMA_BIN" pull "$MODEL"
 
-echo "=== [4/4] Запуск ремонта драйверов на выделенной GPU (${MODEL}) ==="
+echo "=== [4/4] Запуск ремонта драйверов с доступом к контексту ядра (--kernel-context, ${MODEL}) ==="
 python3 -u agent.py \
     --drivers-dir ./driver_pool \
     --kernels-dir ./kernels \
@@ -54,6 +55,7 @@ python3 -u agent.py \
     --base-url "http://${OLLAMA_HOST}/v1" \
     --num-ctx 16384 \
     --max-iterations 12 \
-    --tag baseline_100drivers_qwen32b \
-    --note "Ablation: Stronger model qwen2.5-coder:32b (vanilla baseline, 12 iter vs 14b in trial_002)" \
+    --kernel-context \
+    --tag "kernel_context_${MODEL_SLUG}" \
+    --note "Ablation: +Kernel Context (--kernel-context) on ${MODEL}, 12 iter" \
     "$@"
