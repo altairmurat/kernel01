@@ -26,6 +26,18 @@ fi
 echo "=== [1/4] Прямой запуск на GPU slice CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES} (<24 GB) ==="
 nvidia-smi
 
+# Внутри контейнера отключён sudo и может отсутствовать libelf.so.1 (нужна ядерному objtool для сборки .ko).
+# Скачиваем и распаковываем libelf1 локально в ~/local_libs БЕЗ root/sudo!
+LIBELF_DIR="$HOME/local_libs/usr/lib/x86_64-linux-gnu"
+if [ ! -f "/usr/lib/x86_64-linux-gnu/libelf.so.1" ] && [ ! -f "$LIBELF_DIR/libelf.so.1" ]; then
+    echo "=== Установка libelf.so.1 локально в ~/local_libs (без sudo) ==="
+    mkdir -p "$HOME/local_libs"
+    (cd "$HOME/local_libs" && apt download libelf1 && dpkg -x libelf1*.deb . && rm -f libelf1*.deb)
+fi
+if [ -d "$LIBELF_DIR" ]; then
+    export LD_LIBRARY_PATH="$LIBELF_DIR:${LD_LIBRARY_PATH:-}"
+fi
+
 if [ -x "$HOME/ollama/bin/ollama" ]; then
     OLLAMA_BIN="$HOME/ollama/bin/ollama"
     export LD_LIBRARY_PATH="$HOME/ollama/lib/ollama:${LD_LIBRARY_PATH:-}"
