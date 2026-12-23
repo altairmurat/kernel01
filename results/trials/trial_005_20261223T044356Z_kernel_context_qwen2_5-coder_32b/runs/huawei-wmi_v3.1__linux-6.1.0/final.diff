@@ -1,0 +1,13 @@
+diff --git a/huawei-wmi.c b/huawei-wmi.c
+index b1def34..b9dc62f 100644
+--- a/huawei-wmi.c
++++ b/huawei-wmi.c
+@@ -171,7 +171,7 @@ static int huawei_wmi_eval(struct device *dev, char *arg,
+ 		goto wmi_eval_fail;
+ 
+ 	if (buf) {
+-		len = min(buflen, obj->buffer.length);
++		len = min((size_t)buflen, obj->buffer.length);
+ 		memcpy(buf, obj->buffer.pointer, len);
+ 	}
+ 	err = 0;

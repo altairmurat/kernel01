@@ -1,0 +1,59 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 2.59 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_msg_rx.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80x2.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800dln.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_radar.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_debugfs.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_fw_trace.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_tcp_ack.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/usb_host.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_txrxif.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+make[2]: warning: -j8 forced in makefile: resetting jobserver mode.
+make[3]: warning: -j8 forced in makefile: resetting jobserver mode.
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c: In function ‘rwnx_plat_userconfig_load_8800d80’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c:43:13: error: ‘sprintf’ argument 3 overlaps destination object ‘aic_fw_path’ [-Werror=restrict]
+   43 |             sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800D80");
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.c:9:13: note: destination object referenced by ‘restrict’-qualified argument 1 was declared here
+    9 | extern char aic_fw_path[200];
+      |             ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[3]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/aicwf_compat_8800d80.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+In function ‘rwnx_plat_patch_load’,
+    inlined from ‘rwnx_platform_on’ at /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c:3822:11:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c:1811:9: error: ‘sprintf’ argument 3 overlaps destination object ‘aic_fw_path’ [-Werror=restrict]
+ 1811 |         sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800D80N");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c: In function ‘rwnx_platform_on’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c:53:13: note: destination object referenced by ‘restrict’-qualified argument 1 was declared here
+   53 | extern char aic_fw_path[FW_PATH_MAX_LEN];
+      |             ^~~~~~~~~~~
+In function ‘rwnx_plat_patch_load’,
+    inlined from ‘rwnx_platform_on’ at /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c:3822:11:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c:1672:9: error: ‘sprintf’ argument 3 overlaps destination object ‘aic_fw_path’ [-Werror=restrict]
+ 1672 |         sprintf(aic_fw_path, "%s/%s", aic_fw_path, "aic8800DC");
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c: In function ‘rwnx_platform_on’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.c:53:13: note: destination object referenced by ‘restrict’-qualified argument 1 was declared here
+   53 | extern char aic_fw_path[FW_PATH_MAX_LEN];
+      |             ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[3]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv/rwnx_platform.o] Error 1
+make[2]: *** [scripts/Makefile.build:478: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800/aic8800_fdrv] Error 2
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/aic8800d80_fix_issue-63-btusb-zlp__linux-6.12.0/drivers/aic8800] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

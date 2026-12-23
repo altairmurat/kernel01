@@ -1,0 +1,56 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.80 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/hid-tmff2.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt300rs/hid-tmt300rs.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt248/hid-tmt248.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmtx/hid-tmtx.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmtsxw/hid-tmtsxw.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmtspc/hid-tmtspc.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+In file included from ./include/linux/kernel.h:27,
+                 from ./arch/x86/include/asm/percpu.h:27,
+                 from ./arch/x86/include/asm/current.h:10,
+                 from ./include/linux/sched.h:12,
+                 from ./include/linux/delay.h:23,
+                 from ./include/linux/usb.h:15,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt300rs/hid-tmt300rs.c:2:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt300rs/hid-tmt300rs.c: In function ‘t300rs_calculate_periodic_values’:
+./include/linux/minmax.h:21:35: error: comparison of distinct pointer types lacks a cast [-Werror]
+   21 |         (!!(sizeof((typeof(x) *)1 == (typeof(y) *)1)))
+      |                                   ^~
+./include/linux/minmax.h:56:31: note: in expansion of macro ‘__typecheck’
+   56 |         __builtin_choose_expr(__typecheck(val, lo) && __typecheck(val, hi) && \
+      |                               ^~~~~~~~~~~
+./include/linux/minmax.h:112:28: note: in expansion of macro ‘__careful_clamp’
+  112 | #define clamp(val, lo, hi) __careful_clamp(val, lo, hi)
+      |                            ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt300rs/hid-tmt300rs.c:378:28: note: in expansion of macro ‘clamp’
+  378 |         periodic->offset = clamp(periodic->offset, -headroom, headroom);
+      |                            ^~~~~
+./include/linux/minmax.h:21:35: error: comparison of distinct pointer types lacks a cast [-Werror]
+   21 |         (!!(sizeof((typeof(x) *)1 == (typeof(y) *)1)))
+      |                                   ^~
+./include/linux/minmax.h:57:31: note: in expansion of macro ‘__typecheck’
+   57 |                               __typecheck(hi, lo) && __is_constexpr(val) && \
+      |                               ^~~~~~~~~~~
+./include/linux/minmax.h:112:28: note: in expansion of macro ‘__careful_clamp’
+  112 | #define clamp(val, lo, hi) __careful_clamp(val, lo, hi)
+      |                            ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt300rs/hid-tmt300rs.c:378:28: note: in expansion of macro ‘clamp’
+  378 |         periodic->offset = clamp(periodic->offset, -headroom, headroom);
+      |                            ^~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0/src/tmt300rs/hid-tmt300rs.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/hid-tmff2_0.83__linux-6.6.0] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

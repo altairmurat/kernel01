@@ -1,0 +1,70 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.42 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:322:21: error: variable ‘bbswitch_proc_ops’ has initializer but incomplete type
+  322 | static const struct proc_ops bbswitch_proc_ops = {
+      |                     ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:323:6: error: ‘const struct proc_ops’ has no member named ‘proc_open’
+  323 |     .proc_open   = bbswitch_proc_open,
+      |      ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:323:20: error: excess elements in struct initializer [-Werror]
+  323 |     .proc_open   = bbswitch_proc_open,
+      |                    ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:323:20: note: (near initialization for ‘bbswitch_proc_ops’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:324:6: error: ‘const struct proc_ops’ has no member named ‘read’
+  324 |     .read   = seq_read,
+      |      ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:324:15: error: excess elements in struct initializer [-Werror]
+  324 |     .read   = seq_read,
+      |               ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:324:15: note: (near initialization for ‘bbswitch_proc_ops’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:325:6: error: ‘const struct proc_ops’ has no member named ‘write’
+  325 |     .write  = bbswitch_proc_write,
+      |      ^~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:325:15: error: excess elements in struct initializer [-Werror]
+  325 |     .write  = bbswitch_proc_write,
+      |               ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:325:15: note: (near initialization for ‘bbswitch_proc_ops’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:326:6: error: ‘const struct proc_ops’ has no member named ‘llseek’
+  326 |     .llseek = seq_lseek,
+      |      ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:326:15: error: excess elements in struct initializer [-Werror]
+  326 |     .llseek = seq_lseek,
+      |               ^~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:326:15: note: (near initialization for ‘bbswitch_proc_ops’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:327:6: error: ‘const struct proc_ops’ has no member named ‘proc_release’
+  327 |     .proc_release= single_release
+      |      ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:327:20: error: excess elements in struct initializer [-Werror]
+  327 |     .proc_release= single_release
+      |                    ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:327:20: note: (near initialization for ‘bbswitch_proc_ops’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c: In function ‘bbswitch_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:393:18: error: implicit declaration of function ‘proc_create’ [-Werror=implicit-function-declaration]
+  393 |     acpi_entry = proc_create("bbswitch", 0664, acpi_root_dir, &bbswitch_proc_ops);
+      |                  ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:393:16: error: assignment to ‘struct proc_dir_entry *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+  393 |     acpi_entry = proc_create("bbswitch", 0664, acpi_root_dir, &bbswitch_proc_ops);
+      |                ^
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c: In function ‘bbswitch_exit’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:414:5: error: implicit declaration of function ‘remove_proc_entry’ [-Werror=implicit-function-declaration]
+  414 |     remove_proc_entry("bbswitch", acpi_root_dir);
+      |     ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.c:322:30: error: storage size of ‘bbswitch_proc_ops’ isn’t known
+  322 | static const struct proc_ops bbswitch_proc_ops = {
+      |                              ^~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0/bbswitch.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/bbswitch-ati_v0.4.2__linux-6.1.0] Error 2

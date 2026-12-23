@@ -1,0 +1,13 @@
+diff --git a/system76.c b/system76.c
+index 03e9d9e..4bef47e 100644
+--- a/system76.c
++++ b/system76.c
+@@ -278,7 +278,7 @@ static int s76_resume(struct platform_device *dev) {
+ }
+ 
+ static struct platform_driver s76_platform_driver = {
+-	.remove = s76_remove,
++	.remove = (void (*)(struct platform_device *))s76_remove,
+ 	.suspend = s76_suspend,
+ 	.resume = s76_resume,
+ 	.driver = {

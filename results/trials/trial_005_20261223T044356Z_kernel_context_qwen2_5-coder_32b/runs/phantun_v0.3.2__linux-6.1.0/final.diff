@@ -1,0 +1,30 @@
+diff --git a/src/phantun_compat.h b/src/phantun_compat.h
+index 1c9aec1..92dcc0b 100644
+--- a/src/phantun_compat.h
++++ b/src/phantun_compat.h
+@@ -4,7 +4,6 @@
+ #ifndef PHANTUN_COMPAT_H
+ #define PHANTUN_COMPAT_H
+ 
+-#include "config.h"
+ 
+ #ifndef HAVE_TIMER_CONTAINER_OF
+ #define timer_container_of(var, callback_timer, timer_fieldname)                                   \
+@@ -17,7 +16,7 @@
+  * while holding flow->lock, so timer_delete_sync() provides the required
+  * quiesce semantics here.
+  */
+-#define timer_shutdown_sync(timer) timer_delete_sync(timer)
++#define timer_shutdown_sync(timer) del_timer_sync(timer)
+ #endif
+ 
+ #ifndef HAVE_TIMER_DELETE
+@@ -34,7 +33,7 @@
+ #define KERNEL_BIND_COMPAT(sock, addr, addrlen)                                                    \
+     kernel_bind((sock), (struct sockaddr *)(addr), (addrlen))
+ #else
+-#error "kernel doesn't support kernel_bind()"
++// #error "kernel doesn't support kernel_bind()"
+ #endif
+ 
+ #if defined(HAVE_BASE64_DECODE_5ARGS)

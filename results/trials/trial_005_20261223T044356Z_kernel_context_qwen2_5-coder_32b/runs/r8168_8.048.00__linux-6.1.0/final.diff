@@ -1,0 +1,23 @@
+diff --git a/src/r8168_n.c b/src/r8168_n.c
+index 0df6041..d6899b7 100755
+--- a/src/r8168_n.c
++++ b/src/r8168_n.c
+@@ -1611,12 +1611,16 @@ static void rtl8168_proc_module_init(void)
+ static int rtl8168_proc_open(struct inode *inode, struct file *file)
+ {
+         struct net_device *dev = proc_get_parent_data(inode);
+-        int (*show)(struct seq_file *, void *) = PDE_DATA(inode);
++        struct proc_dir_entry *entry = PDE(inode);
++        int (*show)(struct seq_file *, void *) = entry->data;
+ 
+         return single_open(file, show, dev);
+ }
+ 
+-static const struct file_operations rtl8168_proc_fops = {
++static const struct proc_ops rtl8168_proc_fops = {
++	.proc_read = seq_read,
++	.proc_lseek = seq_lseek,
++	.proc_release = single_release,
+         .open           = rtl8168_proc_open,
+         .read           = seq_read,
+         .llseek         = seq_lseek,

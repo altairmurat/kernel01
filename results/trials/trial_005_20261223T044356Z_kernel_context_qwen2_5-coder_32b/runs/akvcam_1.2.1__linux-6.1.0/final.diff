@@ -1,0 +1,17 @@
+diff --git a/src/device.c b/src/device.c
+index 58bbb41..550eed2 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -135,9 +135,9 @@ akvcam_device_t akvcam_device_new(const char *name,
+     snprintf(self->v4l2_dev.name,
+              V4L2_DEVICE_NAME_SIZE,
+              "akvcam-device-%u", (uint) akvcam_id());
+-    akvcam_connect(controls, self->controls, updated, self, akvcam_device_controls_updated);
+-    akvcam_connect(buffers, self->buffers, streaming_started, self, akvcam_device_clock_start);
+-    akvcam_connect(buffers, self->buffers, streaming_stopped, self, akvcam_device_stop_streaming);
++    akvcam_connect_3arg(controls, self->controls, updated, self, akvcam_device_controls_updated);
++    akvcam_connect_1arg(buffers, self->buffers, streaming_started, self, akvcam_device_clock_start);
++    akvcam_connect_1arg(buffers, self->buffers, streaming_stopped, self, akvcam_device_stop_streaming);
+ 
+     return self;
+ }

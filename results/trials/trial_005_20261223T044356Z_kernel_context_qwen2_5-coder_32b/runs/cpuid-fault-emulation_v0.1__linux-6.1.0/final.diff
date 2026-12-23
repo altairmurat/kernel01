@@ -1,0 +1,27 @@
+diff --git a/src/cpuid_fault_emulation.c b/src/cpuid_fault_emulation.c
+index cf2e306..1f53031 100644
+--- a/src/cpuid_fault_emulation.c
++++ b/src/cpuid_fault_emulation.c
+@@ -121,7 +121,7 @@ static bool check_svm_support(void) {
+ 
+ 	/* check for "AuthenticAMD" on leaf 0 */
+ 	do_cpuid_leaf(0, &eax, &ebx, &ecx, &edx);
+-	if (!(ebx == 'htuA' && edx == 'itne' && ecx == 'DMAc'))
++	if (!(ebx == 0x41757468 && edx == 0x656e6974 && ecx == 0x63614d44))
+ 		return false;
+ 
+ 	/* check for SVM support */
+@@ -309,8 +309,11 @@ u64 handle_vm_exit(struct ProcessorStatus* status) {
+ 	status->guest_registers.rsp = status->vmcb.state_area.rsp;
+ 	status->guest_registers.rax = status->vmcb.state_area.rax;
+ 
+-	u64 exitcode = status->vmcb.control_area.exitcode;
+-	u64 result = 0;
++	unsigned long exitcode;
++	u64 result;
++	struct ProcessorStatus* host_status;
++	exitcode = status->vmcb.control_area.exitcode;
++	result = 0;
+ 	switch(exitcode) {
+ 		case VMEXIT_CPUID:
+ 			result = handle_cpuid(status);

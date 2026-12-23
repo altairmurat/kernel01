@@ -1,0 +1,15 @@
+diff --git a/ddbridge/ddbridge-core.c b/ddbridge/ddbridge-core.c
+index 3a457e3..d174b06 100644
+--- a/ddbridge/ddbridge-core.c
++++ b/ddbridge/ddbridge-core.c
+@@ -73,7 +73,9 @@ MODULE_PARM_DESC(no_init, "use stv0910 cards as single demods");
+ #define DDB_MAX_ADAPTER 64
+ static struct ddb *ddbs[DDB_MAX_ADAPTER];
+ 
+-DVB_DEFINE_MOD_OPT_ADAPTER_NR(adapter_nr);
++static short adapter_nr[] = {[0 ... (DVB_MAX_ADAPTERS - 1)] = DVB_UNSET };
++	module_param_array(adapter_nr, short, NULL, 0444);
++	MODULE_PARM_DESC(adapter_nr, "DVB adapter numbers")
+ 
+ #include "ddbridge-mod.c"
+ #include "ddbridge-i2c.c"

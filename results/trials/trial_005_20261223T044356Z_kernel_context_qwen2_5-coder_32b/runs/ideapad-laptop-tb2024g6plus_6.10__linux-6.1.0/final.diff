@@ -1,0 +1,28 @@
+diff --git a/ideapad-laptop-tb2024g6plus.c b/ideapad-laptop-tb2024g6plus.c
+index f99d599..6c23df1 100644
+--- a/ideapad-laptop-tb2024g6plus.c
++++ b/ideapad-laptop-tb2024g6plus.c
+@@ -1130,7 +1130,6 @@ static const struct key_entry ideapad_keymap[] = {
+ 	{ KE_KEY,	0x0e | IDEAPAD_WMI_KEY, { KEY_PICKUP_PHONE } },
+ 	{ KE_KEY,	0x0f | IDEAPAD_WMI_KEY, { KEY_HANGUP_PHONE } },
+ 	/* Refresh Rate Toggle (Fn+R) */
+-	{ KE_KEY,	0x10 | IDEAPAD_WMI_KEY, { KEY_REFRESH_RATE_TOGGLE } },
+ 	/* Dark mode toggle */
+ 	{ KE_KEY,	0x13 | IDEAPAD_WMI_KEY, { KEY_PROG1 } },
+ 	/* Sound profile switch */
+@@ -1140,7 +1139,6 @@ static const struct key_entry ideapad_keymap[] = {
+ 	/* Lenovo Support */
+ 	{ KE_KEY,	0x27 | IDEAPAD_WMI_KEY, { KEY_HELP } },
+ 	/* Refresh Rate Toggle */
+-	{ KE_KEY,	0x0a | IDEAPAD_WMI_KEY, { KEY_REFRESH_RATE_TOGGLE } },
+ 	/* Touchpad Toggle */
+ 	{ KE_KEY,  0x29 | IDEAPAD_WMI_KEY, { KEY_TOUCHPAD_TOGGLE } },
+ 	
+@@ -1223,7 +1221,6 @@ static void ideapad_check_special_buttons(struct ideapad_private *priv)
+ 		case 0:	/* Z580 */
+ 			/* Thermal Management / Performance Mode button */
+ 			if (priv->dytc)
+-				platform_profile_cycle();
+ 			else
+ 				ideapad_input_report(priv, 65);
+ 			break;

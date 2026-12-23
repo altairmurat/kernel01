@@ -1,0 +1,35 @@
+diff --git a/hid-lg.c b/hid-lg.c
+index 0dc7cdf..f946420 100644
+--- a/hid-lg.c
++++ b/hid-lg.c
+@@ -944,7 +944,7 @@ MODULE_DEVICE_TABLE(hid, lg_devices);
+ static struct hid_driver lg_driver = {
+ 	.name = "logitech",
+ 	.id_table = lg_devices,
+-	.report_fixup = lg_report_fixup,
++	.report_fixup = (const __u8 *(*)(struct hid_device *, __u8 *, unsigned int *))lg_report_fixup,
+ 	.input_mapping = lg_input_mapping,
+ 	.input_mapped = lg_input_mapped,
+ 	.event = lg_event,
+diff --git a/hid-lg4ff.c b/hid-lg4ff.c
+index fc1ba27..f6d456d 100644
+--- a/hid-lg4ff.c
++++ b/hid-lg4ff.c
+@@ -421,7 +421,7 @@ static struct lg4ff_device_entry *lg4ff_get_device_entry(struct hid_device *hid)
+ 	return entry;
+ }
+ 
+-void lg4ff_send_cmd(struct lg4ff_device_entry *entry, u8 *cmd)
++static void lg4ff_send_cmd(struct lg4ff_device_entry *entry, u8 *cmd)
+ {
+ 	unsigned long flags;
+ 	s32 *value = entry->report->field[0]->value;
+@@ -440,7 +440,7 @@ void lg4ff_send_cmd(struct lg4ff_device_entry *entry, u8 *cmd)
+ 		DEBUG("send_cmd: %02X %02X %02X %02X %02X %02X %02X", cmd[0], cmd[1], cmd[2], cmd[3], cmd[4], cmd[5], cmd[6]);
+ }
+ 
+-void lg4ff_update_slot(struct lg4ff_slot *slot, struct lg4ff_effect_parameters *parameters)
++static void lg4ff_update_slot(struct lg4ff_slot *slot, struct lg4ff_effect_parameters *parameters)
+ {
+ 	u8 original_cmd[7];
+ 	int d1;

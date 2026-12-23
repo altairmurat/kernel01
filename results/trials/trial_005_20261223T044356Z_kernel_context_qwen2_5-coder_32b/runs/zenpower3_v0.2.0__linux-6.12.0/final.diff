@@ -1,0 +1,16 @@
+diff --git a/zenpower.c b/zenpower.c
+index c386a09..ec8ac56 100644
+--- a/zenpower.c
++++ b/zenpower.c
+@@ -501,7 +501,10 @@ static int zenpower_read_labels(struct device *dev,
+ 
+ static void kernel_smn_read(struct pci_dev *pdev, u16 node_id, u32 address, u32 *regval)
+ {
+-	amd_smn_read(node_id, address, regval);
++	int ret;
++	ret = amd_smn_read(node_id, address, regval);
++	if (ret)
++		return;
+ }
+ 
+ // fallback method from k10temp

@@ -1,0 +1,13 @@
+diff --git a/bmi260_core.c b/bmi260_core.c
+index 9caf51e..67d8d47 100644
+--- a/bmi260_core.c
++++ b/bmi260_core.c
+@@ -860,7 +860,7 @@ static int bmi260_data_rdy_trigger_set_state(struct iio_trigger *trig,
+ 	return bmi260_enable_irq(data->regmap, data->int_pin, enable);
+ }
+ static const struct iio_trigger_ops bmi260_trigger_ops = {
+-	.set_trigger_state = &bmi260_data_rdy_trigger_set_state,
++	.set_trigger_state = bmi260_data_rdy_trigger_set_state,
+ };
+ 
+ int bmi260_probe_trigger(struct iio_dev *indio_dev, int irq, u32 irq_type)

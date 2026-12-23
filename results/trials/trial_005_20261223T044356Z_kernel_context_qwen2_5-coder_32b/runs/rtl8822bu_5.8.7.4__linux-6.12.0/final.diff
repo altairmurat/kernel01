@@ -1,0 +1,17 @@
+diff --git a/core/rtw_cmd.c b/core/rtw_cmd.c
+index ec37eec..15b7bfc 100644
+--- a/core/rtw_cmd.c
++++ b/core/rtw_cmd.c
+@@ -31,9 +31,9 @@ sint	_rtw_init_cmd_priv(struct	cmd_priv *pcmdpriv)
+ 	sint res = _SUCCESS;
+ 
+ 
+-	_rtw_init_sema(&(pcmdpriv->cmd_queue_sema), 0);
+-	/* _rtw_init_sema(&(pcmdpriv->cmd_done_sema), 0); */
+-	_rtw_init_sema(&(pcmdpriv->start_cmdthread_sema), 0);
++	sema_init(&(pcmdpriv->cmd_queue_sema), 0);
++	sema_init(&(pcmdpriv->cmd_done_sema), 0);
++	sema_init(&(pcmdpriv->start_cmdthread_sema), 0);
+ 
+ 	_rtw_init_queue(&(pcmdpriv->cmd_queue));
+ 

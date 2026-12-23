@@ -1,0 +1,148 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.52 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_platform_dev.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_connector.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_encoder.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_fb.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_painter.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_cursor.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_i2c.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_painter.c: In function ‘evdi_log_pixel_format’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_painter.c:738:36: error: storage size of ‘format_name’ isn’t known
+  738 |         struct drm_format_name_buf format_name;
+      |                                    ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.c: In function ‘evdi_gem_vmap’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.c:213:33: error: too few arguments to function ‘dma_buf_vmap’
+  213 |                 obj->vmapping = dma_buf_vmap(obj->base.import_attach->dmabuf);
+      |                                 ^~~~~~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.c:18:
+./include/linux/dma-buf.h:633:5: note: declared here
+  633 | int dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map);
+      |     ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_painter.c:740:9: error: implicit declaration of function ‘drm_get_format_name’; did you mean ‘drm_get_format_info’? [-Werror=implicit-function-declaration]
+  740 |         drm_get_format_name(pixel_format, &format_name);
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         drm_get_format_info
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_painter.c:738:36: error: unused variable ‘format_name’ [-Werror=unused-variable]
+  738 |         struct drm_format_name_buf format_name;
+      |                                    ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.c: In function ‘evdi_prime_import_sg_table’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.c:324:9: error: implicit declaration of function ‘drm_prime_sg_to_page_addr_arrays’; did you mean ‘drm_prime_sg_to_dma_addr_array’? [-Werror=implicit-function-declaration]
+  324 |         drm_prime_sg_to_page_addr_arrays(sg, obj->pages, NULL, npages);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         drm_prime_sg_to_dma_addr_array
+cc1: all warnings being treated as errors
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_painter.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_gem.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:163:27: error: initialization of ‘void (*)(struct drm_crtc *, struct drm_atomic_state *)’ from incompatible pointer type ‘void (*)(struct drm_crtc *, struct drm_crtc_state *)’ [-Werror=incompatible-pointer-types]
+  163 |         .atomic_flush   = evdi_crtc_atomic_flush,
+      |                           ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:163:27: note: (near initialization for ‘evdi_helper_funcs.atomic_flush’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:308:26: error: initialization of ‘void (*)(struct drm_plane *, struct drm_atomic_state *)’ from incompatible pointer type ‘void (*)(struct drm_plane *, struct drm_plane_state *)’ [-Werror=incompatible-pointer-types]
+  308 |         .atomic_update = evdi_plane_atomic_update,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:308:26: note: (near initialization for ‘evdi_plane_helper_funcs.atomic_update’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:81:10: error: ‘struct drm_driver’ has no member named ‘preclose’; did you mean ‘postclose’?
+   81 |         .preclose = evdi_driver_preclose,
+      |          ^~~~~~~~
+      |          postclose
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:81:21: error: initialization of ‘void (*)(struct drm_device *)’ from incompatible pointer type ‘void (*)(struct drm_device *, struct drm_file *)’ [-Werror=incompatible-pointer-types]
+   81 |         .preclose = evdi_driver_preclose,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:81:21: note: (near initialization for ‘driver.release’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:87:10: error: ‘struct drm_driver’ has no member named ‘gem_free_object_unlocked’
+   87 |         .gem_free_object_unlocked = evdi_gem_free_object,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:87:37: error: initialization of ‘void (*)(struct drm_device *)’ from incompatible pointer type ‘void (*)(struct drm_gem_object *)’ [-Werror=incompatible-pointer-types]
+   87 |         .gem_free_object_unlocked = evdi_gem_free_object,
+      |                                     ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:87:37: note: (near initialization for ‘driver.lastclose’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:91:10: error: ‘struct drm_driver’ has no member named ‘gem_vm_ops’
+   91 |         .gem_vm_ops = &evdi_gem_vm_ops,
+      |          ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:91:23: error: initialization of ‘void (*)(struct drm_device *)’ from incompatible pointer type ‘const struct vm_operations_struct *’ [-Werror=incompatible-pointer-types]
+   91 |         .gem_vm_ops = &evdi_gem_vm_ops,
+      |                       ^
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:91:23: note: (near initialization for ‘driver.unload’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:309:23: error: ‘drm_gem_fb_prepare_fb’ undeclared here (not in a function); did you mean ‘drm_gem_fb_create’?
+  309 |         .prepare_fb = drm_gem_fb_prepare_fb
+      |                       ^~~~~~~~~~~~~~~~~~~~~
+      |                       drm_gem_fb_create
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:313:26: error: initialization of ‘void (*)(struct drm_plane *, struct drm_atomic_state *)’ from incompatible pointer type ‘void (*)(struct drm_plane *, struct drm_plane_state *)’ [-Werror=incompatible-pointer-types]
+  313 |         .atomic_update = evdi_cursor_atomic_update,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.c:313:26: note: (near initialization for ‘evdi_cursor_helper_funcs.atomic_update’)
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_modeset.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_fb.c:88:12: error: ‘evdi_handle_damage’ defined but not used [-Werror=unused-function]
+   88 | static int evdi_handle_damage(struct evdi_framebuffer *fb,
+      |            ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:95:25: error: ‘drm_gem_dumb_destroy’ undeclared here (not in a function); did you mean ‘drm_mode_destroy’?
+   95 |         .dumb_destroy = drm_gem_dumb_destroy,
+      |                         ^~~~~~~~~~~~~~~~~~~~
+      |                         drm_mode_destroy
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:105:10: error: ‘struct drm_driver’ has no member named ‘gem_prime_export’; did you mean ‘gem_prime_import’?
+  105 |         .gem_prime_export = drm_gem_prime_export,
+      |          ^~~~~~~~~~~~~~~~
+      |          gem_prime_import
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:105:29: error: initialization of ‘int (*)(struct drm_device *, struct drm_file *, int,  uint32_t *)’ {aka ‘int (*)(struct drm_device *, struct drm_file *, int,  unsigned int *)’} from incompatible pointer type ‘struct dma_buf * (*)(struct drm_gem_object *, int)’ [-Werror=incompatible-pointer-types]
+  105 |         .gem_prime_export = drm_gem_prime_export,
+      |                             ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:105:29: note: (near initialization for ‘driver.prime_fd_to_handle’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:106:10: error: ‘struct drm_driver’ has no member named ‘gem_prime_get_sg_table’; did you mean ‘gem_prime_import_sg_table’?
+  106 |         .gem_prime_get_sg_table = evdi_prime_get_sg_table,
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+      |          gem_prime_import_sg_table
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:106:35: error: initialization of ‘struct drm_gem_object * (*)(struct drm_device *, struct dma_buf *)’ from incompatible pointer type ‘struct sg_table * (*)(struct drm_gem_object *)’ [-Werror=incompatible-pointer-types]
+  106 |         .gem_prime_get_sg_table = evdi_prime_get_sg_table,
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:106:35: note: (near initialization for ‘driver.gem_prime_import’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:109:10: error: ‘struct drm_driver’ has no member named ‘enable_vblank’
+  109 |         .enable_vblank = evdi_enable_vblank,
+      |          ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:109:26: error: initialization of ‘int (*)(struct drm_gem_object *, struct vm_area_struct *)’ from incompatible pointer type ‘int (*)(struct drm_device *, unsigned int)’ [-Werror=incompatible-pointer-types]
+  109 |         .enable_vblank = evdi_enable_vblank,
+      |                          ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:109:26: note: (near initialization for ‘driver.gem_prime_mmap’)
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:110:10: error: ‘struct drm_driver’ has no member named ‘disable_vblank’
+  110 |         .disable_vblank = evdi_disable_vblank,
+      |          ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:110:27: error: initialization of ‘int (*)(struct drm_file *, struct drm_device *, struct drm_mode_create_dumb *)’ from incompatible pointer type ‘void (*)(struct drm_device *, unsigned int)’ [-Werror=incompatible-pointer-types]
+  110 |         .disable_vblank = evdi_disable_vblank,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.c:110:27: note: (near initialization for ‘driver.dumb_create’)
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_drm_drv.o] Error 1
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:251: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_fb.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.c: In function ‘compat_evdi_connect’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.c:62:19: error: implicit declaration of function ‘compat_alloc_user_space’ [-Werror=implicit-function-declaration]
+   62 |         request = compat_alloc_user_space(sizeof(*request));
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.c:62:17: error: assignment to ‘struct drm_evdi_connect *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+   62 |         request = compat_alloc_user_space(sizeof(*request));
+      |                 ^
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.c: In function ‘compat_evdi_grabpix’:
+/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.c:90:17: error: assignment to ‘struct drm_evdi_grabpix *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+   90 |         request = compat_alloc_user_space(sizeof(*request));
+      |                 ^
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module/evdi_ioc32.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/evdi_v1.9.0__linux-6.1.0/module] Error 2

@@ -1,0 +1,13 @@
+diff --git a/src/timers.c b/src/timers.c
+index d54d32a..8121d00 100644
+--- a/src/timers.c
++++ b/src/timers.c
+@@ -147,7 +147,7 @@ void wg_timers_data_sent(struct wg_peer *peer)
+ 	if (!timer_pending(&peer->timer_new_handshake))
+ 		mod_peer_timer(peer, &peer->timer_new_handshake,
+ 			jiffies + (KEEPALIVE_TIMEOUT + REKEY_TIMEOUT) * HZ +
+-			prandom_u32_max(REKEY_TIMEOUT_JITTER_MAX_JIFFIES));
++			get_random_u32_below(REKEY_TIMEOUT_JITTER_MAX_JIFFIES));
+ }
+ 
+ /* Should be called after an authenticated data packet is received. */

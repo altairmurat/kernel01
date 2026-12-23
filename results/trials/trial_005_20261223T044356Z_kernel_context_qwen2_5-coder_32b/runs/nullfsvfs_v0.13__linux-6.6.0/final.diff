@@ -1,0 +1,27 @@
+diff --git a/nullfs.c b/nullfs.c
+index 509f1a2..d548897 100644
+--- a/nullfs.c
++++ b/nullfs.c
+@@ -57,8 +57,8 @@ MODULE_VERSION(NULLFS_VERSION);
+  */
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 0, 0)
+ static const struct xattr_handler *nullfs_xattr_handlers[] = {
+-    &posix_acl_access_xattr_handler,
+-    &posix_acl_default_xattr_handler,
++    &nop_posix_acl_access,
++    &nop_posix_acl_default,
+     NULL
+ };
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0)
+@@ -132,9 +132,9 @@ static int nullfs_getattr(const struct path *path, struct kstat *stat,
+ 	unsigned long npages;
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0)
+-	generic_fillattr(&init_user_ns, inode, stat);
++	generic_fillattr(&nop_mnt_idmap, 0, inode, stat);
+ #else
+-	generic_fillattr(inode, stat);
++	generic_fillattr(&nop_mnt_idmap, 0, inode, stat);
+ #endif
+ 	npages = (inode->i_size + PAGE_SIZE - 1) >> PAGE_SHIFT;
+ 	stat->blocks = npages << (PAGE_SHIFT - 9);

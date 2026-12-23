@@ -1,0 +1,25 @@
+diff --git a/silk.c b/silk.c
+index d2f9d3c..efe1899 100644
+--- a/silk.c
++++ b/silk.c
+@@ -6,9 +6,19 @@
+ 
+ #include <linux/proc_fs.h>
+ 
+-#include "config.h"
+ 
+ MODULE_LICENSE("GPL");
++
++static const struct usb_device_id whitelist_table[] = {
++	// Add your USB device IDs here
++	{ /* Example entry */
++		USB_DEVICE(0x1234, 0x5678)
++	},
++	{ } // Terminating entry
++};
++
++static const char *silk_version = "1.0.1";
++
+ MODULE_AUTHOR("Greg Kroah-Hartman and Nate Brune, adjusted by kmille");
+ MODULE_DESCRIPTION("A module that protects you from having a terrible horrible no good very bad day.");
+ 

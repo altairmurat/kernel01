@@ -1,0 +1,26 @@
+diff --git a/hid-pidff-wrapper.c b/hid-pidff-wrapper.c
+index 8c4a648..b327273 100644
+--- a/hid-pidff-wrapper.c
++++ b/hid-pidff-wrapper.c
+@@ -77,8 +77,9 @@ static int universal_pidff_input_mapping(struct hid_device *hdev, struct hid_inp
+ 	if ((usage->hid & HID_USAGE_PAGE) != HID_UP_BUTTON)
+ 		return 0;
+ 
+-	int button = ((usage->hid - 1) & HID_USAGE);
+-	int code = button + BTN_JOYSTICK;
++	int button, code;
++	button = ((usage->hid - 1) & HID_USAGE);
++	code = button + BTN_JOYSTICK;
+ 
+ 	// Detect the end of JOYSTICK buttons range
+ 	// KEY_NEXT_FAVORITE = 0x270
+@@ -138,8 +139,7 @@ static int universal_pidff_input_configured(struct hid_device *hdev,
+ 
+ 	// Decrease fuzz and deadzone on additional axes
+ 	// Default Linux values are 255 for fuzz and 4096 for flat (deadzone)
+-	int axis;
+-	for (axis = ABS_Y; axis <= ABS_BRAKE; axis++) {
++	for (int axis = ABS_Y; axis <= ABS_BRAKE; axis++) {
+ 		if (!test_bit(axis, input->absbit))
+ 			continue;
+ 

@@ -1,0 +1,24 @@
+diff --git a/v4l2loopback/v4l2loopback-dc.c b/v4l2loopback/v4l2loopback-dc.c
+index a7076cd..7e5bcfb 100644
+--- a/v4l2loopback/v4l2loopback-dc.c
++++ b/v4l2loopback/v4l2loopback-dc.c
+@@ -619,8 +619,8 @@ vidioc_querycap     (struct file *file,
+   struct v4l2_loopback_device *dev = v4l2loopback_getdevice(file);
+   int devnr = ((struct v4l2loopback_private *)video_get_drvdata(dev->vdev))->devicenr;
+ 
+-  strlcpy(cap->driver, "Droidcam", sizeof(cap->driver));
+-  strlcpy(cap->card  , "Droidcam", sizeof(cap->card));
++  strscpy(cap->driver, "Droidcam", sizeof(cap->driver));
++  strscpy(cap->card  , "Droidcam", sizeof(cap->card));
+   snprintf(cap->bus_info, sizeof(cap->bus_info), "platform:v4l2loopback_dc-%03d", devnr);
+ 
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 1, 0)
+@@ -1281,7 +1281,7 @@ vidioc_enum_output  (struct file *file,
+   memset(outp, 0, sizeof(*outp));
+ 
+   outp->index = index;
+-  strlcpy(outp->name, "loopback in", sizeof(outp->name));
++  strscpy(outp->name, "loopback in", sizeof(outp->name));
+   outp->type = V4L2_OUTPUT_TYPE_ANALOG;
+   outp->audioset = 0;
+   outp->modulator = 0;

@@ -1,0 +1,26 @@
+diff --git a/aivpn-linux-kernel/src/helpers.h b/aivpn-linux-kernel/src/helpers.h
+index 39d71b8..b3b04dd 100644
+--- a/aivpn-linux-kernel/src/helpers.h
++++ b/aivpn-linux-kernel/src/helpers.h
+@@ -50,7 +50,7 @@
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 3, 0)
+ static inline u64 aivpn_ktime_ms(void)
+ {
+-	return ktime_get_ms();
++	return ktime_get() / NSEC_PER_MSEC;
+ }
+ #else
+ static inline u64 aivpn_ktime_ms(void)
+diff --git a/aivpn-linux-kernel/src/session_table.c b/aivpn-linux-kernel/src/session_table.c
+index cb1c0fe..94851aa 100644
+--- a/aivpn-linux-kernel/src/session_table.c
++++ b/aivpn-linux-kernel/src/session_table.c
+@@ -155,7 +155,7 @@ int aivpn_session_tags_update(const struct aivpn_session_update_tags *upd)
+ 	s = NULL;
+ 	hash_for_each_possible(aivpn_session_htable, candidate, mgmt_node,
+ 			       sid_hash_key(upd->session_id)) {
+-		if (!crypto_memneq(candidate->session_id, upd->session_id, 16)) {
++		if (memcmp(candidate->session_id, upd->session_id, 16) != 0) {
+ 			s = candidate;
+ 			break;
+ 		}

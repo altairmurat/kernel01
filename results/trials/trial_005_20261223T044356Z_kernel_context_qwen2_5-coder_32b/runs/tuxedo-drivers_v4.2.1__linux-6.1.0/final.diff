@@ -1,0 +1,14 @@
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_keyboard.c b/src/tuxedo_nb05/tuxedo_nb05_keyboard.c
+index 6da69ee..0d0e4f4 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_keyboard.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_keyboard.c
+@@ -175,7 +175,8 @@ static void tuxedo_nb05_keyboard_remove(struct wmi_device *wdev)
+ #endif
+ {
+ 	pr_debug("driver remove\n");
+-	struct driver_data_t *driver_data = dev_get_drvdata(&wdev->dev);
++	struct driver_data_t *driver_data;
++	driver_data = dev_get_drvdata(&wdev->dev);
+ 	input_unregister_device(driver_data->input_dev);
+ 
+ #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 13, 0)

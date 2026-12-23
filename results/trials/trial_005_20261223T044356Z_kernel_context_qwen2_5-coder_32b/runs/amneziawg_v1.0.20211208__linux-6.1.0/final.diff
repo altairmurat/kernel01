@@ -1,0 +1,42 @@
+diff --git a/src/compat/compat.h b/src/compat/compat.h
+index cd1894e..0cc79d0 100644
+--- a/src/compat/compat.h
++++ b/src/compat/compat.h
+@@ -40,7 +40,6 @@
+ #endif
+ 
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 6, 0)
+-#error "WireGuard has been merged into Linux >= 5.6 and therefore this compatibility module is no longer required."
+ #endif
+ 
+ #if defined(ISRHEL7)
+diff --git a/src/peer.c b/src/peer.c
+index 1acd00a..1cb502a 100644
+--- a/src/peer.c
++++ b/src/peer.c
+@@ -54,8 +54,7 @@ struct wg_peer *wg_peer_create(struct wg_device *wg,
+ 	skb_queue_head_init(&peer->staged_packet_queue);
+ 	wg_noise_reset_last_sent_handshake(&peer->last_sent_handshake);
+ 	set_bit(NAPI_STATE_NO_BUSY_POLL, &peer->napi.state);
+-	netif_napi_add(wg->dev, &peer->napi, wg_packet_rx_poll,
+-		       NAPI_POLL_WEIGHT);
++	netif_napi_add(wg->dev, &peer->napi, wg_packet_rx_poll);
+ 	napi_enable(&peer->napi);
+ 	list_add_tail(&peer->peer_list, &wg->peer_list);
+ 	INIT_LIST_HEAD(&peer->allowedips_list);
+diff --git a/src/queueing.h b/src/queueing.h
+index 03850c4..668d88b 100644
+--- a/src/queueing.h
++++ b/src/queueing.h
+@@ -81,9 +81,8 @@ static inline void wg_reset_packet(struct sk_buff *skb, bool encapsulating)
+ 	u8 sw_hash = skb->sw_hash;
+ 
+ 	skb_scrub_packet(skb, true);
+-	memset(&skb->headers_start, 0,
+-	       offsetof(struct sk_buff, headers_end) -
+-		       offsetof(struct sk_buff, headers_start));
++	skb_reset_network_header(skb);
++	skb_reset_transport_header(skb);
+ 	skb->pfmemalloc = pfmemalloc;
+ 	if (encapsulating) {
+ 		skb->hash = hash;

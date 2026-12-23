@@ -1,0 +1,135 @@
+[
+  {
+    "timestamp": "2026-12-23T06:10:02.712347+00:00",
+    "iteration": 0,
+    "tool": "build_driver",
+    "result": "TARGET KERNEL: Linux 6.6.0\nCOMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0 modules\nEXIT CODE: 2\nBUILD STATUS: FAIL\nBUILT MODULES: none\nBUILD TIME: 1.63 seconds\n\nmake: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.o\nmake: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0\nIn file included from ./include/linux/ioport.h:15,\n                 from ./include/linux/acpi.h:12,\n                 from /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:8:\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_eval’:\n./include/linux/minmax.h:21:35: error: comparison of distinct pointer types lacks a cast [-Werror]\n   21 |         (!!(sizeof((typeof(x) *)1 == (typeof(y) *)1)))\n      |                                   ^~\n./include/linux/minmax.h:27:18: note: in expansion of macro ‘__typecheck’\n   27 |                 (__typecheck(x, y) && __no_side_effects(x, y))\n      |                  ^~~~~~~~~~~\n./include/linux/minmax.h:37:31: note: in expansion of macro ‘__safe_cmp’\n   37 |         __builtin_choose_expr(__safe_cmp(x, y), \\\n      |                               ^~~~~~~~~~\n./include/linux/minmax.h:68:25: note: in expansion of macro ‘__careful_cmp’\n   68 | #define min(x, y)       __careful_cmp(x, y, <)\n      |                         ^~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:174:23: note: in expansion of macro ‘min’\n  174 |                 len = min(buflen, obj->buffer.length);\n      |                       ^~~\nIn file included from ./include/uapi/linux/posix_types.h:5,\n                 from ./include/uapi/linux/types.h:14,\n                 from ./include/linux/types.h:6,\n                 from ./include/linux/kasan-checks.h:5,\n                 from ./include/asm-generic/rwonce.h:26,\n                 from ./arch/x86/include/generated/asm/rwonce.h:1,\n                 from ./include/linux/compiler.h:246,\n                 from ./include/linux/build_bug.h:5,\n                 from ./include/linux/bits.h:21,\n                 from ./include/linux/ioport.h:13:\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_micmute_led_set’:\n./include/linux/stddef.h:8:14: error: passing argument 5 of ‘huawei_wmi_cmd’ makes integer from pointer without a cast [-Werror=int-conversion]\n    8 | #define NULL ((void *)0)\n      |              ^~~~~~~~~~~\n      |              |\n      |              void *\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:369:79: note: in expansion of macro ‘NULL’\n  369 |                 huawei_wmi_cmd(led_cdev->dev->parent, MICMUTE_LED, arg, NULL, NULL);\n      |                                                                               ^~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:186:35: note: expected ‘size_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n  186 |                 char *out, size_t outlen)\n      |                            ~~~~~~~^~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_battery_set’:\n./include/linux/stddef.h:8:14: error: passing argument 5 of ‘huawei_wmi_cmd’ makes integer from pointer without a cast [-Werror=int-conversion]\n    8 | #define NULL ((void *)0)\n      |              ^~~~~~~~~~~\n      |              |\n      |              void *\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:427:59: note: in expansion of macro ‘NULL’\n  427 |         err = huawei_wmi_cmd(dev, BATTERY_SET, arg, NULL, NULL);\n      |                                                           ^~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:186:35: note: expected ‘size_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n  186 |                 char *out, size_t outlen)\n      |                            ~~~~~~~^~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_fn_lock_set’:\n./include/linux/stddef.h:8:14: error: passing argument 5 of ‘huawei_wmi_cmd’ makes integer from pointer without a cast [-Werror=int-conversion]\n    8 | #define NULL ((void *)0)\n      |              ^~~~~~~~~~~\n      |              |\n      |              void *\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:458:60: note: in expansion of macro ‘NULL’\n  458 |         return huawei_wmi_cmd(dev, FN_LOCK_SET, arg, NULL, NULL);\n      |                                                            ^~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:186:35: note: expected ‘size_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n  186 |                 char *out, size_t outlen)\n      |                            ~~~~~~~^~~~~~\ncc1: all warnings being treated as errors\nmake[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.o] Error 1\nmake[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0] Error 2\nmake: *** [Makefile:234: __sub-make] Error 2\n"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:07.886867+00:00",
+    "iteration": 1,
+    "tool": "build_driver",
+    "arguments": {},
+    "result": "TARGET KERNEL: Linux 6.6.0\nCOMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0 modules\nEXIT CODE: 2\nBUILD STATUS: FAIL\nBUILT MODULES: none\nBUILD TIME: 1.59 seconds\n\nmake: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.o\nmake: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0\nIn file included from ./include/linux/ioport.h:15,\n                 from ./include/linux/acpi.h:12,\n                 from /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:8:\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_eval’:\n./include/linux/minmax.h:21:35: error: comparison of distinct pointer types lacks a cast [-Werror]\n   21 |         (!!(sizeof((typeof(x) *)1 == (typeof(y) *)1)))\n      |                                   ^~\n./include/linux/minmax.h:27:18: note: in expansion of macro ‘__typecheck’\n   27 |                 (__typecheck(x, y) && __no_side_effects(x, y))\n      |                  ^~~~~~~~~~~\n./include/linux/minmax.h:37:31: note: in expansion of macro ‘__safe_cmp’\n   37 |         __builtin_choose_expr(__safe_cmp(x, y), \\\n      |                               ^~~~~~~~~~\n./include/linux/minmax.h:68:25: note: in expansion of macro ‘__careful_cmp’\n   68 | #define min(x, y)       __careful_cmp(x, y, <)\n      |                         ^~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:174:23: note: in expansion of macro ‘min’\n  174 |                 len = min(buflen, obj->buffer.length);\n      |                       ^~~\nIn file included from ./include/uapi/linux/posix_types.h:5,\n                 from ./include/uapi/linux/types.h:14,\n                 from ./include/linux/types.h:6,\n                 from ./include/linux/kasan-checks.h:5,\n                 from ./include/asm-generic/rwonce.h:26,\n                 from ./arch/x86/include/generated/asm/rwonce.h:1,\n                 from ./include/linux/compiler.h:246,\n                 from ./include/linux/build_bug.h:5,\n                 from ./include/linux/bits.h:21,\n                 from ./include/linux/ioport.h:13:\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_micmute_led_set’:\n./include/linux/stddef.h:8:14: error: passing argument 5 of ‘huawei_wmi_cmd’ makes integer from pointer without a cast [-Werror=int-conversion]\n    8 | #define NULL ((void *)0)\n      |              ^~~~~~~~~~~\n      |              |\n      |              void *\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:369:79: note: in expansion of macro ‘NULL’\n  369 |                 huawei_wmi_cmd(led_cdev->dev->parent, MICMUTE_LED, arg, NULL, NULL);\n      |                                                                               ^~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:186:35: note: expected ‘size_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n  186 |                 char *out, size_t outlen)\n      |                            ~~~~~~~^~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_battery_set’:\n./include/linux/stddef.h:8:14: error: passing argument 5 of ‘huawei_wmi_cmd’ makes integer from pointer without a cast [-Werror=int-conversion]\n    8 | #define NULL ((void *)0)\n      |              ^~~~~~~~~~~\n      |              |\n      |              void *\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:427:59: note: in expansion of macro ‘NULL’\n  427 |         err = huawei_wmi_cmd(dev, BATTERY_SET, arg, NULL, NULL);\n      |                                                           ^~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:186:35: note: expected ‘size_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n  186 |                 char *out, size_t outlen)\n      |                            ~~~~~~~^~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c: In function ‘huawei_wmi_fn_lock_set’:\n./include/linux/stddef.h:8:14: error: passing argument 5 of ‘huawei_wmi_cmd’ makes integer from pointer without a cast [-Werror=int-conversion]\n    8 | #define NULL ((void *)0)\n      |              ^~~~~~~~~~~\n      |              |\n      |              void *\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:458:60: note: in expansion of macro ‘NULL’\n  458 |         return huawei_wmi_cmd(dev, FN_LOCK_SET, arg, NULL, NULL);\n      |                                                            ^~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.c:186:35: note: expected ‘size_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n  186 |                 char *out, size_t outlen)\n      |                            ~~~~~~~^~~~~~\ncc1: all warnings being treated as errors\nmake[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0/huawei-wmi.o] Error 1\nmake[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_005_20261223T044356Z_kernel_context_qwen2_5-coder_32b/huawei-wmi_v3.1__linux-6.6.0] Error 2\nmake: *** [Makefile:234: __sub-make] Error 2\n"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:10.622971+00:00",
+    "iteration": 2,
+    "tool": "read_file",
+    "arguments": {
+      "path": "huawei-wmi.c",
+      "start_line": 174,
+      "max_lines": 1
+    },
+    "result": "FILE: huawei-wmi.c (lines 174-174 of 645)\n  174: \t\tlen = min(buflen, obj->buffer.length);"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:11.660953+00:00",
+    "iteration": 3,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "min",
+      "subdir": "include"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/kunit/test.h:106: * terminated with an empty test case.\ninclude/kunit/test.h:230: * @test_cases:\ta null terminated array of test cases.\ninclude/kunit/test.h:293:\t * with the test case have terminated.\ninclude/kunit/test.h:1034: * @left: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1035: * @right: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1055: * @left: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1056: * @right: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1398: * @left: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1399: * @right: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1418: * @left: an arbitrary expression that evaluates to a null terminated string.\ninclude/kunit/test.h:1419: * @right: an arbitrary expression that evaluates to a null terminated string.\ninclude/video/gbe.h:282: * Video Timing Data Structure\ninclude/video/gbe.h:285:struct gbe_timing_info {\ninclude/video/gbe.h:310:#define GBE_VOF_DO_GENSYNC\t4\t/* enable incoming sync */\ninclude/video/gbe.h:312:#define GBE_VOF_FLATPANEL\t0x1000\t/* FLATPANEL Timing */\ninclude/target/iscsi/iscsi_target_core.h:699:\tu8 version_min;\ninclude/target/target_core_backend.h:53:\tunsigned int (*get_io_min)(struct se_device *);\ninclude/drm/drm_gem_vram_helper.h:201:void drm_vram_mm_debugfs_init(struct drm_minor *minor);\ninclude/kunit/resource.h:448: * test terminates.\ninclude/video/sticore.h:174:\t u8 dev_name[STI_DEV_NAME_LENGTH]; /* null terminated product name */\ninclude/video/sticore.h:333:\t   /* min 256 bytes which is STI default, max sti->sti_mem_request */\ninclude/target/target_core_base.h:328:\t * SCSI left aligned strings may not be null terminated. +1 to ensure a\ninclude/target/target_core_base.h:329:\t * null terminator is always present.\ninclude/target/target_core_base.h:881:\tu16\t\t\tnominal_timeout;\ninclude/video/tgafb.h:17: * TGA hardware description (minimal)"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:13.338764+00:00",
+    "iteration": 4,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 68,
+      "max_lines": 1
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 68-68 of 260)\n   68: #define min(x, y)\t__careful_cmp(x, y, <)"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:14.769823+00:00",
+    "iteration": 5,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 21,
+      "max_lines": 1
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 21-21 of 260)\n   21: \t(!!(sizeof((typeof(x) *)1 == (typeof(y) *)1)))"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:16.318027+00:00",
+    "iteration": 6,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 27,
+      "max_lines": 1
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 27-27 of 260)\n   27: \t\t(__typecheck(x, y) && __no_side_effects(x, y))"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:17.685668+00:00",
+    "iteration": 7,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 37,
+      "max_lines": 1
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 37-37 of 260)\n   37: \t__builtin_choose_expr(__safe_cmp(x, y), \\"
+  },
+  {
+    "timestamp": "2026-12-23T06:10:19.167053+00:00",
+    "iteration": 8,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 18,
+      "max_lines": 1
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 18-18 of 260)\n   18:  *   allocation usage)."
+  },
+  {
+    "timestamp": "2026-12-23T06:10:20.598643+00:00",
+    "iteration": 9,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 17,
+      "max_lines": 2
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 17-18 of 260)\n   17:  *   constant expressions (to avoid tripping VLA warnings in stack\n   18:  *   allocation usage)."
+  },
+  {
+    "timestamp": "2026-12-23T06:10:22.038838+00:00",
+    "iteration": 10,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 16,
+      "max_lines": 3
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 16-18 of 260)\n   16:  * - retain result as a constant expressions when called with only\n   17:  *   constant expressions (to avoid tripping VLA warnings in stack\n   18:  *   allocation usage)."
+  },
+  {
+    "timestamp": "2026-12-23T06:10:23.457848+00:00",
+    "iteration": 11,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 15,
+      "max_lines": 4
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 15-18 of 260)\n   15:  *   in __typecheck().\n   16:  * - retain result as a constant expressions when called with only\n   17:  *   constant expressions (to avoid tripping VLA warnings in stack\n   18:  *   allocation usage)."
+  },
+  {
+    "timestamp": "2026-12-23T06:10:24.954921+00:00",
+    "iteration": 12,
+    "tool": "read_kernel_file",
+    "arguments": {
+      "path": "include/linux/minmax.h",
+      "start_line": 14,
+      "max_lines": 5
+    },
+    "result": "KERNEL FILE (READ-ONLY, Linux 6.6.0): include/linux/minmax.h (lines 14-18 of 260)\n   14:  *   nasty runtime surprises). See the \"unnecessary\" pointer comparison\n   15:  *   in __typecheck().\n   16:  * - retain result as a constant expressions when called with only\n   17:  *   constant expressions (to avoid tripping VLA warnings in stack\n   18:  *   allocation usage)."
+  }
+]

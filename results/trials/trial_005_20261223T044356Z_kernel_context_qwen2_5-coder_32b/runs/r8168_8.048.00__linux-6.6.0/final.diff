@@ -1,0 +1,29 @@
+diff --git a/src/r8168_n.c b/src/r8168_n.c
+index 0df6041..b5759b8 100755
+--- a/src/r8168_n.c
++++ b/src/r8168_n.c
+@@ -1616,7 +1616,14 @@ static int rtl8168_proc_open(struct inode *inode, struct file *file)
+         return single_open(file, show, dev);
+ }
+ 
+-static const struct file_operations rtl8168_proc_fops = {
++static int rtl8168_proc_show(struct seq_file *m, void *v)
++{
++	struct net_device *dev = m->private;
++	struct rtl8168_private *tp = netdev_priv(dev);
++	return tp->proc_show(m, v);
++}
++
++static const struct proc_ops rtl8168_proc_ops = {
+         .open           = rtl8168_proc_open,
+         .read           = seq_read,
+         .llseek         = seq_lseek,
+@@ -1667,7 +1674,7 @@ static void rtl8168_proc_init(struct net_device *dev)
+ 
+                 for (f = rtl8168_proc_files; f->name[0]; f++) {
+                         if (!proc_create_data(f->name, S_IFREG | S_IRUGO, dir,
+-                                              &rtl8168_proc_fops, f->show)) {
++                                              &rtl8168_proc_ops, f)) {
+                                 printk("Unable to initialize "
+                                        "/proc/net/%s/%s/%s\n",
+                                        MODULENAME, dev->name, f->name);

@@ -1,0 +1,13 @@
+diff --git a/drivers/gpu/drm/xe/xe_guard.h b/drivers/gpu/drm/xe/xe_guard.h
+index 333f8e1..c0cfbea 100644
+--- a/drivers/gpu/drm/xe/xe_guard.h
++++ b/drivers/gpu/drm/xe/xe_guard.h
+@@ -91,7 +91,7 @@ static inline int xe_guard_arm(struct xe_guard *guard, bool lockdown, void *who)
+  */
+ static inline bool xe_guard_disarm(struct xe_guard *guard, bool lockdown)
+ {
+-	guard(spinlock)(&guard->lock);
++	spin_lock(&guard->lock);
+ 
+ 	if (lockdown) {
+ 		if (guard->counter <= 0)

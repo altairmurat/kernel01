@@ -1,0 +1,13 @@
+diff --git a/huawei-wmi.c b/huawei-wmi.c
+index b1def34..dab93ef 100644
+--- a/huawei-wmi.c
++++ b/huawei-wmi.c
+@@ -291,7 +291,7 @@ static void huawei_wmi_input_notify(u32 value, void *context)
+ 	union acpi_object *obj;
+ 	acpi_status status;
+ 
+-	status = wmi_get_event_data(value, &response);
++	status = wmi_get_event(value, &response);
+ 	if (ACPI_FAILURE(status)) {
+ 		dev_err(&idev->dev, "Unable to get event data\n");
+ 		return;
