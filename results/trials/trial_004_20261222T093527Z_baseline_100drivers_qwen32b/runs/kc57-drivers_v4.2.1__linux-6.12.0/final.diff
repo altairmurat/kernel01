@@ -1,0 +1,40 @@
+diff --git a/src/ite_8291/ite_8291.c b/src/ite_8291/ite_8291.c
+index 71aeb19..c022063 100644
+--- a/src/ite_8291/ite_8291.c
++++ b/src/ite_8291/ite_8291.c
+@@ -97,6 +97,9 @@
+ #include <linux/dmi.h>
+ #include <linux/led-class-multicolor.h>
+ #include <linux/of.h>
++#include "ite_8291.h"
++
++void leds_set_brightness_mc(struct led_classdev *led_cdev, enum led_brightness brightness);
+ 
+ // USB HID control data write size
+ #define HID_DATA_SIZE 8
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c b/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
+index 4515821..3d2226e 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
+@@ -117,7 +117,7 @@ static int tuxedo_nb05_kbd_backlight_remove(struct platform_device *pdev)
+ static struct platform_device *tuxedo_nb05_kbd_backlight_device;
+ static struct platform_driver tuxedo_nb05_kbd_backlight_driver = {
+ 	.driver.name = "tuxedo_nb05_kbd_backlight",
+-	.remove = tuxedo_nb05_kbd_backlight_remove
++	.remove = (void (*)(struct platform_device *))tuxedo_nb05_kbd_backlight_remove
+ };
+ 
+ static int __init tuxedo_nb05_kbd_backlight_init(void)
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+index 59fd9be..0bcd1de 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+@@ -29,6 +29,8 @@
+ #include "tuxedo_nb05_power_profiles.h"
+ #include "../tuxedo_compatibility_check/tuxedo_compatibility_check.h"
+ 
++int nb05_wmi_aa_method(u32 wmi_method_id, u64 *in, u64 *out);
++
+ #define dev_to_wdev(__dev)	container_of(__dev, struct wmi_device, dev)
+ 
+ #define NB05_WMI_METHOD_BA_GUID	"99D89064-8D50-42BB-BEA9-155B2E5D0FCD"

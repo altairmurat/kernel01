@@ -1,0 +1,51 @@
+diff --git a/silk.c b/silk.c
+index d2f9d3c..59f5499 100644
+--- a/silk.c
++++ b/silk.c
+@@ -6,7 +6,6 @@
+ 
+ #include <linux/proc_fs.h>
+ 
+-#include "config.h"
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Greg Kroah-Hartman and Nate Brune, adjusted by kmille");
+@@ -57,9 +56,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ {
+     char buf[BUFSIZE];
+ 	int i, len = 0;
+-    const struct usb_device_id* ptr = whitelist_table;
+-    const struct usb_device_id* endPtr = whitelist_table + sizeof(whitelist_table)/sizeof(whitelist_table[0]);
+-    
++            
+     if(*ppos > 0 || count < BUFSIZE)
+ 		return 0;
+     
+@@ -69,7 +66,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 	    len = sprintf(buf, "silk is turned off\n");
+     }
+ 	    
+-    len += sprintf(buf + len, "version: %s\n", silk_version);
++    len += sprintf(buf + len, "version: UNKNOWN\n");
+ #ifdef USE_SHELL_COMMAND
+     // silly buffer overflow prevention?
+     if(strlen(kill_command_argv[2]) < 100) {
+@@ -99,8 +96,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 
+ static void panic_time(struct usb_device *usb)
+ {
+-  int ret = 0;
+-
++  
+   if (!enabled) {
+     pr_info("silk: currently disabled, doing nothing\n");
+     return;
+@@ -174,7 +170,7 @@ static void usb_dev_change(struct usb_device *dev)
+   const struct usb_device_id *dev_id;
+ 
+   /* Check our whitelist to see if we want to ignore this device */
+-   unsigned long whitelist_len = sizeof(whitelist_table)/sizeof(whitelist_table[0]);
++   unsigned long whitelist_len = 0;
+    int i; // GNU89 standard
+    for(i = 0; i < whitelist_len; i++)
+    {

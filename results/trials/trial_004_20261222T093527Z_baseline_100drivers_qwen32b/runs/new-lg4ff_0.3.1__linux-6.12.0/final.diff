@@ -1,0 +1,13 @@
+diff --git a/hid-lg.c b/hid-lg.c
+index 0dc7cdf..f946420 100644
+--- a/hid-lg.c
++++ b/hid-lg.c
+@@ -944,7 +944,7 @@ MODULE_DEVICE_TABLE(hid, lg_devices);
+ static struct hid_driver lg_driver = {
+ 	.name = "logitech",
+ 	.id_table = lg_devices,
+-	.report_fixup = lg_report_fixup,
++	.report_fixup = (const __u8 *(*)(struct hid_device *, __u8 *, unsigned int *))lg_report_fixup,
+ 	.input_mapping = lg_input_mapping,
+ 	.input_mapped = lg_input_mapped,
+ 	.event = lg_event,

@@ -1,0 +1,26 @@
+diff --git a/module/evdi_debug.c b/module/evdi_debug.c
+index 6911c19..d9a20a7 100644
+--- a/module/evdi_debug.c
++++ b/module/evdi_debug.c
+@@ -12,7 +12,7 @@
+ 
+ void evdi_log_process(void)
+ {
+-	int task_pid = (int)task_pid_nr(current);
++	int task_pid = (int)task_pid_nr_ns(current, &init_pid_ns);
+ 	char task_comm[TASK_COMM_LEN] = { 0 };
+ 
+ 	get_task_comm(task_comm, current);
+diff --git a/module/evdi_drm_drv.h b/module/evdi_drm_drv.h
+index 280e080..dc7ced8 100644
+--- a/module/evdi_drm_drv.h
++++ b/module/evdi_drm_drv.h
+@@ -20,7 +20,7 @@
+ #include <drm/drm_drv.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_ioctl.h>
+-#include <drm/drm_irq.h>
++
+ #include <drm/drm_vblank.h>
+ #else
+ #include <drm/drmP.h>

@@ -1,0 +1,44 @@
+diff --git a/src/os_dep/linux/os_intfs.c b/src/os_dep/linux/os_intfs.c
+index 84b22d7..8bf4c02 100644
+--- a/src/os_dep/linux/os_intfs.c
++++ b/src/os_dep/linux/os_intfs.c
+@@ -118,7 +118,7 @@ static struct net_device_stats *rtw_net_get_stats(struct net_device *pnetdev)
+ static const u16 rtw_1d_to_queue[8] = { 2, 3, 3, 2, 1, 1, 0, 0 };
+ 
+ /* Given a data frame determine the 802.1p/1d tag to use. */
+-unsigned int rtw_classify8021d(struct sk_buff *skb)
++static unsigned int rtw_classify8021d(struct sk_buff *skb)
+ {
+ 	unsigned int dscp;
+ 
+@@ -277,7 +277,7 @@ void rtw_ndev_notifier_unregister(void)
+ 	unregister_netdevice_notifier(&rtw_ndev_notifier);
+ }
+ 
+-int rtw_ndev_init(struct net_device *dev)
++static int rtw_ndev_init(struct net_device *dev)
+ {
+ 	_adapter *adapter = rtw_netdev_priv(dev);
+ 
+@@ -291,7 +291,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 	rtw_adapter_proc_init(dev);
+ 
+ #ifdef CONFIG_RTW_NAPI
+-	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
++	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll);
+ #endif /* CONFIG_RTW_NAPI */
+ 
+ 	return 0;
+diff --git a/src/os_dep/linux/rtw_cfgvendor.c b/src/os_dep/linux/rtw_cfgvendor.c
+index 1a4cb05..9ee4c9c 100644
+--- a/src/os_dep/linux/rtw_cfgvendor.c
++++ b/src/os_dep/linux/rtw_cfgvendor.c
+@@ -43,7 +43,7 @@
+ 
+ #ifdef DBG_MEM_ALLOC
+ extern bool match_mstat_sniff_rules(const enum mstat_f flags, const size_t size);
+-struct sk_buff *dbg_rtw_cfg80211_vendor_event_alloc(struct wiphy *wiphy, struct wireless_dev *wdev, int len, int event_id, gfp_t gfp
++static struct sk_buff *dbg_rtw_cfg80211_vendor_event_alloc(struct wiphy *wiphy, struct wireless_dev *wdev, int len, int event_id, gfp_t gfp
+ 		, const enum mstat_f flags, const char *func, const int line)
+ {
+ 	struct sk_buff *skb;

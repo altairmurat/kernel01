@@ -1,0 +1,101 @@
+diff --git a/src/ite_8291_lb/ite_8291_lb.c b/src/ite_8291_lb/ite_8291_lb.c
+index 07d48bf..ccbc609 100644
+--- a/src/ite_8291_lb/ite_8291_lb.c
++++ b/src/ite_8291_lb/ite_8291_lb.c
+@@ -450,7 +450,7 @@ static int ite8291_write_state(struct hid_device *hdev)
+ 					   ite8291_driver_data->mcled_cdev_lightbar.led_cdev.brightness);
+ }
+ 
+-void leds_set_brightness_mc_lightbar(struct led_classdev *led_cdev, enum led_brightness brightness) {
++static void leds_set_brightness_mc_lightbar(struct led_classdev *led_cdev, enum led_brightness brightness) {
+ 	struct device *dev = led_cdev->dev->parent;
+ 	struct hid_device *hdev = to_hid_device(dev);
+ 
+diff --git a/src/ite_829x/ite_829x.c b/src/ite_829x/ite_829x.c
+index 810ce5b..0ed81ba 100644
+--- a/src/ite_829x/ite_829x.c
++++ b/src/ite_829x/ite_829x.c
+@@ -103,7 +103,7 @@ static int keyb_send_data(struct hid_device *dev, u8 cmd, u8 d0, u8 d1, u8 d2, u
+ 	return result;
+ }
+ 
+-void keyb_set_all(struct hid_device *dev, u8 color_red, u8 color_green, u8 color_blue)
++static void keyb_set_all(struct hid_device *dev, u8 color_red, u8 color_green, u8 color_blue)
+ {
+ 	int row, col;
+ 	for (row = 0; row < KEYBOARD_ROWS; ++row) {
+diff --git a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+index 60bb902..3d95f09 100644
+--- a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
++++ b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+@@ -34,26 +34,26 @@
+ // This check was not in place before 2023, so we continue to assume
+ // compatibility for devices <= Intel Core i 12th Gen and <= AMD Ryzen 5th Gen
+ static const struct x86_cpu_id skip_tuxedo_dmi_string_check_match[] = {
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE_YONAH, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_MEROM, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_MEROM_L, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_PENRYN, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(CORE2_DUNNINGTON, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM_G, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM_EP, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(NEHALEM_EX, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(WESTMERE, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(WESTMERE_EP, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(WESTMERE_EX, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(SANDYBRIDGE, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(SANDYBRIDGE_X, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(IVYBRIDGE, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(IVYBRIDGE_X, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(HASWELL, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(HASWELL_X, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(HASWELL_L, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(HASWELL_G, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_CORE_YONAH, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_CORE2_MEROM, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_CORE2_MEROM_L, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_CORE2_PENRYN, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_CORE2_DUNNINGTON, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_NEHALEM, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_NEHALEM_G, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_NEHALEM_EP, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_NEHALEM_EX, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_WESTMERE, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_WESTMERE_EP, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_WESTMERE_EX, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_SANDYBRIDGE, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_SANDYBRIDGE_X, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_IVYBRIDGE, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_IVYBRIDGE_X, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_HASWELL, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_HASWELL_X, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_HASWELL_L, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_HASWELL_G, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(BROADWELL, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(BROADWELL_G, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(BROADWELL_X, NULL),
+@@ -96,8 +96,8 @@ static const struct x86_cpu_id skip_tuxedo_dmi_string_check_match[] = {
+ 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_TREMONT_D, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_TREMONT, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_TREMONT_L, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(XEON_PHI_KNL, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(XEON_PHI_KNM, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_XEON_PHI_KNL, NULL),
++	X86_MATCH_INTEL_FAM6_MODEL(INTEL_XEON_PHI_KNM, NULL),
+ 	X86_MATCH_VENDOR_FAM_MODEL(INTEL, 5, INTEL_FAM5_QUARK_X1000, NULL),
+ 	X86_MATCH_VENDOR_FAM(AMD, 5, NULL),
+ 	X86_MATCH_VENDOR_FAM(AMD, 6, NULL),
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+index 9ffe733..3e75112 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+@@ -45,7 +45,7 @@ static struct wmi_device *__wmi_dev;
+ 
+ static int rewrite_last_profile_internal(void);
+ 
+-void nb05_rewrite_profile_work_handler(struct work_struct *work)
++static void nb05_rewrite_profile_work_handler(struct work_struct *work)
+ {
+ 	rewrite_last_profile_internal();
+ }

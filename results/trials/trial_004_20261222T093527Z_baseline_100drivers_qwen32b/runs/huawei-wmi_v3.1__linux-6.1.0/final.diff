@@ -1,0 +1,31 @@
+diff --git a/huawei-wmi.c b/huawei-wmi.c
+index b1def34..391f527 100644
+--- a/huawei-wmi.c
++++ b/huawei-wmi.c
+@@ -366,7 +366,7 @@ static void huawei_wmi_micmute_led_set(struct led_classdev *led_cdev,
+ 	} else {
+ 		char arg[] = { 0, 0, brightness, 0 };
+ 
+-		huawei_wmi_cmd(led_cdev->dev->parent, MICMUTE_LED, arg, NULL, NULL);
++		huawei_wmi_cmd(led_cdev->dev->parent, MICMUTE_LED, arg, NULL, 0);
+ 	}
+ }
+ 
+@@ -424,7 +424,7 @@ static int huawei_wmi_battery_set(struct device *dev, int low, int high)
+ 		huawei_wmi_battery_set(dev, 0, 0);
+ 
+ 	mutex_lock(&huawei->battery_lock);
+-	err = huawei_wmi_cmd(dev, BATTERY_SET, arg, NULL, NULL);
++	err = huawei_wmi_cmd(dev, BATTERY_SET, arg, NULL, 0);
+ 	if (quirks && quirks->battery_sleep)
+ 		msleep(jiffies_to_msecs(0.5 * HZ));
+ 	mutex_unlock(&huawei->battery_lock);
+@@ -455,7 +455,7 @@ static int huawei_wmi_fn_lock_set(struct device *dev, int on)
+ {
+ 	char arg[] = { 0, 0, (on) ? FN_LOCK_ON : FN_LOCK_OFF, 0 };
+ 
+-	return huawei_wmi_cmd(dev, FN_LOCK_SET, arg, NULL, NULL);
++	return huawei_wmi_cmd(dev, FN_LOCK_SET, arg, NULL, 0);
+ }
+ 
+ /* sysfs */

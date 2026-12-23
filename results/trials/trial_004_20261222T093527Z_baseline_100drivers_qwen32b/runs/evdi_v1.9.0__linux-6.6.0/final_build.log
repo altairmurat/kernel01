@@ -1,0 +1,472 @@
+TARGET KERNEL: Linux 6.6.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.99 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_platform_dev.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_connector.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_i2c.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:21:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c: In function ‘evdi_enc_destroy’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:26:9: error: implicit declaration of function ‘drm_encoder_cleanup’; did you mean ‘drm_crtc_cleanup’? [-Werror=implicit-function-declaration]
+   26 |         drm_encoder_cleanup(encoder);
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         drm_crtc_cleanup
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:38:21: error: variable ‘evdi_enc_helper_funcs’ has initializer but incomplete type
+   38 | static const struct drm_encoder_helper_funcs evdi_enc_helper_funcs = {
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:39:10: error: ‘const struct drm_encoder_helper_funcs’ has no member named ‘enable’
+   39 |         .enable = evdi_encoder_enable,
+      |          ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:39:19: error: excess elements in struct initializer [-Werror]
+   39 |         .enable = evdi_encoder_enable,
+      |                   ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:39:19: note: (near initialization for ‘evdi_enc_helper_funcs’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:40:10: error: ‘const struct drm_encoder_helper_funcs’ has no member named ‘disable’
+   40 |         .disable = evdi_encoder_disable
+      |          ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:40:20: error: excess elements in struct initializer [-Werror]
+   40 |         .disable = evdi_encoder_disable
+      |                    ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:40:20: note: (near initialization for ‘evdi_enc_helper_funcs’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:43:21: error: variable ‘evdi_enc_funcs’ has initializer but incomplete type
+   43 | static const struct drm_encoder_funcs evdi_enc_funcs = {
+      |                     ^~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:44:10: error: ‘const struct drm_encoder_funcs’ has no member named ‘destroy’
+   44 |         .destroy = evdi_enc_destroy,
+      |          ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:44:20: error: excess elements in struct initializer [-Werror]
+   44 |         .destroy = evdi_enc_destroy,
+      |                    ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:44:20: note: (near initialization for ‘evdi_enc_funcs’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c: In function ‘evdi_encoder_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:52:34: error: invalid application of ‘sizeof’ to incomplete type ‘struct drm_encoder’
+   52 |         encoder = kzalloc(sizeof(struct drm_encoder), GFP_KERNEL);
+      |                                  ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:56:15: error: implicit declaration of function ‘drm_encoder_init’; did you mean ‘evdi_encoder_init’? [-Werror=implicit-function-declaration]
+   56 |         ret = drm_encoder_init(dev, encoder, &evdi_enc_funcs,
+      |               ^~~~~~~~~~~~~~~~
+      |               evdi_encoder_init
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:25:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+In file included from ./include/linux/container_of.h:5,
+                 from ./include/linux/list.h:5,
+                 from ./include/linux/preempt.h:12,
+                 from ./include/linux/spinlock.h:56,
+                 from ./include/drm/drm_crtc.h:28,
+                 from ./include/drm/drm_atomic.h:31,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:19:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c: In function ‘evdi_plane_atomic_update’:
+././include/linux/compiler_types.h:366:27: error: expression in static assertion is not an integer
+  366 | #define __same_type(a, b) __builtin_types_compatible_p(typeof(a), typeof(b))
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/container_of.h:20:23: note: in expansion of macro ‘__same_type’
+   20 |         static_assert(__same_type(*(ptr), ((type *)0)->member) ||       \
+      |                       ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:213:48: note: in expansion of macro ‘to_evdi_fb’
+  213 |                 struct evdi_framebuffer *efb = to_evdi_fb(fb);
+      |                                                ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:216:33: error: invalid use of undefined type ‘struct drm_framebuffer’
+  216 |                         0, 0, fb->width, fb->height
+      |                                 ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:216:44: error: invalid use of undefined type ‘struct drm_framebuffer’
+  216 |                         0, 0, fb->width, fb->height
+      |                                            ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:223:23: error: invalid use of undefined type ‘struct drm_framebuffer’
+  223 |                     fb->format && old_fb->format &&
+      |                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:223:41: error: invalid use of undefined type ‘struct drm_framebuffer’
+  223 |                     fb->format && old_fb->format &&
+      |                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:224:23: error: invalid use of undefined type ‘struct drm_framebuffer’
+  224 |                     fb->format->format != old_fb->format->format)
+      |                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:224:49: error: invalid use of undefined type ‘struct drm_framebuffer’
+  224 |                     fb->format->format != old_fb->format->format)
+      |                                                 ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c: In function ‘evdi_cursor_atomic_update’:
+././include/linux/compiler_types.h:366:27: error: expression in static assertion is not an integer
+  366 | #define __same_type(a, b) __builtin_types_compatible_p(typeof(a), typeof(b))
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/container_of.h:20:23: note: in expansion of macro ‘__same_type’
+   20 |         static_assert(__same_type(*(ptr), ((type *)0)->member) ||       \
+      |                       ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:254:48: note: in expansion of macro ‘to_evdi_fb’
+  254 |                 struct evdi_framebuffer *efb = to_evdi_fb(fb);
+      |                                                ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:273:57: error: invalid use of undefined type ‘struct drm_framebuffer’
+  273 |                                 uint32_t stride = 4 * fb->width;
+      |                                                         ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:277:51: error: invalid use of undefined type ‘struct drm_framebuffer’
+  277 |                                                 fb->width,
+      |                                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:278:51: error: invalid use of undefined type ‘struct drm_framebuffer’
+  278 |                                                 fb->height,
+      |                                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:281:51: error: invalid use of undefined type ‘struct drm_framebuffer’
+  281 |                                                 fb->format->format,
+      |                                                   ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:308:26: error: initialization of ‘void (*)(struct drm_plane *, struct drm_atomic_state *)’ from incompatible pointer type ‘void (*)(struct drm_plane *, struct drm_plane_state *)’ [-Werror=incompatible-pointer-types]
+  308 |         .atomic_update = evdi_plane_atomic_update,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:308:26: note: (near initialization for ‘evdi_plane_helper_funcs.atomic_update’)
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_connector.c:19:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_connector.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:23:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:81:10: error: ‘struct drm_driver’ has no member named ‘preclose’; did you mean ‘postclose’?
+   81 |         .preclose = evdi_driver_preclose,
+      |          ^~~~~~~~
+      |          postclose
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:81:21: error: initialization of ‘void (*)(struct drm_device *)’ from incompatible pointer type ‘void (*)(struct drm_device *, struct drm_file *)’ [-Werror=incompatible-pointer-types]
+   81 |         .preclose = evdi_driver_preclose,
+      |                     ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:81:21: note: (near initialization for ‘driver.release’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:87:10: error: ‘struct drm_driver’ has no member named ‘gem_free_object_unlocked’
+   87 |         .gem_free_object_unlocked = evdi_gem_free_object,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:87:37: error: initialization of ‘void (*)(struct drm_device *)’ from incompatible pointer type ‘void (*)(struct drm_gem_object *)’ [-Werror=incompatible-pointer-types]
+   87 |         .gem_free_object_unlocked = evdi_gem_free_object,
+      |                                     ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:87:37: note: (near initialization for ‘driver.lastclose’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:91:10: error: ‘struct drm_driver’ has no member named ‘gem_vm_ops’
+   91 |         .gem_vm_ops = &evdi_gem_vm_ops,
+      |          ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:91:23: error: initialization of ‘void (*)(struct drm_device *)’ from incompatible pointer type ‘const struct vm_operations_struct *’ [-Werror=incompatible-pointer-types]
+   91 |         .gem_vm_ops = &evdi_gem_vm_ops,
+      |                       ^
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:91:23: note: (near initialization for ‘driver.unload’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:95:10: error: ‘struct drm_driver’ has no member named ‘dumb_destroy’
+   95 |         .dumb_destroy = drm_gem_dumb_destroy,
+      |          ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:63:9: error: implicit declaration of function ‘drm_encoder_helper_add’ [-Werror=implicit-function-declaration]
+   63 |         drm_encoder_helper_add(encoder, &evdi_enc_helper_funcs);
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:65:16: error: invalid use of undefined type ‘struct drm_encoder’
+   65 |         encoder->possible_crtcs = 1;
+      |                ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:38:46: error: storage size of ‘evdi_enc_helper_funcs’ isn’t known
+   38 | static const struct drm_encoder_helper_funcs evdi_enc_helper_funcs = {
+      |                                              ^~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.c:43:39: error: storage size of ‘evdi_enc_funcs’ isn’t known
+   43 | static const struct drm_encoder_funcs evdi_enc_funcs = {
+      |                                       ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:309:23: error: ‘drm_gem_fb_prepare_fb’ undeclared here (not in a function); did you mean ‘drm_gem_fb_create’?
+  309 |         .prepare_fb = drm_gem_fb_prepare_fb
+      |                       ^~~~~~~~~~~~~~~~~~~~~
+      |                       drm_gem_fb_create
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:313:26: error: initialization of ‘void (*)(struct drm_plane *, struct drm_atomic_state *)’ from incompatible pointer type ‘void (*)(struct drm_plane *, struct drm_plane_state *)’ [-Werror=incompatible-pointer-types]
+  313 |         .atomic_update = evdi_cursor_atomic_update,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:313:26: note: (near initialization for ‘evdi_cursor_helper_funcs.atomic_update’)
+cc1: all warnings being treated as errors
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.c:57:13: error: ‘evdi_crtc_atomic_flush’ defined but not used [-Werror=unused-function]
+   57 | static void evdi_crtc_atomic_flush(
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:95:25: error: ‘drm_gem_dumb_destroy’ undeclared here (not in a function); did you mean ‘drm_mode_destroy’?
+   95 |         .dumb_destroy = drm_gem_dumb_destroy,
+      |                         ^~~~~~~~~~~~~~~~~~~~
+      |                         drm_mode_destroy
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_modeset.o] Error 1
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_encoder.o] Error 1
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c:16:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.c:33:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:102:31: error: ‘drm_gem_prime_fd_to_handle’ undeclared here (not in a function)
+  102 |         .prime_fd_to_handle = drm_gem_prime_fd_to_handle,
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.c: In function ‘evdi_cursor_compose_and_copy’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.c:235:49: error: invalid use of undefined type ‘struct drm_framebuffer’
+  235 |                                 mouse_pix_x < fb->width &&
+      |                                                 ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.c:236:49: error: invalid use of undefined type ‘struct drm_framebuffer’
+  236 |                                 mouse_pix_y < fb->height;
+      |                                                 ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.c:244:64: error: invalid use of undefined type ‘struct drm_framebuffer’
+  244 |                         fbsrc = (int *)(efb->obj->vmapping + fb->offsets[0]);
+      |                                                                ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.c:245:50: error: invalid use of undefined type ‘struct drm_framebuffer’
+  245 |                         fb_value = *(fbsrc + ((fb->pitches[0]>>2) *
+      |                                                  ^~
+cc1: all warnings being treated as errors
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c: In function ‘evdi_drm_gem_mmap’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c:133:23: error: assignment of read-only member ‘vm_flags’
+  133 |         vma->vm_flags &= ~VM_PFNMAP;
+      |                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c:134:23: error: assignment of read-only member ‘vm_flags’
+  134 |         vma->vm_flags |= VM_MIXEDMAP;
+      |                       ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c: In function ‘evdi_gem_vmap’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c:213:33: error: too few arguments to function ‘dma_buf_vmap’
+  213 |                 obj->vmapping = dma_buf_vmap(obj->base.import_attach->dmabuf);
+      |                                 ^~~~~~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c:18:
+./include/linux/dma-buf.h:630:5: note: declared here
+  630 | int dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map);
+      |     ^~~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_cursor.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:104:31: error: ‘drm_gem_prime_handle_to_fd’ undeclared here (not in a function)
+  104 |         .prime_handle_to_fd = drm_gem_prime_handle_to_fd,
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:105:10: error: ‘struct drm_driver’ has no member named ‘gem_prime_export’; did you mean ‘gem_prime_import’?
+  105 |         .gem_prime_export = drm_gem_prime_export,
+      |          ^~~~~~~~~~~~~~~~
+      |          gem_prime_import
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:105:29: error: initialization of ‘int (*)(struct drm_device *, struct drm_file *, int,  uint32_t *)’ {aka ‘int (*)(struct drm_device *, struct drm_file *, int,  unsigned int *)’} from incompatible pointer type ‘struct dma_buf * (*)(struct drm_gem_object *, int)’ [-Werror=incompatible-pointer-types]
+  105 |         .gem_prime_export = drm_gem_prime_export,
+      |                             ^~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:105:29: note: (near initialization for ‘driver.prime_fd_to_handle’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:106:10: error: ‘struct drm_driver’ has no member named ‘gem_prime_get_sg_table’; did you mean ‘gem_prime_import_sg_table’?
+  106 |         .gem_prime_get_sg_table = evdi_prime_get_sg_table,
+      |          ^~~~~~~~~~~~~~~~~~~~~~
+      |          gem_prime_import_sg_table
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:106:35: error: initialization of ‘struct drm_gem_object * (*)(struct drm_device *, struct dma_buf *)’ from incompatible pointer type ‘struct sg_table * (*)(struct drm_gem_object *)’ [-Werror=incompatible-pointer-types]
+  106 |         .gem_prime_get_sg_table = evdi_prime_get_sg_table,
+      |                                   ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:106:35: note: (near initialization for ‘driver.gem_prime_import’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:109:10: error: ‘struct drm_driver’ has no member named ‘enable_vblank’
+  109 |         .enable_vblank = evdi_enable_vblank,
+      |          ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:109:26: error: initialization of ‘int (*)(struct drm_file *, struct drm_device *, struct drm_mode_create_dumb *)’ from incompatible pointer type ‘int (*)(struct drm_device *, unsigned int)’ [-Werror=incompatible-pointer-types]
+  109 |         .enable_vblank = evdi_enable_vblank,
+      |                          ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:109:26: note: (near initialization for ‘driver.dumb_create’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:110:10: error: ‘struct drm_driver’ has no member named ‘disable_vblank’
+  110 |         .disable_vblank = evdi_disable_vblank,
+      |          ^~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:110:27: error: initialization of ‘int (*)(struct drm_file *, struct drm_device *, uint32_t,  uint64_t *)’ {aka ‘int (*)(struct drm_file *, struct drm_device *, unsigned int,  long long unsigned int *)’} from incompatible pointer type ‘void (*)(struct drm_device *, unsigned int)’ [-Werror=incompatible-pointer-types]
+  110 |         .disable_vblank = evdi_disable_vblank,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.c:110:27: note: (near initialization for ‘driver.dumb_map_offset’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c: In function ‘evdi_prime_import_sg_table’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.c:324:9: error: implicit declaration of function ‘drm_prime_sg_to_page_addr_arrays’; did you mean ‘drm_prime_sg_to_dma_addr_array’? [-Werror=implicit-function-declaration]
+  324 |         drm_prime_sg_to_page_addr_arrays(sg, obj->pages, NULL, npages);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |         drm_prime_sg_to_dma_addr_array
+cc1: all warnings being treated as errors
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.o] Error 1
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_gem.o] Error 1
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.c:32:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.c: In function ‘compat_evdi_connect’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.c:62:19: error: implicit declaration of function ‘compat_alloc_user_space’ [-Werror=implicit-function-declaration]
+   62 |         request = compat_alloc_user_space(sizeof(*request));
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.c:62:17: error: assignment to ‘struct drm_evdi_connect *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+   62 |         request = compat_alloc_user_space(sizeof(*request));
+      |                 ^
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.c: In function ‘compat_evdi_grabpix’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.c:90:17: error: assignment to ‘struct drm_evdi_grabpix *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]
+   90 |         request = compat_alloc_user_space(sizeof(*request));
+      |                 ^
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_ioc32.o] Error 1
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_platform_dev.c:30:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_platform_dev.o] Error 1
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:31:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+In file included from ./include/linux/container_of.h:5,
+                 from ./include/linux/list.h:5,
+                 from ./include/linux/preempt.h:12,
+                 from ./include/linux/spinlock.h:56,
+                 from ./include/linux/mmzone.h:8,
+                 from ./include/linux/gfp.h:7,
+                 from ./include/linux/slab.h:16,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:14:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: In function ‘evdi_user_framebuffer_create_handle’:
+././include/linux/compiler_types.h:366:27: error: expression in static assertion is not an integer
+  366 | #define __same_type(a, b) __builtin_types_compatible_p(typeof(a), typeof(b))
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/container_of.h:20:23: note: in expansion of macro ‘__same_type’
+   20 |         static_assert(__same_type(*(ptr), ((type *)0)->member) ||       \
+      |                       ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:311:40: note: in expansion of macro ‘to_evdi_fb’
+  311 |         struct evdi_framebuffer *efb = to_evdi_fb(fb);
+      |                                        ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: In function ‘evdi_user_framebuffer_destroy’:
+././include/linux/compiler_types.h:366:27: error: expression in static assertion is not an integer
+  366 | #define __same_type(a, b) __builtin_types_compatible_p(typeof(a), typeof(b))
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/container_of.h:20:23: note: in expansion of macro ‘__same_type’
+   20 |         static_assert(__same_type(*(ptr), ((type *)0)->member) ||       \
+      |                       ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:318:40: note: in expansion of macro ‘to_evdi_fb’
+  318 |         struct evdi_framebuffer *efb = to_evdi_fb(fb);
+      |                                        ^~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:327:9: error: implicit declaration of function ‘drm_framebuffer_cleanup’; did you mean ‘drm_encoder_cleanup’? [-Werror=implicit-function-declaration]
+  327 |         drm_framebuffer_cleanup(fb);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+      |         drm_encoder_cleanup
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:331:21: error: variable ‘evdifb_funcs’ has initializer but incomplete type
+  331 | static const struct drm_framebuffer_funcs evdifb_funcs = {
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:332:10: error: ‘const struct drm_framebuffer_funcs’ has no member named ‘create_handle’
+  332 |         .create_handle = evdi_user_framebuffer_create_handle,
+      |          ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:332:26: error: excess elements in struct initializer [-Werror]
+  332 |         .create_handle = evdi_user_framebuffer_create_handle,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:332:26: note: (near initialization for ‘evdifb_funcs’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:333:10: error: ‘const struct drm_framebuffer_funcs’ has no member named ‘destroy’
+  333 |         .destroy = evdi_user_framebuffer_destroy,
+      |          ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:333:20: error: excess elements in struct initializer [-Werror]
+  333 |         .destroy = evdi_user_framebuffer_destroy,
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:333:20: note: (near initialization for ‘evdifb_funcs’)
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:335:10: error: ‘const struct drm_framebuffer_funcs’ has no member named ‘dirty’
+  335 |         .dirty = drm_atomic_helper_dirtyfb,
+      |          ^~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:335:18: error: excess elements in struct initializer [-Werror]
+  335 |         .dirty = drm_atomic_helper_dirtyfb,
+      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:335:18: note: (near initialization for ‘evdifb_funcs’)
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:19:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:72: error: ‘struct i2c_msg’ declared inside parameter list will not be visible outside of this definition or declaration [-Werror]
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |                                                                        ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: In function ‘evdi_framebuffer_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:349:16: error: implicit declaration of function ‘drm_framebuffer_init’; did you mean ‘evdi_framebuffer_init’? [-Werror=implicit-function-declaration]
+  349 |         return drm_framebuffer_init(dev, &efb->base, &evdifb_funcs);
+      |                ^~~~~~~~~~~~~~~~~~~~
+      |                evdi_framebuffer_init
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:331:43: error: storage size of ‘evdifb_funcs’ isn’t known
+  331 | static const struct drm_framebuffer_funcs evdifb_funcs = {
+      |                                           ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: In function ‘evdi_framebuffer_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:350:1: error: control reaches end of non-void function [-Werror=return-type]
+  350 | }
+      | ^
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.c:88:12: error: ‘evdi_handle_damage’ defined but not used [-Werror=unused-function]
+   88 | static int evdi_handle_damage(struct evdi_framebuffer *fb,
+      |            ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_fb.o] Error 1
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_i2c.c:12:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:77:32: error: field ‘base’ has incomplete type
+   77 |         struct drm_framebuffer base;
+      |                                ^~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c: In function ‘copy_primary_pixels’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:167:42: error: invalid use of undefined type ‘struct drm_framebuffer’
+  167 |                 const int src_offset = fb->offsets[0] +
+      |                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:168:42: error: invalid use of undefined type ‘struct drm_framebuffer’
+  168 |                                        fb->pitches[0] * r->y1 + byte_offset;
+      |                                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:187:34: error: invalid use of undefined type ‘struct drm_framebuffer’
+  187 |                         src += fb->pitches[0];
+      |                                  ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c: In function ‘evdi_log_pixel_format’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:738:36: error: storage size of ‘format_name’ isn’t known
+  738 |         struct drm_format_name_buf format_name;
+      |                                    ^~~~~~~~~~~
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_i2c.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:740:9: error: implicit declaration of function ‘drm_get_format_name’; did you mean ‘drm_get_format_info’? [-Werror=implicit-function-declaration]
+  740 |         drm_get_format_name(pixel_format, &format_name);
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         drm_get_format_info
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:738:36: error: unused variable ‘format_name’ [-Werror=unused-variable]
+  738 |         struct drm_format_name_buf format_name;
+      |                                    ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c: In function ‘evdi_painter_mode_changed_notify’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:759:28: error: invalid use of undefined type ‘struct drm_framebuffer’
+  759 |         bits_per_pixel = fb->format->cpp[0] * 8;
+      |                            ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:760:26: error: invalid use of undefined type ‘struct drm_framebuffer’
+  760 |         pixel_format = fb->format->format;
+      |                          ^~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c: In function ‘evdi_painter_disconnect’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:926:17: error: implicit declaration of function ‘drm_framebuffer_put’ [-Werror=implicit-function-declaration]
+  926 |                 drm_framebuffer_put(&painter->scanout_fb->base);
+      |                 ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c: In function ‘evdi_painter_grabpix_ioctl’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:1063:9: error: implicit declaration of function ‘drm_framebuffer_get’ [-Werror=implicit-function-declaration]
+ 1063 |         drm_framebuffer_get(&efb->base);
+      |         ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.c:1308:6: error: conflicting types for ‘evdi_painter_i2c_data_notify’; have ‘bool(struct evdi_painter *, struct i2c_msg *)’ {aka ‘_Bool(struct evdi_painter *, struct i2c_msg *)’}
+ 1308 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_drm_drv.h:184:6: note: previous declaration of ‘evdi_painter_i2c_data_notify’ with type ‘bool(struct evdi_painter *, struct i2c_msg *)’ {aka ‘_Bool(struct evdi_painter *, struct i2c_msg *)’}
+  184 | bool evdi_painter_i2c_data_notify(struct evdi_painter *painter, struct i2c_msg *msg);
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module/evdi_painter.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/evdi_v1.9.0__linux-6.6.0/module] Error 2
+make: *** [Makefile:234: __sub-make] Error 2

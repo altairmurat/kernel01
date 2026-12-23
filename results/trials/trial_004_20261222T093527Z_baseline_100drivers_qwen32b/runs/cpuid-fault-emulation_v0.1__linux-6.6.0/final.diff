@@ -1,0 +1,13 @@
+diff --git a/src/cpuid_fault_emulation.c b/src/cpuid_fault_emulation.c
+index cf2e306..61242ac 100644
+--- a/src/cpuid_fault_emulation.c
++++ b/src/cpuid_fault_emulation.c
+@@ -121,7 +121,7 @@ static bool check_svm_support(void) {
+ 
+ 	/* check for "AuthenticAMD" on leaf 0 */
+ 	do_cpuid_leaf(0, &eax, &ebx, &ecx, &edx);
+-	if (!(ebx == 'htuA' && edx == 'itne' && ecx == 'DMAc'))
++	if (!(ebx == 0x41757468 && edx == 0x656e6974 && ecx == 0x63414d44))
+ 		return false;
+ 
+ 	/* check for SVM support */

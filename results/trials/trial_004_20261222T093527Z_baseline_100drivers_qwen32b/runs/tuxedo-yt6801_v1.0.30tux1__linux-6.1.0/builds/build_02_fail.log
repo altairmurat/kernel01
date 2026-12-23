@@ -1,0 +1,23 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.16 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src/fuxi-gmac-net.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src/fuxi-gmac-phy.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src/fuxi-gmac-net.c: In function ‘fxgmac_dump_state’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src/fuxi-gmac-net.c:1805:30: error: unused variable ‘pstats’ [-Werror=unused-variable]
+ 1805 |         struct fxgmac_stats *pstats = &pdata->stats;
+      |                              ^~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src/fuxi-gmac-net.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/tuxedo-yt6801_v1.0.30tux1__linux-6.1.0/src] Error 2

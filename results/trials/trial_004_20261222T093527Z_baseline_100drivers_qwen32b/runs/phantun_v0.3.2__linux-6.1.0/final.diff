@@ -1,0 +1,30 @@
+diff --git a/src/phantun_compat.h b/src/phantun_compat.h
+index 1c9aec1..8db6264 100644
+--- a/src/phantun_compat.h
++++ b/src/phantun_compat.h
+@@ -4,7 +4,6 @@
+ #ifndef PHANTUN_COMPAT_H
+ #define PHANTUN_COMPAT_H
+ 
+-#include "config.h"
+ 
+ #ifndef HAVE_TIMER_CONTAINER_OF
+ #define timer_container_of(var, callback_timer, timer_fieldname)                                   \
+@@ -17,7 +16,7 @@
+  * while holding flow->lock, so timer_delete_sync() provides the required
+  * quiesce semantics here.
+  */
+-#define timer_shutdown_sync(timer) timer_delete_sync(timer)
++#define timer_shutdown_sync(timer) del_timer_sync(timer)
+ #endif
+ 
+ #ifndef HAVE_TIMER_DELETE
+diff --git a/src/phantun_main.c b/src/phantun_main.c
+index 365929a..1db44df 100644
+--- a/src/phantun_main.c
++++ b/src/phantun_main.c
+@@ -2532,4 +2532,3 @@ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Bin Jin");
+ MODULE_DESCRIPTION(
+     "Kernel module re-implementation of phantun, transform UDP streams into fake-TCP streams");
+-MODULE_VERSION(PACKAGE_VERSION);

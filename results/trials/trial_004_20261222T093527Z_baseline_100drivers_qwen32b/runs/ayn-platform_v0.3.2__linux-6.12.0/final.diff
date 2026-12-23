@@ -1,0 +1,13 @@
+diff --git a/ayn-platform.c b/ayn-platform.c
+index dcb3b9d..4f2e008 100644
+--- a/ayn-platform.c
++++ b/ayn-platform.c
+@@ -680,7 +680,7 @@ static int ayn_platform_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = devm_device_add_groups(dev, ayn_led_mc_groups);
++	ret = devm_device_add_group(dev, ayn_led_mc_groups[0]);
+ 	if (ret)
+ 		return ret;
+ 

@@ -1,0 +1,52 @@
+diff --git a/src/ite_8291_lb/ite_8291_lb.c b/src/ite_8291_lb/ite_8291_lb.c
+index 9e5a0d7..68b6841 100644
+--- a/src/ite_8291_lb/ite_8291_lb.c
++++ b/src/ite_8291_lb/ite_8291_lb.c
+@@ -447,7 +447,7 @@ static int ite8291_write_state(struct hid_device *hdev)
+ 					   ite8291_driver_data->mcled_cdev_lightbar.led_cdev.brightness);
+ }
+ 
+-void leds_set_brightness_mc_lightbar(struct led_classdev *led_cdev, enum led_brightness brightness) {
++static void leds_set_brightness_mc_lightbar(struct led_classdev *led_cdev, enum led_brightness brightness) {
+ 	struct device *dev = led_cdev->dev->parent;
+ 	struct hid_device *hdev = to_hid_device(dev);
+ 
+diff --git a/src/ite_829x/ite_829x.c b/src/ite_829x/ite_829x.c
+index 02ce1ca..bfeb450 100644
+--- a/src/ite_829x/ite_829x.c
++++ b/src/ite_829x/ite_829x.c
+@@ -103,7 +103,7 @@ static int keyb_send_data(struct hid_device *dev, u8 cmd, u8 d0, u8 d1, u8 d2, u
+ 	return result;
+ }
+ 
+-void keyb_set_all(struct hid_device *dev, u8 color_red, u8 color_green, u8 color_blue)
++static void keyb_set_all(struct hid_device *dev, u8 color_red, u8 color_green, u8 color_blue)
+ {
+ 	int row, col;
+ 	for (row = 0; row < KEYBOARD_ROWS; ++row) {
+diff --git a/src/tuxedo_nb04/tuxedo_nb04_kbd_backlight.c b/src/tuxedo_nb04/tuxedo_nb04_kbd_backlight.c
+index 970e71a..9405f5e 100644
+--- a/src/tuxedo_nb04/tuxedo_nb04_kbd_backlight.c
++++ b/src/tuxedo_nb04/tuxedo_nb04_kbd_backlight.c
+@@ -121,7 +121,7 @@ static int tuxedo_nb04_kbd_backlight_remove(struct platform_device *pdev)
+ static struct platform_device *tuxedo_nb04_kbd_backlight_device;
+ static struct platform_driver tuxedo_nb04_kbd_backlight_driver = {
+ 	.driver.name = "tuxedo_nb04_kbd_backlight",
+-	.remove = tuxedo_nb04_kbd_backlight_remove
++	.remove = (void (*)(struct platform_device *))tuxedo_nb04_kbd_backlight_remove
+ };
+ 
+ static int __init tuxedo_nb04_kbd_backlight_init(void)
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c b/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
+index 4515821..3d2226e 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_kbd_backlight.c
+@@ -117,7 +117,7 @@ static int tuxedo_nb05_kbd_backlight_remove(struct platform_device *pdev)
+ static struct platform_device *tuxedo_nb05_kbd_backlight_device;
+ static struct platform_driver tuxedo_nb05_kbd_backlight_driver = {
+ 	.driver.name = "tuxedo_nb05_kbd_backlight",
+-	.remove = tuxedo_nb05_kbd_backlight_remove
++	.remove = (void (*)(struct platform_device *))tuxedo_nb05_kbd_backlight_remove
+ };
+ 
+ static int __init tuxedo_nb05_kbd_backlight_init(void)

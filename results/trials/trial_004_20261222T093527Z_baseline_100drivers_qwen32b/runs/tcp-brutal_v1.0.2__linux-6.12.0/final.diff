@@ -1,0 +1,29 @@
+diff --git a/brutal.c b/brutal.c
+index 4999818..232688a 100644
+--- a/brutal.c
++++ b/brutal.c
+@@ -41,13 +41,13 @@ u64 tcp_sock_get_sec(const struct tcp_sock *tp)
+ }
+ #elif LINUX_VERSION_CODE >= KERNEL_VERSION(4, 12, 0)
+ // see https://github.com/torvalds/linux/commit/9a568de4818dea9a05af141046bd3e589245ab83
+-u64 tcp_sock_get_sec(const struct tcp_sock *tp)
++static u64 tcp_sock_get_sec(const struct tcp_sock *tp)
+ {
+     return div_u64(tp->tcp_mstamp.stamp_us, USEC_PER_SEC);
+ }
+ #else
+ #include <linux/jiffies.h>
+-u64 tcp_sock_get_sec(const struct tcp_sock *tp)
++static u64 tcp_sock_get_sec(const struct tcp_sock *tp)
+ {
+     return div_u64(jiffies_to_usecs(tcp_time_stamp), USEC_PER_SEC);
+ }
+@@ -277,7 +277,7 @@ static struct tcp_congestion_ops tcp_brutal_ops = {
+     .name = "brutal",
+     .owner = THIS_MODULE,
+     .init = brutal_init,
+-    .cong_control = brutal_main,
++    .cong_control = (void (*)(struct sock *, u32, int, const struct rate_sample *))brutal_main,
+     .undo_cwnd = brutal_undo_cwnd,
+     .ssthresh = brutal_ssthresh,
+ };

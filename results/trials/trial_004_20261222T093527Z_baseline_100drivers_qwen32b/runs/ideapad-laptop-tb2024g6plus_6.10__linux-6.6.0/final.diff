@@ -1,0 +1,22 @@
+diff --git a/ideapad-laptop-tb2024g6plus.c b/ideapad-laptop-tb2024g6plus.c
+index f99d599..dc3694b 100644
+--- a/ideapad-laptop-tb2024g6plus.c
++++ b/ideapad-laptop-tb2024g6plus.c
+@@ -1223,7 +1223,7 @@ static void ideapad_check_special_buttons(struct ideapad_private *priv)
+ 		case 0:	/* Z580 */
+ 			/* Thermal Management / Performance Mode button */
+ 			if (priv->dytc)
+-				platform_profile_cycle();
++				platform_profile_notify();
+ 			else
+ 				ideapad_input_report(priv, 65);
+ 			break;
+@@ -1540,7 +1540,7 @@ static int ideapad_fn_lock_led_init(struct ideapad_private *priv)
+ 		return brightness;
+ 
+ 	priv->fn_lock.last_brightness = brightness;
+-	priv->fn_lock.led.name                    = "platform::" LED_FUNCTION_FNLOCK;
++	priv->fn_lock.led.name                    = "platform::fnlock";
+ 	priv->fn_lock.led.brightness_get          = ideapad_fn_lock_led_cdev_get;
+ 	priv->fn_lock.led.brightness_set_blocking = ideapad_fn_lock_led_cdev_set;
+ 	priv->fn_lock.led.flags                   = LED_BRIGHT_HW_CHANGED;

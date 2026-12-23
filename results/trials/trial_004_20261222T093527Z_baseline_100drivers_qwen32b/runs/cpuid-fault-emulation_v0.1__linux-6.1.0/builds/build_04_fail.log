@@ -1,0 +1,94 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.41 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘handle_vm_exit’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:314:25: error: ‘result’ undeclared (first use in this function); did you mean ‘mf_result’?
+  314 |                         result = handle_cpuid(status);
+      |                         ^~~~~~
+      |                         mf_result
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:314:25: note: each undeclared identifier is reported only once for each function it appears in
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:320:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  320 |         u64 result = 0;
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘set_descriptor_from_gdt’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:334:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  334 |         u64 idx = selector & ~0b111; /* Mask out the TI and RPL bits */
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:346:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  346 |         u64 raw = *(u64*) (gdtr->address + idx);
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘setup_guest_state’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:378:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  378 |         struct VMCB* guest_vmcb = &host_status->vmcb;
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:404:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  404 |         u16 cs_selector = read_cs_sel();
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:407:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  407 |         u16 ds_selector = read_ds_sel();
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:410:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  410 |         u16 es_selector = read_es_sel();
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:413:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  413 |         u16 ss_selector = read_ss_sel();
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘virtualize_processor’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:448:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  448 |         unsigned long flags;
+      |         ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:454:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  454 |         struct InitialContext context;
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:466:17: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  466 |                 struct ProcessorStatus* host_status = page_address(host_status_page);
+      |                 ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘check_svm_status’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:499:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  499 |         u32 cpu;
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘devirtualize_processor’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:514:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  514 |         u64 rax = UNLOAD_HV_MAGIC;
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:517:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  517 |         struct ProcessorStatus* status = NULL;
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:521:17: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  521 |                 struct VMCB* guest_vmcb = &status->vmcb;
+      |                 ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘handle_pm_notification’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:548:17: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  548 |                 u32 cpu;
+      |                 ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:561:17: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  561 |                 u32 cpu;
+      |                 ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘init_emulation’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:596:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  596 |         unsigned char* section_1_start = (unsigned char*)
+      |         ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:614:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  614 |         u32 cpu;
+      |         ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:598:24: error: unused variable ‘section_3_start’ [-Werror=unused-variable]
+  598 |         unsigned char* section_3_start = (unsigned char*)
+      |                        ^~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c: In function ‘deinit_emulation’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.c:638:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  638 |         u32 cpu;
+      |         ^~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0/src/cpuid_fault_emulation.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/cpuid-fault-emulation_v0.1__linux-6.1.0] Error 2

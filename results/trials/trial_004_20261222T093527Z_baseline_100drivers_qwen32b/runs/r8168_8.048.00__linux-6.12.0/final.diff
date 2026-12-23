@@ -1,0 +1,26 @@
+diff --git a/src/r8168_n.c b/src/r8168_n.c
+index 0df6041..8c86277 100755
+--- a/src/r8168_n.c
++++ b/src/r8168_n.c
+@@ -1611,7 +1611,7 @@ static void rtl8168_proc_module_init(void)
+ static int rtl8168_proc_open(struct inode *inode, struct file *file)
+ {
+         struct net_device *dev = proc_get_parent_data(inode);
+-        int (*show)(struct seq_file *, void *) = PDE_DATA(inode);
++        int (*show)(struct seq_file *, void *) = PDE_DATA(file_inode(file));
+ 
+         return single_open(file, show, dev);
+ }
+diff --git a/src/rtl_eeprom.c b/src/rtl_eeprom.c
+index e58af1c..166eace 100755
+--- a/src/rtl_eeprom.c
++++ b/src/rtl_eeprom.c
+@@ -92,7 +92,7 @@ void rtl8168_eeprom_cleanup(struct rtl8168_private *tp)
+         rtl8168_lower_clock(tp, &x);
+ }
+ 
+-int rtl8168_eeprom_cmd_done(struct rtl8168_private *tp)
++static int rtl8168_eeprom_cmd_done(struct rtl8168_private *tp)
+ {
+         u8 x;
+         int i;

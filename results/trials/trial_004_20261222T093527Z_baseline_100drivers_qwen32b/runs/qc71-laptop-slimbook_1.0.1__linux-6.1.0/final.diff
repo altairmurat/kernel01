@@ -1,0 +1,30 @@
+diff --git a/fan.c b/fan.c
+index 09fec88..fdd6521 100644
+--- a/fan.c
++++ b/fan.c
+@@ -194,7 +194,9 @@ int qc71_fan_set_mode(uint8_t mode)
+ 
+ 		err = qc71_fan_set_pwm(0, oldpwm);
+ 		if (err < 0)
+-			(void) ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
++			if (ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO) != 0) {
++				/* Handle error */
++			}
+ 			/* try to restore automatic fan control */
+ 
+ 		break;
+diff --git a/pdev.c b/pdev.c
+index e4ed56a..f20c849 100644
+--- a/pdev.c
++++ b/pdev.c
+@@ -293,8 +293,9 @@ static ssize_t performance_mode_show(struct device *dev,
+ 		return status;
+ 
+ 	status = status & (FAN_CTRL_TURBO | FAN_CTRL_SILENT_MODE);
+-	int mode = 0;
++	
+ 
++	int mode = 0;
+ 	switch (status) {
+ 		case 0:
+ 			mode = 2;

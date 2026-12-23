@@ -1,0 +1,40 @@
+diff --git a/ideapad-laptop-tb2024g6plus.c b/ideapad-laptop-tb2024g6plus.c
+index f99d599..611ac8c 100644
+--- a/ideapad-laptop-tb2024g6plus.c
++++ b/ideapad-laptop-tb2024g6plus.c
+@@ -1130,7 +1130,7 @@ static const struct key_entry ideapad_keymap[] = {
+ 	{ KE_KEY,	0x0e | IDEAPAD_WMI_KEY, { KEY_PICKUP_PHONE } },
+ 	{ KE_KEY,	0x0f | IDEAPAD_WMI_KEY, { KEY_HANGUP_PHONE } },
+ 	/* Refresh Rate Toggle (Fn+R) */
+-	{ KE_KEY,	0x10 | IDEAPAD_WMI_KEY, { KEY_REFRESH_RATE_TOGGLE } },
++	{ KE_KEY,	0x10 | IDEAPAD_WMI_KEY, { KEY_REFRESH } },
+ 	/* Dark mode toggle */
+ 	{ KE_KEY,	0x13 | IDEAPAD_WMI_KEY, { KEY_PROG1 } },
+ 	/* Sound profile switch */
+@@ -1140,7 +1140,7 @@ static const struct key_entry ideapad_keymap[] = {
+ 	/* Lenovo Support */
+ 	{ KE_KEY,	0x27 | IDEAPAD_WMI_KEY, { KEY_HELP } },
+ 	/* Refresh Rate Toggle */
+-	{ KE_KEY,	0x0a | IDEAPAD_WMI_KEY, { KEY_REFRESH_RATE_TOGGLE } },
++	{ KE_KEY,	0x0a | IDEAPAD_WMI_KEY, { KEY_REFRESH } },
+ 	/* Touchpad Toggle */
+ 	{ KE_KEY,  0x29 | IDEAPAD_WMI_KEY, { KEY_TOUCHPAD_TOGGLE } },
+ 	
+@@ -1223,7 +1223,7 @@ static void ideapad_check_special_buttons(struct ideapad_private *priv)
+ 		case 0:	/* Z580 */
+ 			/* Thermal Management / Performance Mode button */
+ 			if (priv->dytc)
+-				platform_profile_cycle();
++				platform_profile_notify();
+ 			else
+ 				ideapad_input_report(priv, 65);
+ 			break;
+@@ -1540,7 +1540,7 @@ static int ideapad_fn_lock_led_init(struct ideapad_private *priv)
+ 		return brightness;
+ 
+ 	priv->fn_lock.last_brightness = brightness;
+-	priv->fn_lock.led.name                    = "platform::" LED_FUNCTION_FNLOCK;
++	priv->fn_lock.led.name                    = "platform::fnlock";
+ 	priv->fn_lock.led.brightness_get          = ideapad_fn_lock_led_cdev_get;
+ 	priv->fn_lock.led.brightness_set_blocking = ideapad_fn_lock_led_cdev_set;
+ 	priv->fn_lock.led.flags                   = LED_BRIGHT_HW_CHANGED;

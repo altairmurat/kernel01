@@ -1,0 +1,69 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.77 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_flow.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_flow.c:17:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_compat.h:36:2: error: #error "kernel doesn't support kernel_bind()"
+   36 | #error "kernel doesn't support kernel_bind()"
+      |  ^~~~~
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_flow.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:32:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_compat.h:36:2: error: #error "kernel doesn't support kernel_bind()"
+   36 | #error "kernel doesn't support kernel_bind()"
+      |  ^~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c: In function ‘phantun_reserve_local_tcp_port_v4’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:441:11: error: implicit declaration of function ‘KERNEL_BIND_COMPAT’ [-Werror=implicit-function-declaration]
+  441 |     ret = KERNEL_BIND_COMPAT(sock, (struct sockaddr *)&addr, sizeof(addr));
+      |           ^~~~~~~~~~~~~~~~~~
+In file included from ./include/linux/kernel.h:29,
+                 from ./include/linux/uio.h:8,
+                 from ./include/linux/socket.h:8,
+                 from ./include/uapi/linux/in.h:25,
+                 from ./include/linux/in.h:19,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:4:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c: In function ‘phantun_init’:
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:2465:53: error: ‘PACKAGE_VERSION’ undeclared (first use in this function); did you mean ‘PACKET_VERSION’?
+ 2465 |     pht_pr_info(PHANTUN_MODULE_NAME " %s loaded\n", PACKAGE_VERSION);
+      |                                                     ^~~~~~~~~~~~~~~
+./include/linux/printk.h:429:33: note: in definition of macro ‘printk_index_wrap’
+  429 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                                 ^~~~~~~~~~~
+./include/linux/printk.h:530:9: note: in expansion of macro ‘printk’
+  530 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun.h:32:31: note: in expansion of macro ‘pr_info’
+   32 | #define pht_pr_info(fmt, ...) pr_info(PHANTUN_MODULE_NAME ": " fmt, ##__VA_ARGS__)
+      |                               ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:2465:5: note: in expansion of macro ‘pht_pr_info’
+ 2465 |     pht_pr_info(PHANTUN_MODULE_NAME " %s loaded\n", PACKAGE_VERSION);
+      |     ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:2465:53: note: each undeclared identifier is reported only once for each function it appears in
+ 2465 |     pht_pr_info(PHANTUN_MODULE_NAME " %s loaded\n", PACKAGE_VERSION);
+      |                                                     ^~~~~~~~~~~~~~~
+./include/linux/printk.h:429:33: note: in definition of macro ‘printk_index_wrap’
+  429 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                                 ^~~~~~~~~~~
+./include/linux/printk.h:530:9: note: in expansion of macro ‘printk’
+  530 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun.h:32:31: note: in expansion of macro ‘pr_info’
+   32 | #define pht_pr_info(fmt, ...) pr_info(PHANTUN_MODULE_NAME ": " fmt, ##__VA_ARGS__)
+      |                               ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.c:2465:5: note: in expansion of macro ‘pht_pr_info’
+ 2465 |     pht_pr_info(PHANTUN_MODULE_NAME " %s loaded\n", PACKAGE_VERSION);
+      |     ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0/src/phantun_main.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/phantun_v0.3.2__linux-6.1.0] Error 2

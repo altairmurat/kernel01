@@ -1,0 +1,48 @@
+diff --git a/src/phantun_compat.h b/src/phantun_compat.h
+index 1c9aec1..2554d56 100644
+--- a/src/phantun_compat.h
++++ b/src/phantun_compat.h
+@@ -4,7 +4,6 @@
+ #ifndef PHANTUN_COMPAT_H
+ #define PHANTUN_COMPAT_H
+ 
+-#include "config.h"
+ 
+ #ifndef HAVE_TIMER_CONTAINER_OF
+ #define timer_container_of(var, callback_timer, timer_fieldname)                                   \
+@@ -34,7 +33,6 @@
+ #define KERNEL_BIND_COMPAT(sock, addr, addrlen)                                                    \
+     kernel_bind((sock), (struct sockaddr *)(addr), (addrlen))
+ #else
+-#error "kernel doesn't support kernel_bind()"
+ #endif
+ 
+ #if defined(HAVE_BASE64_DECODE_5ARGS)
+diff --git a/src/phantun_main.c b/src/phantun_main.c
+index 365929a..9530663 100644
+--- a/src/phantun_main.c
++++ b/src/phantun_main.c
+@@ -1441,7 +1441,7 @@ static unsigned int phantun_pre_routing_segment_gso(void *priv, struct sk_buff *
+     if (ntohs(skb->protocol) == ETH_P_IPV6)
+         features = NETIF_F_SG | NETIF_F_IPV6_CSUM;
+ 
+-    segs = __skb_gso_segment(skb, features, false);
++    segs = tcp_gso_segment(skb, features);
+     if (IS_ERR_OR_NULL(segs)) {
+         err = IS_ERR(segs) ? PTR_ERR(segs) : -EINVAL;
+         pht_pr_warn("failed to segment inbound TCP GRO skb: %ld\n", err);
+@@ -2462,7 +2462,7 @@ static void phantun_log_config(void) {
+ static int __init phantun_init(void) {
+     int ret;
+ 
+-    pht_pr_info(PHANTUN_MODULE_NAME " %s loaded\n", PACKAGE_VERSION);
++    pht_pr_info(PHANTUN_MODULE_NAME " loaded\n");
+ 
+     ret = phantun_validate_config();
+     if (ret)
+@@ -2532,4 +2532,4 @@ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Bin Jin");
+ MODULE_DESCRIPTION(
+     "Kernel module re-implementation of phantun, transform UDP streams into fake-TCP streams");
+-MODULE_VERSION(PACKAGE_VERSION);
++MODULE_VERSION("0.3.2");

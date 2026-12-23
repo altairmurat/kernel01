@@ -1,0 +1,13 @@
+diff --git a/steamdeck.c b/steamdeck.c
+index a60fa7d..143ebe1 100644
+--- a/steamdeck.c
++++ b/steamdeck.c
+@@ -123,6 +123,8 @@ static int steamdeck_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	return devm_mfd_add_devices(dev, PLATFORM_DEVID_NONE,
++                            steamdeck_cells, ARRAY_SIZE(steamdeck_cells),
++                            NULL, 0, NULL);
+ 				    steamdeck_cells, ARRAY_SIZE(steamdeck_cells),
+ 				    NULL, 0, NULL);
+ }

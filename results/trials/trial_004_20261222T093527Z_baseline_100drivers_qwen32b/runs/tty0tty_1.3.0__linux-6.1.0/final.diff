@@ -1,0 +1,14 @@
+diff --git a/module/tty0tty.c b/module/tty0tty.c
+index 08fb7b1..987ad9c 100644
+--- a/module/tty0tty.c
++++ b/module/tty0tty.c
+@@ -655,7 +655,8 @@ static int tty0tty_ioctl(struct tty_struct *tty,
+ static int tty0tty_get_serial(struct tty_struct *tty, struct serial_struct *p)
+ {
+     	DEBUG_PRINTK(KERN_DEBUG "%s - \n", __FUNCTION__);
+-	struct tty0tty_serial *tty0tty = tty->driver_data;
++	struct tty0tty_serial *tty0tty;
++	tty0tty = tty->driver_data;
+ 
+ 	if (!tty0tty)
+ 		return -ENODEV;

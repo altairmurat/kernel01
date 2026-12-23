@@ -1,0 +1,16 @@
+diff --git a/auth/crypto.c b/auth/crypto.c
+index 19fc653..7780bb4 100644
+--- a/auth/crypto.c
++++ b/auth/crypto.c
+@@ -9,7 +9,11 @@
+ #include <crypto/sha2.h>
+ #include <crypto/akcipher.h>
+ #include <crypto/kpp.h>
++#include <linux/module.h>
+ #include <crypto/ecdh.h>
++MODULE_IMPORT_NS(CRYPTO);
++MODULE_SOFTDEP("pre: ecdh_generic");
++MODULE_IMPORT_NS(CRYPTO);
+ 
+ #include "crypto.h"
+ 

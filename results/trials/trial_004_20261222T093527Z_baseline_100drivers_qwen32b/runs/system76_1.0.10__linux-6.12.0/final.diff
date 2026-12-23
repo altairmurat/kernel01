@@ -1,0 +1,32 @@
+diff --git a/system76.c b/system76.c
+index 03e9d9e..3b389af 100644
+--- a/system76.c
++++ b/system76.c
+@@ -109,11 +109,11 @@ static int s76_wmbb(u32 method_id, u32 arg, u32 *retval) {
+ #include "system76_hwmon.c"
+ #include "system76_nv_hda.c"
+ 
+-static void s76_wmi_notify(u32 value, void *context) {
++static void s76_wmi_notify(union acpi_object *obj, void *context) {
+ 	u32 event;
+ 
+-	if (value != 0xD0) {
+-		S76_DEBUG("Unexpected WMI event (%0#6x)\n", value);
++	if (obj->integer.value != 0xD0) {
++		S76_DEBUG("Unexpected WMI event (%0#6llx)\n", obj->integer.value);
+ 		return;
+ 	}
+ 
+diff --git a/system76_hwmon.c b/system76_hwmon.c
+index 045035c..be6fcb1 100644
+--- a/system76_hwmon.c
++++ b/system76_hwmon.c
+@@ -21,7 +21,7 @@
+ 
+ #define EXPERIMENTAL
+ 
+-#if S76_HAS_HWMON
++#ifdef S76_HAS_HWMON
+ struct s76_hwmon {
+ 	struct device *dev;
+ };

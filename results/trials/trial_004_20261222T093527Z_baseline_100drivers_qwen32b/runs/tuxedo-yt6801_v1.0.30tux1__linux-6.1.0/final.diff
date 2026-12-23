@@ -1,0 +1,24 @@
+diff --git a/src/fuxi-gmac-net.c b/src/fuxi-gmac-net.c
+index 1667cc9..1875b96 100755
+--- a/src/fuxi-gmac-net.c
++++ b/src/fuxi-gmac-net.c
+@@ -1802,7 +1802,6 @@ static int fxgmac_close(struct net_device *netdev)
+ static void fxgmac_dump_state(struct fxgmac_pdata *pdata)
+ {
+ 	struct fxgmac_channel *channel = pdata->channel_head;
+-	struct fxgmac_stats *pstats = &pdata->stats;
+ 	struct fxgmac_ring *ring;
+ 	u32 i;
+ 
+diff --git a/src/fuxi-gmac-phy.c b/src/fuxi-gmac-phy.c
+index 8123d41..b2e9455 100755
+--- a/src/fuxi-gmac-phy.c
++++ b/src/fuxi-gmac-phy.c
+@@ -368,6 +368,6 @@ int fxgmac_phy_timer_init(struct fxgmac_pdata *pdata)
+ 
+ void fxgmac_phy_timer_destroy(struct fxgmac_pdata *pdata)
+ {
+-    timer_delete_sync(&pdata->expansion.phy_poll_tm);
++    del_timer_sync(&pdata->expansion.phy_poll_tm);
+     DPRINTK("fxgmac_phy_timer removed\n");
+ }

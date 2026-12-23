@@ -1,0 +1,32 @@
+diff --git a/silk.c b/silk.c
+index d2f9d3c..b834348 100644
+--- a/silk.c
++++ b/silk.c
+@@ -6,7 +6,7 @@
+ 
+ #include <linux/proc_fs.h>
+ 
+-#include "config.h"
++
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Greg Kroah-Hartman and Nate Brune, adjusted by kmille");
+@@ -69,7 +69,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 	    len = sprintf(buf, "silk is turned off\n");
+     }
+ 	    
+-    len += sprintf(buf + len, "version: %s\n", silk_version);
++    len += sprintf(buf + len, "version: %s\n", "1.0.1");
+ #ifdef USE_SHELL_COMMAND
+     // silly buffer overflow prevention?
+     if(strlen(kill_command_argv[2]) < 100) {
+@@ -99,8 +99,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 
+ static void panic_time(struct usb_device *usb)
+ {
+-  int ret = 0;
+-
++  
+   if (!enabled) {
+     pr_info("silk: currently disabled, doing nothing\n");
+     return;

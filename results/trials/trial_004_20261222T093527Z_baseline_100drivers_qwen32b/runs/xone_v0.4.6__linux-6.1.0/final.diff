@@ -1,0 +1,69 @@
+diff --git a/bus/protocol.c b/bus/protocol.c
+index 3af3b8f..9f159c2 100644
+--- a/bus/protocol.c
++++ b/bus/protocol.c
+@@ -1039,7 +1039,8 @@ static int gip_send_remaining_chunks(struct gip_client *client, u32 offset)
+ 	gip_dbg(client, "%s: sending chunk 0x%04x/0x%04x/0x%04x\n", __func__,
+ 		len, hdr.chunk_offset, buf->length);
+ 
+-	int coalesce_count = GIP_PKT_COALESCE_COUNT;
++	int coalesce_count;
++	coalesce_count = GIP_PKT_COALESCE_COUNT;
+ 	while (len && coalesce_count) {
+ 		/* require acknowledgment for last chunk */
+ 		if (len <= GIP_PKT_MAX_LENGTH)
+diff --git a/driver/gamepad.c b/driver/gamepad.c
+index f6ee883..3c6e2c1 100644
+--- a/driver/gamepad.c
++++ b/driver/gamepad.c
+@@ -352,8 +352,10 @@ static int gip_gamepad_op_firmware(struct gip_client *client, void *data,
+ 		return -EINVAL;
+ 
+ 	// Grab our controller
+-	struct gip_gamepad *gamepad = dev_get_drvdata(&client->dev);
+-	struct input_dev *dev = gamepad->input.dev;
++	struct gip_gamepad *gamepad;
++	struct input_dev *dev;
++	gamepad = dev_get_drvdata(&client->dev);
++	dev = gamepad->input.dev;
+ 
+ 	input_report_key(dev, BTN_TRIGGER_HAPPY5, pkt->paddles & GIP_GP_BTN_P1);
+ 	input_report_key(dev, BTN_TRIGGER_HAPPY6, pkt->paddles & GIP_GP_BTN_P2);
+@@ -366,11 +368,21 @@ static int gip_gamepad_op_firmware(struct gip_client *client, void *data,
+ 
+ static int gip_gamepad_op_input(struct gip_client *client, void *data, u32 len)
+ {
+-	struct gip_gamepad *gamepad = dev_get_drvdata(&client->dev);
+-	struct gip_gamepad_pkt_input *pkt = data;
+-	struct input_dev *dev = gamepad->input.dev;
++	struct gip_gamepad *gamepad;
++	struct gip_gamepad_pkt_input *pkt;
++	struct input_dev *dev;
++	u8 share_offset;
++	gamepad = dev_get_drvdata(&client->dev);
++	pkt = data;
++	dev = gamepad->input.dev;
++	share_offset = GIP_GP_BTN_SHARE_OFFSET;
++	struct input_dev *dev;
+ 	u16 buttons;
+-	u8 share_offset = GIP_GP_BTN_SHARE_OFFSET;
++	gamepad = dev_get_drvdata(&client->dev);
++	pkt = data;
++	dev = gamepad->input.dev;
++	u8 share_offset;
++	share_offset = GIP_GP_BTN_SHARE_OFFSET;
+ 
+ 	if (len < sizeof(*pkt))
+ 		return -EINVAL;
+@@ -411,7 +423,10 @@ static int gip_gamepad_op_input(struct gip_client *client, void *data, u32 len)
+ 	 * separate packet and handeled by gip_gamepad_op_firmware().
+ 	 */
+ 
+-	int report_paddles = 0, series_1 = 0;
++	int report_paddles;
++	int series_1;
++	report_paddles = 0;
++	series_1 = 0;
+ 	u8 paddles;
+ 
+ 	// Assume the controller might not send profile data, check length

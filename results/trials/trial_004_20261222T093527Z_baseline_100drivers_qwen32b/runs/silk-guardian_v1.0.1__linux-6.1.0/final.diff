@@ -1,0 +1,22 @@
+diff --git a/silk.c b/silk.c
+index d2f9d3c..5145a25 100644
+--- a/silk.c
++++ b/silk.c
+@@ -6,7 +6,6 @@
+ 
+ #include <linux/proc_fs.h>
+ 
+-#include "config.h"
+ 
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Greg Kroah-Hartman and Nate Brune, adjusted by kmille");
+@@ -99,8 +98,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 
+ static void panic_time(struct usb_device *usb)
+ {
+-  int ret = 0;
+-
++  
+   if (!enabled) {
+     pr_info("silk: currently disabled, doing nothing\n");
+     return;

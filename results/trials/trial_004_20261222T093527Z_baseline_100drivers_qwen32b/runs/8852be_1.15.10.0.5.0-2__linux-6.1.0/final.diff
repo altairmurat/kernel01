@@ -1,0 +1,76 @@
+diff --git a/src/core/rtw_vht.c b/src/core/rtw_vht.c
+index 2416e2a..3131ca9 100644
+--- a/src/core/rtw_vht.c
++++ b/src/core/rtw_vht.c
+@@ -1416,7 +1416,6 @@ void rtw_reattach_vht_ies(_adapter *padapter, WLAN_BSSID_EX *pnetwork)
+ 
+ 	RTW_INFO(FUNC_ADPT_FMT"\n", FUNC_ADPT_ARG(padapter));
+ 
+-	if (pnetwork->IEs != NULL) {
+ 		vht_op_ie = rtw_set_ie(vht_cap_ie, EID_VHTCapability, VHT_CAP_IE_LEN,
+ 			pvhtpriv->vht_cap_ie_backup, &(pnetwork->IELength));
+ 
+diff --git a/src/os_dep/linux/ioctl_cfg80211.c b/src/os_dep/linux/ioctl_cfg80211.c
+index 1f2c27b..4480365 100644
+--- a/src/os_dep/linux/ioctl_cfg80211.c
++++ b/src/os_dep/linux/ioctl_cfg80211.c
+@@ -499,9 +499,9 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 		 *  called by others with block-tx.
+ 		 */
+ 
+-		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, false);
++		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, 1, false);
+ #else
+-		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0);
++		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, chdef.chan, 0);
+ #endif
+ 		goto exit;
+ 	}
+@@ -510,7 +510,7 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 	if (!rtw_cfg80211_allow_ch_switch_notify(adapter))
+ 		goto exit;
+ 
+-	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef);
++	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0);
+ 
+ #else
+ 	int freq = rtw_ch2freq(ch);
+diff --git a/src/os_dep/linux/os_intfs.c b/src/os_dep/linux/os_intfs.c
+index 84b22d7..a9292bd 100644
+--- a/src/os_dep/linux/os_intfs.c
++++ b/src/os_dep/linux/os_intfs.c
+@@ -291,7 +291,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 	rtw_adapter_proc_init(dev);
+ 
+ #ifdef CONFIG_RTW_NAPI
+-	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
++	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll);
+ #endif /* CONFIG_RTW_NAPI */
+ 
+ 	return 0;
+diff --git a/src/os_dep/osdep_service_linux.c b/src/os_dep/osdep_service_linux.c
+index f18987e..799dd3f 100644
+--- a/src/os_dep/osdep_service_linux.c
++++ b/src/os_dep/osdep_service_linux.c
+@@ -14,6 +14,8 @@
+  *****************************************************************************/
+ #define _OSDEP_SERVICE_LINUX_C_
+ #include <drv_types.h>
++#include <linux/random.h>
++#include <linux/random.h>
+ 
+ #ifdef DBG_MEMORY_LEAK
+ ATOMIC_T _malloc_cnt = ATOMIC_INIT(0);
+diff --git a/src/platform/platform_linux_pc_pci.c b/src/platform/platform_linux_pc_pci.c
+index 7d36710..5c71cba 100644
+--- a/src/platform/platform_linux_pc_pci.c
++++ b/src/platform/platform_linux_pc_pci.c
+@@ -40,7 +40,7 @@ void pci_cache_inv(struct pci_dev *hwdev,
+ 		if (g_pcie_reserved_mem_dev)
+ 			hwdev->dev.dma_mask = NULL;
+ #endif
+-		pci_dma_sync_single_for_cpu(hwdev, *bus_addr, size, direction);
++		dma_sync_single_for_cpu(hwdev, *bus_addr, size, direction);
+ 	} else
+ 		RTW_ERR("pcie hwdev handle or bus addr is NULL!\n");
+ }

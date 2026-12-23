@@ -1,0 +1,301 @@
+[
+  {
+    "timestamp": "2026-12-22T10:18:26.901168+00:00",
+    "iteration": 0,
+    "tool": "build_driver",
+    "result": "TARGET KERNEL: Linux 6.12.0\nCOMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0 modules\nEXIT CODE: 2\nBUILD STATUS: FAIL\nBUILT MODULES: none\nBUILD TIME: 1.35 seconds\n\nmake: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/corefreqk.o\nmake: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'\n\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0\nIn file included from ./arch/x86/include/asm/alternative.h:7,\n                 from ./arch/x86/include/asm/barrier.h:5,\n                 from ./include/linux/list.h:11,\n                 from ./include/linux/module.h:12,\n                 from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/corefreqk.c:15:\n./arch/x86/include/asm/asm.h:12:41: error: expected identifier or ‘(’ before string constant\n   12 | # define __ASM_FORM(x, ...)             \" \" __stringify(x,##__VA_ARGS__) \" \"\n      |                                         ^~~\n./arch/x86/include/asm/asm.h:18:33: note: in expansion of macro ‘__ASM_FORM’\n   18 | #define _ASM_BYTES(x, ...)      __ASM_FORM(.byte x,##__VA_ARGS__ ;)\n      |                                 ^~~~~~~~~~\n./arch/x86/include/asm/msr.h:303:17: note: in expansion of macro ‘_ASM_BYTES’\n  303 | #define WRMSRNS _ASM_BYTES(0x0f,0x01,0xc6)\n      |                 ^~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/coretypes.h:1370:17: note: in expansion of macro ‘WRMSRNS’\n 1370 |                 WRMSRNS         : 20-19, /* Sierra Forest, Grand Ridge  */\n      |                 ^~~~~~~\ncompilation terminated due to -Wfatal-errors.\nmake[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/corefreqk.o] Error 1\nmake[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0] Error 2\nmake: *** [Makefile:224: __sub-make] Error 2\n"
+  },
+  {
+    "timestamp": "2026-12-22T10:18:30.401350+00:00",
+    "iteration": 1,
+    "tool": "read_file",
+    "arguments": {
+      "path": "coretypes.h",
+      "start_line": 1365,
+      "max_lines": 20
+    },
+    "result": "FILE: coretypes.h (lines 1365-1384 of 2762)\n 1365: \t\tReserved3\t: 10-9,\n 1366: \t\tFZRM\t\t: 11-10, /* Fast Zero-length REP MOVSB\t*/\n 1367: \t\tFSRS\t\t: 12-11, /* Fast Short REP STOSB:Store String */\n 1368: \t\tFSRC\t\t: 13-12, /* Fast Short REP CMPSB, REP SCASB */\n 1369: \t\tReserved4\t: 19-13,\n 1370: \t\tWRMSRNS \t: 20-19, /* Sierra Forest, Grand Ridge\t*/\n 1371: \t\tReserved5\t: 21-20,\n 1372: \t\tAMX_FP16\t: 22-21, /* Granite Rapids\t\t*/\n 1373: \t\tHRESET\t\t: 23-22, /* History Reset instruction\t*/\n 1374: \t\tAVX_IFMA\t: 24-23, /* Sierra Forest, Grand Ridge\t*/\n 1375: \t\tReserved6\t: 26-24,\n 1376: \t\tLAM\t\t: 27-26, /* Linear Address Masking\t*/\n 1377: \t\tRDMSRLIST\t: 28-27, /* Sierra Forest, Grand Ridge\t*/\n 1378: \t\tReserved7\t: 32-28;\n 1379: \t} EAX;\n 1380: \tstruct\n 1381: \t{\n 1382: \t\tunsigned int\n 1383: \t\tMSR_PPIN_CAP\t:  1-0,  /* MSR IA32_PPIN and IA32_PPIN_CTL */\n 1384: \t\tReserved\t: 32-1;"
+  },
+  {
+    "timestamp": "2026-12-22T10:18:31.917472+00:00",
+    "iteration": 2,
+    "tool": "read_file",
+    "arguments": {
+      "path": "amd_reg.h",
+      "start_line": 1,
+      "max_lines": 20
+    },
+    "result": "FILE: amd_reg.h (lines 1-20 of 2036)\n    1: /*\n    2:  * CoreFreq\n    3:  * Copyright (C) 2015-2023 CYRIL COURTIAT\n    4:  * Licenses: GPL2\n    5:  */\n    6: \n    7: #ifndef PCI_VENDOR_ID_HYGON\n    8: \t#define PCI_VENDOR_ID_HYGON\t\t0x1d94\n    9: #endif\n   10: \n   11: #ifndef MSR_AMD_SPEC_CTRL\n   12: \t#define MSR_AMD_SPEC_CTRL\t\t0x00000048\n   13: #endif\n   14: \n   15: #ifndef MSR_AMD_PRED_CMD\n   16: \t#define MSR_AMD_PRED_CMD\t\t0x00000049\n   17: #endif\n   18: \n   19: #ifndef MSR_AMD_F17H_MPERF\n   20: \t#define MSR_AMD_F17H_MPERF\t\t0xc00000e7"
+  },
+  {
+    "timestamp": "2026-12-22T10:18:33.319667+00:00",
+    "iteration": 3,
+    "tool": "read_file",
+    "arguments": {
+      "path": "corefreqk.c",
+      "start_line": 1,
+      "max_lines": 20
+    },
+    "result": "FILE: corefreqk.c (lines 1-20 of 23334)\n    1: /*\n    2:  * CoreFreq\n    3:  * Copyright (C) 2015-2023 CYRIL COURTIAT\n    4:  * Licenses: GPL2\n    5:  *\n    6:  * CYRIL INGENIERIE[11.30.2022]\n    7:  * Company closed down\n    8:  *\n    9:  * Time Capsule[02.02.2022]\n   10:  * Cyril to Marcel Courtiat\n   11:  * RIP Daddy; love you forever\n   12:  */\n   13: \n   14: #include <linux/version.h>\n   15: #include <linux/module.h>\n   16: #include <linux/cpu.h>\n   17: #include <linux/pci.h>\n   18: #ifdef CONFIG_DMI\n   19: #include <linux/dmi.h>\n   20: #endif /* CONFIG_DMI */"
+  },
+  {
+    "timestamp": "2026-12-22T10:18:34.815510+00:00",
+    "iteration": 4,
+    "tool": "read_file",
+    "arguments": {
+      "path": "coretypes.h",
+      "start_line": 1365,
+      "max_lines": 20
+    },
+    "result": "FILE: coretypes.h (lines 1365-1384 of 2762)\n 1365: \t\tReserved3\t: 10-9,\n 1366: \t\tFZRM\t\t: 11-10, /* Fast Zero-length REP MOVSB\t*/\n 1367: \t\tFSRS\t\t: 12-11, /* Fast Short REP STOSB:Store String */\n 1368: \t\tFSRC\t\t: 13-12, /* Fast Short REP CMPSB, REP SCASB */\n 1369: \t\tReserved4\t: 19-13,\n 1370: \t\tWRMSRNS \t: 20-19, /* Sierra Forest, Grand Ridge\t*/\n 1371: \t\tReserved5\t: 21-20,\n 1372: \t\tAMX_FP16\t: 22-21, /* Granite Rapids\t\t*/\n 1373: \t\tHRESET\t\t: 23-22, /* History Reset instruction\t*/\n 1374: \t\tAVX_IFMA\t: 24-23, /* Sierra Forest, Grand Ridge\t*/\n 1375: \t\tReserved6\t: 26-24,\n 1376: \t\tLAM\t\t: 27-26, /* Linear Address Masking\t*/\n 1377: \t\tRDMSRLIST\t: 28-27, /* Sierra Forest, Grand Ridge\t*/\n 1378: \t\tReserved7\t: 32-28;\n 1379: \t} EAX;\n 1380: \tstruct\n 1381: \t{\n 1382: \t\tunsigned int\n 1383: \t\tMSR_PPIN_CAP\t:  1-0,  /* MSR IA32_PPIN and IA32_PPIN_CTL */\n 1384: \t\tReserved\t: 32-1;"
+  },
+  {
+    "timestamp": "2026-12-22T10:18:39.119072+00:00",
+    "iteration": 5,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "WRMSRNS \t: 20-19,",
+      "new_text": "WRMSRNS\t: 2,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:18:40.916423+00:00",
+    "iteration": 6,
+    "tool": "build_driver",
+    "arguments": {},
+    "result": "TARGET KERNEL: Linux 6.12.0\nCOMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0 modules\nEXIT CODE: 2\nBUILD STATUS: FAIL\nBUILT MODULES: none\nBUILD TIME: 1.32 seconds\n\nmake: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/corefreqk.o\nmake: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'\n\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0\nIn file included from ./arch/x86/include/asm/alternative.h:7,\n                 from ./arch/x86/include/asm/barrier.h:5,\n                 from ./include/linux/list.h:11,\n                 from ./include/linux/module.h:12,\n                 from /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/corefreqk.c:15:\n./arch/x86/include/asm/asm.h:12:41: error: expected identifier or ‘(’ before string constant\n   12 | # define __ASM_FORM(x, ...)             \" \" __stringify(x,##__VA_ARGS__) \" \"\n      |                                         ^~~\n./arch/x86/include/asm/asm.h:18:33: note: in expansion of macro ‘__ASM_FORM’\n   18 | #define _ASM_BYTES(x, ...)      __ASM_FORM(.byte x,##__VA_ARGS__ ;)\n      |                                 ^~~~~~~~~~\n./arch/x86/include/asm/msr.h:303:17: note: in expansion of macro ‘_ASM_BYTES’\n  303 | #define WRMSRNS _ASM_BYTES(0x0f,0x01,0xc6)\n      |                 ^~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/coretypes.h:1370:17: note: in expansion of macro ‘WRMSRNS’\n 1370 |                 WRMSRNS : 2, /* Sierra Forest, Grand Ridge      */\n      |                 ^~~~~~~\ncompilation terminated due to -Wfatal-errors.\nmake[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0/corefreqk.o] Error 1\nmake[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_004_20261222T093527Z_baseline_100drivers_qwen32b/corefreq_1.94.2__linux-6.12.0] Error 2\nmake: *** [Makefile:224: __sub-make] Error 2\n"
+  },
+  {
+    "timestamp": "2026-12-22T10:18:47.459772+00:00",
+    "iteration": 7,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "WRMSRNS : 2,",
+      "new_text": "WRMSRNS_BIT : 2,"
+    },
+    "result": "REJECTED: Exact old_text not found in coretypes.h. Read the lines again and check tabs/spaces."
+  },
+  {
+    "timestamp": "2026-12-22T10:18:48.718704+00:00",
+    "iteration": 8,
+    "tool": "read_file",
+    "arguments": {
+      "path": "coretypes.h",
+      "start_line": 1365,
+      "max_lines": 20
+    },
+    "result": "FILE: coretypes.h (lines 1365-1384 of 2762)\n 1365: \t\tReserved3\t: 10-9,\n 1366: \t\tFZRM\t\t: 11-10, /* Fast Zero-length REP MOVSB\t*/\n 1367: \t\tFSRS\t\t: 12-11, /* Fast Short REP STOSB:Store String */\n 1368: \t\tFSRC\t\t: 13-12, /* Fast Short REP CMPSB, REP SCASB */\n 1369: \t\tReserved4\t: 19-13,\n 1370: \t\tWRMSRNS\t: 2, /* Sierra Forest, Grand Ridge\t*/\n 1371: \t\tReserved5\t: 21-20,\n 1372: \t\tAMX_FP16\t: 22-21, /* Granite Rapids\t\t*/\n 1373: \t\tHRESET\t\t: 23-22, /* History Reset instruction\t*/\n 1374: \t\tAVX_IFMA\t: 24-23, /* Sierra Forest, Grand Ridge\t*/\n 1375: \t\tReserved6\t: 26-24,\n 1376: \t\tLAM\t\t: 27-26, /* Linear Address Masking\t*/\n 1377: \t\tRDMSRLIST\t: 28-27, /* Sierra Forest, Grand Ridge\t*/\n 1378: \t\tReserved7\t: 32-28;\n 1379: \t} EAX;\n 1380: \tstruct\n 1381: \t{\n 1382: \t\tunsigned int\n 1383: \t\tMSR_PPIN_CAP\t:  1-0,  /* MSR IA32_PPIN and IA32_PPIN_CTL */\n 1384: \t\tReserved\t: 32-1;"
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.821285+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved3\t: 10-9,",
+      "new_text": "Reserved3\t: 2,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.823222+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "FZRM\t\t: 11-10,",
+      "new_text": "FZRM\t\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.824739+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "FSRS\t\t: 12-11,",
+      "new_text": "FSRS\t\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.826401+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "FSRC\t\t: 13-12,",
+      "new_text": "FSRC\t\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.827906+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved4\t: 19-13,",
+      "new_text": "Reserved4\t: 7,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.829328+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "WRMSRNS\t: 2,",
+      "new_text": "WRMSRNS\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.830783+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved5\t: 21-20,",
+      "new_text": "Reserved5\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.832274+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "AMX_FP16\t: 22-21,",
+      "new_text": "AMX_FP16\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.833698+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "HRESET\t\t: 23-22,",
+      "new_text": "HRESET\t\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.835127+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "AVX_IFMA\t: 24-23,",
+      "new_text": "AVX_IFMA\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.836522+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved6\t: 26-24,",
+      "new_text": "Reserved6\t: 3,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.837939+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "LAM\t\t: 27-26,",
+      "new_text": "LAM\t\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.839333+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "RDMSRLIST\t: 28-27,",
+      "new_text": "RDMSRLIST\t: 1,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.840715+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved7\t: 32-28;",
+      "new_text": "Reserved7\t: 4;"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.842175+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "MSR_PPIN_CAP\t:  1-0,",
+      "new_text": "MSR_PPIN_CAP\t:  2,"
+    },
+    "result": "Successfully updated coretypes.h."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:15.842714+00:00",
+    "iteration": 9,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved\t: 32-1;",
+      "new_text": "Reserved\t: 31;"
+    },
+    "result": "REJECTED: old_text appears 2 times in coretypes.h. Include 2-3 surrounding lines for context."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:17.451643+00:00",
+    "iteration": 10,
+    "tool": "read_file",
+    "arguments": {
+      "path": "coretypes.h",
+      "start_line": 1365,
+      "max_lines": 20
+    },
+    "result": "FILE: coretypes.h (lines 1365-1384 of 2762)\n 1365: \t\tReserved3\t: 2,\n 1366: \t\tFZRM\t\t: 1, /* Fast Zero-length REP MOVSB\t*/\n 1367: \t\tFSRS\t\t: 1, /* Fast Short REP STOSB:Store String */\n 1368: \t\tFSRC\t\t: 1, /* Fast Short REP CMPSB, REP SCASB */\n 1369: \t\tReserved4\t: 7,\n 1370: \t\tWRMSRNS\t: 1, /* Sierra Forest, Grand Ridge\t*/\n 1371: \t\tReserved5\t: 1,\n 1372: \t\tAMX_FP16\t: 1, /* Granite Rapids\t\t*/\n 1373: \t\tHRESET\t\t: 1, /* History Reset instruction\t*/\n 1374: \t\tAVX_IFMA\t: 1, /* Sierra Forest, Grand Ridge\t*/\n 1375: \t\tReserved6\t: 3,\n 1376: \t\tLAM\t\t: 1, /* Linear Address Masking\t*/\n 1377: \t\tRDMSRLIST\t: 1, /* Sierra Forest, Grand Ridge\t*/\n 1378: \t\tReserved7\t: 4;\n 1379: \t} EAX;\n 1380: \tstruct\n 1381: \t{\n 1382: \t\tunsigned int\n 1383: \t\tMSR_PPIN_CAP\t:  2,  /* MSR IA32_PPIN and IA32_PPIN_CTL */\n 1384: \t\tReserved\t: 32-1;"
+  },
+  {
+    "timestamp": "2026-12-22T10:19:21.343410+00:00",
+    "iteration": 11,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "coretypes.h",
+      "old_text": "Reserved\t: 32-1;",
+      "new_text": "Reserved\t: 31;"
+    },
+    "result": "REJECTED: old_text appears 2 times in coretypes.h. Include 2-3 surrounding lines for context."
+  },
+  {
+    "timestamp": "2026-12-22T10:19:22.644696+00:00",
+    "iteration": 12,
+    "tool": "read_file",
+    "arguments": {
+      "path": "coretypes.h",
+      "start_line": 1379,
+      "max_lines": 10
+    },
+    "result": "FILE: coretypes.h (lines 1379-1388 of 2762)\n 1379: \t} EAX;\n 1380: \tstruct\n 1381: \t{\n 1382: \t\tunsigned int\n 1383: \t\tMSR_PPIN_CAP\t:  2,  /* MSR IA32_PPIN and IA32_PPIN_CTL */\n 1384: \t\tReserved\t: 32-1;\n 1385: \t} EBX;\n 1386: \tstruct\n 1387: \t{\n 1388: \t\tunsigned int"
+  }
+]

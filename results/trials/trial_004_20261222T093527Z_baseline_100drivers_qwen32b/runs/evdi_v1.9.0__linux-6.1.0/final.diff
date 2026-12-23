@@ -1,0 +1,27 @@
+diff --git a/module/evdi_drm_drv.h b/module/evdi_drm_drv.h
+index 280e080..ea2136e 100644
+--- a/module/evdi_drm_drv.h
++++ b/module/evdi_drm_drv.h
+@@ -20,7 +20,8 @@
+ #include <drm/drm_drv.h>
+ #include <drm/drm_fourcc.h>
+ #include <drm/drm_ioctl.h>
+-#include <drm/drm_irq.h>
++
++#include <drm/drm_framebuffer.h>
+ #include <drm/drm_vblank.h>
+ #else
+ #include <drm/drmP.h>
+diff --git a/module/evdi_modeset.c b/module/evdi_modeset.c
+index e0189eb..afd53a3 100644
+--- a/module/evdi_modeset.c
++++ b/module/evdi_modeset.c
+@@ -160,7 +160,7 @@ static int evdi_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+ 
+ static struct drm_crtc_helper_funcs evdi_helper_funcs = {
+ 	.mode_set_nofb  = evdi_crtc_set_nofb,
+-	.atomic_flush   = evdi_crtc_atomic_flush,
++	
+ 
+ 	.dpms           = evdi_crtc_dpms,
+ 	.commit         = evdi_crtc_commit,

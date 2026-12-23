@@ -1,0 +1,40 @@
+diff --git a/src/tuxedo_nb04/tuxedo_nb04_power_profiles.c b/src/tuxedo_nb04/tuxedo_nb04_power_profiles.c
+index f1fd156..9f5801d 100644
+--- a/src/tuxedo_nb04/tuxedo_nb04_power_profiles.c
++++ b/src/tuxedo_nb04/tuxedo_nb04_power_profiles.c
+@@ -217,7 +217,8 @@ static int __init tuxedo_nb04_power_profiles_probe(struct platform_device *pdev)
+ static int tuxedo_nb04_power_profiles_remove(struct platform_device *pdev)
+ {
+ 	pr_debug("driver remove\n");
+-	struct driver_data_t *driver_data = dev_get_drvdata(&pdev->dev);
++	struct driver_data_t *driver_data;
++	driver_data = dev_get_drvdata(&pdev->dev);
+ 	sysfs_remove_group(&driver_data->pdev->dev.kobj, &platform_profile_attr_group);
+ 
+ 	return 0;
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+index 59fd9be..7b6ec02 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_power_profiles.c
+@@ -282,7 +282,7 @@ static int tuxedo_nb05_power_profiles_probe(struct wmi_device *wdev, const void
+ 		return -EIO;
+ 	}
+ 
+-	const struct platform_device_info pinfo = {
++	struct platform_device_info pinfo = {
+ 		.name = "tuxedo_platform_profile",
+ 		.id = PLATFORM_DEVID_NONE,
+ 		.parent = &wdev->dev
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_sensors.c b/src/tuxedo_nb05/tuxedo_nb05_sensors.c
+index 112b704..82f526e 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_sensors.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_sensors.c
+@@ -151,7 +151,7 @@ static const struct hwmon_channel_info *const tuxedo_nb05_hwmon_info[] = {
+ 
+ static const struct hwmon_chip_info tuxedo_nb05_hwmon_chip_info = {
+ 	.ops = &tuxedo_nb05_hwmon_ops,
+-	.info = tuxedo_nb05_hwmon_info
++	.info = (const struct hwmon_channel_info **)&tuxedo_nb05_hwmon_info
+ };
+ 
+ static int __init tuxedo_nb05_sensors_probe(struct platform_device *pdev) {

@@ -1,0 +1,22 @@
+diff --git a/drivers/gpu/drm/xe/xe_guard.h b/drivers/gpu/drm/xe/xe_guard.h
+index 333f8e1..c0cfbea 100644
+--- a/drivers/gpu/drm/xe/xe_guard.h
++++ b/drivers/gpu/drm/xe/xe_guard.h
+@@ -91,7 +91,7 @@ static inline int xe_guard_arm(struct xe_guard *guard, bool lockdown, void *who)
+  */
+ static inline bool xe_guard_disarm(struct xe_guard *guard, bool lockdown)
+ {
+-	guard(spinlock)(&guard->lock);
++	spin_lock(&guard->lock);
+ 
+ 	if (lockdown) {
+ 		if (guard->counter <= 0)
+diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
+index a74a58e..c8f864c 100644
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -1,4 +1,3 @@
+-#include_next <drm/ttm/ttm_bo.h>
+ 
+ #ifndef __BACKPORT_DRM_TTM_BO_H__
+ #define __BACKPORT_DRM_TTM_BO_H__

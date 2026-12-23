@@ -1,0 +1,22 @@
+diff --git a/bbswitch.c b/bbswitch.c
+index ca79e0d..23160bb 100644
+--- a/bbswitch.c
++++ b/bbswitch.c
+@@ -343,7 +343,7 @@ static int __init bbswitch_init(void) {
+             pci_class != PCI_CLASS_DISPLAY_3D)
+             continue;
+ 
+-        handle = DEVICE_ACPI_HANDLE(&pdev->dev);
++        handle = ACPI_HANDLE(&pdev->dev);
+         if (!handle) {
+             printk(KERN_WARNING "bbswitch: cannot find ACPI handle for VGA"
+                 " device %s\n", dev_name(&pdev->dev));
+@@ -390,7 +390,7 @@ static int __init bbswitch_init(void) {
+         }
+     }
+ 
+-    acpi_entry = proc_create("bbswitch", 0664, acpi_root_dir, &bbswitch_fops);
++    acpi_entry = proc_create_data("bbswitch", 0664, acpi_root_dir, &bbswitch_fops, NULL);
+     if (acpi_entry == NULL) {
+         printk(KERN_ERR "bbswitch: Couldn't create proc entry\n");
+         return -ENOMEM;

@@ -1,0 +1,34 @@
+diff --git a/src/cpuid_fault_emulation.c b/src/cpuid_fault_emulation.c
+index cf2e306..d7bb2dd 100644
+--- a/src/cpuid_fault_emulation.c
++++ b/src/cpuid_fault_emulation.c
+@@ -121,7 +121,7 @@ static bool check_svm_support(void) {
+ 
+ 	/* check for "AuthenticAMD" on leaf 0 */
+ 	do_cpuid_leaf(0, &eax, &ebx, &ecx, &edx);
+-	if (!(ebx == 'htuA' && edx == 'itne' && ecx == 'DMAc'))
++	if (!(ebx == 0x48747541 && edx == 0x69746e65 && ecx == 0x444d4163))
+ 		return false;
+ 
+ 	/* check for SVM support */
+@@ -309,9 +309,8 @@ u64 handle_vm_exit(struct ProcessorStatus* status) {
+ 	status->guest_registers.rsp = status->vmcb.state_area.rsp;
+ 	status->guest_registers.rax = status->vmcb.state_area.rax;
+ 
+-	u64 exitcode = status->vmcb.control_area.exitcode;
+-	u64 result = 0;
+-	switch(exitcode) {
++			u64 result = 0;
++	switch(status->vmcb.control_area.exitcode) {
+ 		case VMEXIT_CPUID:
+ 			result = handle_cpuid(status);
+ 			break;
+@@ -319,7 +318,7 @@ u64 handle_vm_exit(struct ProcessorStatus* status) {
+ 			result = handle_msr(status);
+ 			break;
+ 	}
+-	if(result) { /* begin the devirtualization process */
++		if(result) { /* begin the devirtualization process */
+ 		restore_host_state(status);
+ 	}
+ 	status->vmcb.state_area.rsp = status->guest_registers.rsp;

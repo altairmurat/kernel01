@@ -1,0 +1,13 @@
+diff --git a/src/tmt300rs/hid-tmt300rs.c b/src/tmt300rs/hid-tmt300rs.c
+index 00eecee..ac343af 100644
+--- a/src/tmt300rs/hid-tmt300rs.c
++++ b/src/tmt300rs/hid-tmt300rs.c
+@@ -375,7 +375,7 @@ static void t300rs_calculate_periodic_values(struct ff_effect *effect)
+ 	headroom = 0x7fff - periodic->magnitude;
+ 	/* magnitude + offset cannot be outside the valid magnitude range, */
+ 	/* otherwise the wheel behaves incorrectly */
+-	periodic->offset = clamp(periodic->offset, -headroom, headroom);
++	periodic->offset = clamp((int32_t)periodic->offset, (int32_t)-headroom, (int32_t)headroom);
+ }
+ 
+ static uint16_t t300rs_condition_max_saturation(uint16_t effect_type)
