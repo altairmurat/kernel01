@@ -1,0 +1,110 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.32 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:42:34: error: macro "DEFINE_SEMAPHORE" requires 2 arguments, but only 1 given
+   42 | static DEFINE_SEMAPHORE(core_lock);
+      |                                  ^
+In file included from ./include/linux/fs.h:25,
+                 from ./include/linux/compat.h:17,
+                 from ./arch/x86/include/asm/ia32.h:7,
+                 from ./arch/x86/include/asm/elf.h:10,
+                 from ./include/linux/elf.h:6,
+                 from ./include/linux/module.h:19,
+                 from ./include/linux/device/driver.h:21,
+                 from ./include/linux/device.h:32,
+                 from ./include/linux/cdev.h:8,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:16:
+./include/linux/semaphore.h:34: note: macro "DEFINE_SEMAPHORE" defined here
+   34 | #define DEFINE_SEMAPHORE(_name, _n)     \
+      | 
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:42:8: error: type defaults to ‘int’ in declaration of ‘DEFINE_SEMAPHORE’ [-Werror=implicit-int]
+   42 | static DEFINE_SEMAPHORE(core_lock);
+      |        ^~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: In function ‘ddcci_device_release’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:984:23: error: ‘core_lock’ undeclared (first use in this function); did you mean ‘file_lock’?
+  984 |                 down(&core_lock);
+      |                       ^~~~~~~~~
+      |                       file_lock
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:984:23: note: each undeclared identifier is reported only once for each function it appears in
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1035:27: error: initialization of ‘int (*)(const struct device *, struct kobj_uevent_env *)’ from incompatible pointer type ‘int (*)(struct device *, struct kobj_uevent_env *)’ [-Werror=incompatible-pointer-types]
+ 1035 |         .uevent         = ddcci_device_uevent,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1035:27: note: (near initialization for ‘ddcci_device_type.uevent’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1038:27: error: initialization of ‘char * (*)(const struct device *, umode_t *, kuid_t *, kgid_t *)’ {aka ‘char * (*)(const struct device *, short unsigned int *, kuid_t *, kgid_t *)’} from incompatible pointer type ‘char * (*)(struct device *, umode_t *, kuid_t *, kgid_t *)’ {aka ‘char * (*)(struct device *, short unsigned int *, kuid_t *, kgid_t *)’} [-Werror=incompatible-pointer-types]
+ 1038 |         .devnode        = ddcci_devnode
+      |                           ^~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1038:27: note: (near initialization for ‘ddcci_device_type.devnode’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1044:27: error: initialization of ‘int (*)(const struct device *, struct kobj_uevent_env *)’ from incompatible pointer type ‘int (*)(struct device *, struct kobj_uevent_env *)’ [-Werror=incompatible-pointer-types]
+ 1044 |         .uevent         = ddcci_device_uevent,
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1044:27: note: (near initialization for ‘ddcci_dependent_type.uevent’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1047:27: error: initialization of ‘char * (*)(const struct device *, umode_t *, kuid_t *, kgid_t *)’ {aka ‘char * (*)(const struct device *, short unsigned int *, kuid_t *, kgid_t *)’} from incompatible pointer type ‘char * (*)(struct device *, umode_t *, kuid_t *, kgid_t *)’ {aka ‘char * (*)(struct device *, short unsigned int *, kuid_t *, kgid_t *)’} [-Werror=incompatible-pointer-types]
+ 1047 |         .devnode        = ddcci_dependent_devnode
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1047:27: note: (near initialization for ‘ddcci_dependent_type.devnode’)
+In file included from ./include/linux/build_bug.h:5,
+                 from ./include/linux/container_of.h:5,
+                 from ./include/linux/list.h:5,
+                 from ./include/linux/kobject.h:19,
+                 from ./include/linux/cdev.h:5:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: In function ‘ddcci_register_driver’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1089:46: error: ‘struct bus_type’ has no member named ‘p’; did you mean ‘pm’?
+ 1089 |         if (unlikely(WARN_ON(!ddcci_bus_type.p)))
+      |                                              ^
+./include/linux/compiler.h:77:45: note: in definition of macro ‘unlikely’
+   77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+      |                                             ^
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1089:22: note: in expansion of macro ‘WARN_ON’
+ 1089 |         if (unlikely(WARN_ON(!ddcci_bus_type.p)))
+      |                      ^~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1275:27: error: initialization of ‘int (*)(struct device *, const struct device_driver *)’ from incompatible pointer type ‘int (*)(struct device *, struct device_driver *)’ [-Werror=incompatible-pointer-types]
+ 1275 |         .match          = ddcci_device_match,
+      |                           ^~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1275:27: note: (near initialization for ‘ddcci_bus_type.match’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1277:27: error: initialization of ‘void (*)(struct device *)’ from incompatible pointer type ‘int (*)(struct device *)’ [-Werror=incompatible-pointer-types]
+ 1277 |         .remove         = ddcci_device_remove
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1277:27: note: (near initialization for ‘ddcci_bus_type.remove’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: In function ‘ddcci_detect_device’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1552:15: error: ‘core_lock’ undeclared (first use in this function); did you mean ‘file_lock’?
+ 1552 |         down(&core_lock);
+      |               ^~~~~~~~~
+      |               file_lock
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: In function ‘ddcci_detect’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1630:9: error: implicit declaration of function ‘strlcpy’; did you mean ‘strncpy’? [-Werror=implicit-function-declaration]
+ 1630 |         strlcpy(info->type, (outer_addr == DDCCI_DEFAULT_DEVICE_ADDR) ? "ddcci" : "ddcci-dependent", I2C_NAME_SIZE);
+      |         ^~~~~~~
+      |         strncpy
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c: At top level:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1769:27: error: initialization of ‘int (*)(struct i2c_client *)’ from incompatible pointer type ‘int (*)(struct i2c_client *, const struct i2c_device_id *)’ [-Werror=incompatible-pointer-types]
+ 1769 |         .probe          = ddcci_probe,
+      |                           ^~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1769:27: note: (near initialization for ‘ddcci_driver.probe’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1770:27: error: initialization of ‘void (*)(struct i2c_client *)’ from incompatible pointer type ‘int (*)(struct i2c_client *)’ [-Werror=incompatible-pointer-types]
+ 1770 |         .remove         = ddcci_remove,
+      |                           ^~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1770:27: note: (near initialization for ‘ddcci_driver.remove’)
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:1771:27: error: ‘I2C_CLASS_DDC’ undeclared here (not in a function); did you mean ‘I2C_CLASS_HWMON’?
+ 1771 |         .class          = I2C_CLASS_DDC,
+      |                           ^~~~~~~~~~~~~
+      |                           I2C_CLASS_HWMON
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.c:42:8: error: ‘DEFINE_SEMAPHORE’ defined but not used [-Werror=unused-variable]
+   42 | static DEFINE_SEMAPHORE(core_lock);
+      |        ^~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci/ddcci.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/ddcci-driver-linux_v0.3.4__linux-6.12.0/ddcci] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

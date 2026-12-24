@@ -1,0 +1,13 @@
+diff --git a/aivpn-linux-kernel/src/session_table.c b/aivpn-linux-kernel/src/session_table.c
+index cb1c0fe..f8e1e95 100644
+--- a/aivpn-linux-kernel/src/session_table.c
++++ b/aivpn-linux-kernel/src/session_table.c
+@@ -155,7 +155,7 @@ int aivpn_session_tags_update(const struct aivpn_session_update_tags *upd)
+ 	s = NULL;
+ 	hash_for_each_possible(aivpn_session_htable, candidate, mgmt_node,
+ 			       sid_hash_key(upd->session_id)) {
+-		if (!crypto_memneq(candidate->session_id, upd->session_id, 16)) {
++		if (__crypto_memneq(candidate->session_id, upd->session_id, 16) == 0) {
+ 			s = candidate;
+ 			break;
+ 		}

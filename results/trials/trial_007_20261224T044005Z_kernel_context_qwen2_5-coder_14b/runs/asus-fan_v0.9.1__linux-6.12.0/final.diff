@@ -1,0 +1,31 @@
+diff --git a/asus_fan.c b/asus_fan.c
+index ce634bd..1649acf 100644
+--- a/asus_fan.c
++++ b/asus_fan.c
+@@ -206,7 +206,7 @@ static void asus_fan_sysfs_exit(struct platform_device *device);
+ static int asus_fan_probe(struct platform_device *pdev);
+ 
+ // do anything needed to remove platform device
+-static int asus_fan_remove(struct platform_device *device);
++static void asus_fan_remove(struct platform_device *device);
+ 
+ // prepare platform device and let it create
+ int __init_or_module asus_fan_register_driver(struct asus_fan_driver *driver);
+@@ -719,7 +719,7 @@ fail_hwmon:
+   return err;
+ }
+ 
+-static int asus_fan_remove(struct platform_device *device) {
++static void asus_fan_remove(struct platform_device *device) {
+   struct asus_fan *asus;
+ 
+   asus = platform_get_drvdata(device);
+@@ -736,7 +736,7 @@ int __init_or_module asus_fan_register_driver(struct asus_fan_driver *driver) {
+     return -EBUSY;
+   }
+   platform_driver = &driver->platform_driver;
+-  platform_driver->remove = asus_fan_remove;
++  platform_driver->remove = (int (*)(struct platform_device *))asus_fan_remove;
+   platform_driver->driver.owner = driver->owner;
+   platform_driver->driver.name = driver->name;
+ 

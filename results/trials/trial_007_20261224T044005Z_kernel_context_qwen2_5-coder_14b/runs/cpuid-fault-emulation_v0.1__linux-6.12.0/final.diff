@@ -1,0 +1,33 @@
+diff --git a/src/cpuid_fault_emulation.c b/src/cpuid_fault_emulation.c
+index cf2e306..df29ec6 100644
+--- a/src/cpuid_fault_emulation.c
++++ b/src/cpuid_fault_emulation.c
+@@ -121,7 +121,7 @@ static bool check_svm_support(void) {
+ 
+ 	/* check for "AuthenticAMD" on leaf 0 */
+ 	do_cpuid_leaf(0, &eax, &ebx, &ecx, &edx);
+-	if (!(ebx == 'htuA' && edx == 'itne' && ecx == 'DMAc'))
++	if (!(ebx == 0x68747541 && edx == 0x69746e65 && ecx == 0x444d4163))
+ 		return false;
+ 
+ 	/* check for SVM support */
+@@ -305,7 +305,7 @@ static void restore_host_state(struct ProcessorStatus* status) {
+  * wrmsr/rdmsr to the cpuid_fault register, cpuid and runvm (required by
+  * the processor)), the guest's state is saved and the hypervisor calls
+  * this function */
+-u64 handle_vm_exit(struct ProcessorStatus* status) {
++static u64 handle_vm_exit(struct ProcessorStatus* status) {
+ 	status->guest_registers.rsp = status->vmcb.state_area.rsp;
+ 	status->guest_registers.rax = status->vmcb.state_area.rax;
+ 
+@@ -596,8 +596,8 @@ static int __init init_emulation(void) {
+ 	memset(page_address(shared_data.msrpm_page), 0, 0x2000);
+ 	unsigned char* section_1_start = (unsigned char*)
+ 	  page_address(shared_data.msrpm_page);
+-	unsigned char* section_3_start = (unsigned char*)
+-	  page_address(shared_data.msrpm_page) + 0x1000;
++	// unsigned char* section_3_start = (unsigned char*)
++	  void* unused = page_address(shared_data.msrpm_page) + 0x1000;
+ 
+ #ifdef MSR_K7_HWCR_CPUID_USER_DIS_BIT
+ 	set_bit((MSR_K7_HWCR - MSR_PM_BASE3) * 2,

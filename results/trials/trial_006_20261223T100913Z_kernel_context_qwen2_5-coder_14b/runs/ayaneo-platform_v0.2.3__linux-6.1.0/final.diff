@@ -1,0 +1,36 @@
+diff --git a/ayaneo-platform.c b/ayaneo-platform.c
+index 1e742c8..93e5262 100644
+--- a/ayaneo-platform.c
++++ b/ayaneo-platform.c
+@@ -416,12 +416,27 @@ static void ayaneo_led_mc_intensity_kun(u8 *color)
+         u8 zone_0_color[3] = {color[1], color[0], color[2]};
+         ayaneo_led_mc_intensity(zone_0_color, 0x03, &zone_0);
+         u8 zone_1 = {6};
+-        u8 zone_1_color[3] = {color[1], color[2], color[0]};
+-        ayaneo_led_mc_intensity(zone_1_color, 0x03, &zone_1);
++        u8 zone_1_color[3];
+         u8 zone_2 = {9};
+-        u8 zone_2_color[3] = {color[2], color[0], color[1]};
+-        ayaneo_led_mc_intensity(zone_2_color, 0x03, &zone_2);
++        u8 zone_2_color[3];
+         u8 zone_3 = {12};
++        u8 zone_3_color[3];
++        u8 button_color[3];
++        zone_1_color[0] = color[1];
++        zone_1_color[1] = color[2];
++        zone_1_color[2] = color[0];
++        ayaneo_led_mc_intensity(zone_1_color, 0x03, &zone_1);
++        zone_2_color[0] = color[2];
++        zone_2_color[1] = color[0];
++        zone_2_color[2] = color[1];
++        ayaneo_led_mc_intensity(zone_2_color, 0x03, &zone_2);
++        zone_3_color[0] = color[2];
++        zone_3_color[1] = color[0];
++        zone_3_color[2] = color[1];
++        ayaneo_led_mc_intensity(zone_3_color, 0x03, &zone_3);
++        button_color[0] = color[2];
++        button_color[1] = color[0];
++        button_color[2] = color[1];
+         u8 zone_3_color[3] = {color[2], color[1], color[0]};
+         ayaneo_led_mc_intensity(zone_3_color, 0x03, &zone_3);
+         u8 button_color[3] = {color[2], color[0], color[1]};

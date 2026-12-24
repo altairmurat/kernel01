@@ -1,0 +1,35 @@
+diff --git a/src/include/osdep_service_linux.h b/src/include/osdep_service_linux.h
+index 56ca96c..080facd 100644
+--- a/src/include/osdep_service_linux.h
++++ b/src/include/osdep_service_linux.h
+@@ -488,7 +488,7 @@ static inline void rtw_thread_enter(char *name)
+ 
+ static inline void rtw_thread_exit(_completion *comp)
+ {
+-	complete_and_exit(comp, 0);
++	kthread_complete_and_exit(comp, 0);
+ }
+ 
+ static inline _thread_hdl_ rtw_thread_start(int (*threadfn)(void *data),
+@@ -555,6 +555,8 @@ static inline void rtw_tasklet_schedule(_tasklet *t)
+ {
+ 	tasklet_schedule(t);
+ }
++int rtw_os_is_adapter_ready(_adapter *padapter, struct sk_buff *pkt);
++
+ static inline void rtw_tasklet_hi_schedule(_tasklet *t)
+ {
+ 	tasklet_hi_schedule(t);
+diff --git a/src/os_dep/linux/ioctl_efuse.c b/src/os_dep/linux/ioctl_efuse.c
+index 7e31ab6..77bc0b2 100644
+--- a/src/os_dep/linux/ioctl_efuse.c
++++ b/src/os_dep/linux/ioctl_efuse.c
+@@ -15,7 +15,7 @@
+ #if defined(CONFIG_MP_INCLUDED)
+ #include <rtw_efuse.h>
+ 
+-void rtw_efuse_cmd(_adapter *padapter,
++static void rtw_efuse_cmd(_adapter *padapter,
+ 							struct rtw_efuse_phl_arg *pefuse_arg ,
+ 							enum rtw_efuse_phl_cmdid cmdid)
+ {

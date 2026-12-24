@@ -1,0 +1,28 @@
+diff --git a/src/core/rtw_mlme.c b/src/core/rtw_mlme.c
+index 9def9e3..ee5c78f 100644
+--- a/src/core/rtw_mlme.c
++++ b/src/core/rtw_mlme.c
+@@ -5846,7 +5846,7 @@ static enum phl_mdl_ret_code _disconnect_msg_hdlr(void* dispr, void* priv,
+ 		status = _disconnect_done_notify(a);
+ 		if (status == RTW_PHL_STATUS_SUCCESS)
+ 			break;
+-		/* fall through */
++		/* fallthrough */;
+ 
+ 	case MSG_EVT_DISCONNECT:
+ 		RTW_DBG(FUNC_ADPT_FMT ": MSG_EVT_DISCONNECT\n",
+diff --git a/src/os_dep/linux/rtw_proc.c b/src/os_dep/linux/rtw_proc.c
+index 3a4130a..3d11d18 100644
+--- a/src/os_dep/linux/rtw_proc.c
++++ b/src/os_dep/linux/rtw_proc.c
+@@ -35,8 +35,8 @@ inline struct proc_dir_entry *get_rtw_drv_proc(void)
+ #endif
+ 
+ #if (LINUX_VERSION_CODE < KERNEL_VERSION(3, 10, 0))
+-#define PDE_DATA(inode) PDE((inode))->data
+-#define proc_get_parent_data(inode) PDE((inode))->parent->data
++#define PDE_DATA(file) PDE(file_inode(file))->data
++#define proc_get_parent_data(file) PDE(file_inode(file->f_path.dentry->d_parent))->data
+ #endif
+ 
+ #if (LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 24))

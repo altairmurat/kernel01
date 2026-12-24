@@ -1,0 +1,13 @@
+diff --git a/hid-xpadneo/src/hid-xpadneo.c b/hid-xpadneo/src/hid-xpadneo.c
+index 79e8450..2ce6ed9 100644
+--- a/hid-xpadneo/src/hid-xpadneo.c
++++ b/hid-xpadneo/src/hid-xpadneo.c
+@@ -1187,7 +1187,7 @@ static struct hid_driver xpadneo_driver = {
+ 	.input_configured = xpadneo_input_configured,
+ 	.probe = xpadneo_probe,
+ 	.remove = xpadneo_remove,
+-	.report_fixup = xpadneo_report_fixup,
++	.report_fixup = (const __u8 * (*)(struct hid_device *, __u8 *, unsigned int *))xpadneo_report_fixup,
+ 	.raw_event = xpadneo_raw_event,
+ 	.event = xpadneo_event,
+ };

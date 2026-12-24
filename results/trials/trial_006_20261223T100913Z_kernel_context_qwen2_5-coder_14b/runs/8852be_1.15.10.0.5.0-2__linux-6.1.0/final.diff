@@ -1,0 +1,37 @@
+diff --git a/src/core/rtw_sta_mgt.c b/src/core/rtw_sta_mgt.c
+index bf81e52..4b126c4 100644
+--- a/src/core/rtw_sta_mgt.c
++++ b/src/core/rtw_sta_mgt.c
+@@ -386,7 +386,6 @@ void rtw_mfree_stainfo(struct sta_info *psta);
+ void rtw_mfree_stainfo(struct sta_info *psta)
+ {
+ 
+-	if (&psta->lock != NULL)
+ 		_rtw_spinlock_free(&psta->lock);
+ 
+ 	_rtw_free_sta_xmit_priv_lock(&psta->sta_xmitpriv);
+diff --git a/src/os_dep/linux/os_intfs.c b/src/os_dep/linux/os_intfs.c
+index 84b22d7..e08484f 100644
+--- a/src/os_dep/linux/os_intfs.c
++++ b/src/os_dep/linux/os_intfs.c
+@@ -291,7 +291,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 	rtw_adapter_proc_init(dev);
+ 
+ #ifdef CONFIG_RTW_NAPI
+-	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
++	netif_napi_add_weight(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
+ #endif /* CONFIG_RTW_NAPI */
+ 
+ 	return 0;
+diff --git a/src/os_dep/osdep_service_linux.c b/src/os_dep/osdep_service_linux.c
+index f18987e..ebc54a9 100644
+--- a/src/os_dep/osdep_service_linux.c
++++ b/src/os_dep/osdep_service_linux.c
+@@ -846,6 +846,7 @@ u64 rtw_division64(u64 x, u64 y)
+ 
+ inline u32 rtw_random32(void)
+ {
++#include <linux/random.h>
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
+ 	return prandom_u32();
+ #elif (LINUX_VERSION_CODE <= KERNEL_VERSION(2, 6, 18))

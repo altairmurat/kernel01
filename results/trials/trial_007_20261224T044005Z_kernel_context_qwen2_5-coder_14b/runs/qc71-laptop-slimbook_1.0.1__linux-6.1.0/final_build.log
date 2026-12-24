@@ -1,0 +1,64 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 3.54 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/fan.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/fan.c: In function ‘qc71_fan_set_mode’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/fan.c:197:25: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  197 |                         ec_write_byte(FAN_CTRL_ADDR, 0x80 | FAN_CTRL_AUTO);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/fan.o] Error 1
+make[1]: *** Waiting for unfinished jobs....
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c: In function ‘qc71_keyboard_led_set_brightness’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:38:5: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+   38 |     int data;
+      |     ^~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:33:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   33 |     ec_write_byte(KBD_BACKLIGHT_RGB_RED_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, red) );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:34:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   34 |     ec_write_byte(KBD_BACKLIGHT_RGB_GREEN_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, green) );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:35:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   35 |     ec_write_byte(KBD_BACKLIGHT_RGB_BLUE_SETUP_ADDR,fixp_linear_interpolate(0, 0, U8_MAX, 0x32, blue) );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:39:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   39 |     ec_write_byte(TRIGGER_1_ADDR, data | 0x20);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:43:5: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+   43 |     ec_write_byte(CTRL_2_ADDR, data);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:39:40: error: ‘data’ is used uninitialized [-Werror=uninitialized]
+   39 |     ec_write_byte(TRIGGER_1_ADDR, data | 0x20);
+      |                                   ~~~~~^~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.c:38:9: note: ‘data’ was declared here
+   38 |     int data;
+      |         ^~~~
+cc1: all warnings being treated as errors
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.c: In function ‘performance_mode_show’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.c:296:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+  296 |         int mode;
+      |         ^~~
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/led_keyboard.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.c: In function ‘custom_tdp_store’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.c:409:25: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  409 |                         ec_write_byte(0x727, status);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.c:418:25: error: ignoring return value of ‘ec_write_byte’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  418 |                         ec_write_byte(0x727, status);
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0/pdev.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/qc71-laptop-slimbook_1.0.1__linux-6.1.0] Error 2

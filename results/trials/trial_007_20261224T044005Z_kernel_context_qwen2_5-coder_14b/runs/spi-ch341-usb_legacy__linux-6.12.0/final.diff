@@ -1,0 +1,28 @@
+diff --git a/spi-ch341-usb.c b/spi-ch341-usb.c
+index 0e401a9..e03d3f2 100644
+--- a/spi-ch341-usb.c
++++ b/spi-ch341-usb.c
+@@ -330,7 +330,7 @@ static void ch341_cfg_remove (struct ch341_device* ch341_dev)
+ 
+ // ----- spi layer begin -------------------------------------------------
+ 
+-#define ch341_spi_maser_to_dev(m) *((struct ch341_device**)spi_master_get_devdata(m))
++#define ch341_spi_maser_to_dev(m) *((struct ch341_device**)spi_controller_get_devdata(m))
+ 
+ static int ch341_spi_read_inputs (struct ch341_device* ch341_dev)
+ {
+@@ -398,12 +398,12 @@ static void ch341_spi_update_io_data(struct ch341_device *ch341_dev)
+ 
+ static void ch341_spi_set_cs(struct spi_device *spi, bool active)
+ {
+-    struct ch341_device *ch341_dev = ch341_spi_maser_to_dev(spi->master);
++    struct ch341_device *ch341_dev = ch341_spi_maser_to_dev(to_spi_device(spi->dev.parent));
+ 
+     if (spi->mode & SPI_NO_CS)
+         return;
+ 
+-    if (spi->chip_select > CH341_SPI_MAX_NUM_DEVICES)
++    if (spi->chip_select[0] > CH341_SPI_MAX_NUM_DEVICES)
+     {
+         DEV_ERR (CH341_IF_ADDR, "invalid CS value %d, 0~%d are available", 
+                  spi->chip_select, CH341_SPI_MAX_NUM_DEVICES-1);

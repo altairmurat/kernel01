@@ -1,0 +1,35 @@
+diff --git a/src/include/osdep_service_linux.h b/src/include/osdep_service_linux.h
+index 56ca96c..05d8b40 100644
+--- a/src/include/osdep_service_linux.h
++++ b/src/include/osdep_service_linux.h
+@@ -15,6 +15,7 @@
+ #ifndef __OSDEP_LINUX_SERVICE_H_
+ #define __OSDEP_LINUX_SERVICE_H_
+ 
++#include <linux/kthread.h>
+ #include <linux/version.h>
+ #include <linux/spinlock.h>
+ #include <linux/compiler.h>
+@@ -488,7 +489,7 @@ static inline void rtw_thread_enter(char *name)
+ 
+ static inline void rtw_thread_exit(_completion *comp)
+ {
+-	complete_and_exit(comp, 0);
++	kthread_complete_and_exit(comp, 0);
+ }
+ 
+ static inline _thread_hdl_ rtw_thread_start(int (*threadfn)(void *data),
+diff --git a/src/os_dep/linux/rtw_proc.c b/src/os_dep/linux/rtw_proc.c
+index 3a4130a..c268dc4 100644
+--- a/src/os_dep/linux/rtw_proc.c
++++ b/src/os_dep/linux/rtw_proc.c
+@@ -35,8 +35,7 @@ inline struct proc_dir_entry *get_rtw_drv_proc(void)
+ #endif
+ 
+ #if (LINUX_VERSION_CODE < KERNEL_VERSION(3, 10, 0))
+-#define PDE_DATA(inode) PDE((inode))->data
+-#define proc_get_parent_data(inode) PDE((inode))->parent->data
++
+ #endif
+ 
+ #if (LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 24))

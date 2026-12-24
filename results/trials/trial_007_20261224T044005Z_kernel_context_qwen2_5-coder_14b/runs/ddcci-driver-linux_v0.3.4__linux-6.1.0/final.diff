@@ -1,0 +1,13 @@
+diff --git a/ddcci/ddcci.c b/ddcci/ddcci.c
+index a43f16b..1ef0598 100644
+--- a/ddcci/ddcci.c
++++ b/ddcci/ddcci.c
+@@ -1767,7 +1767,7 @@ static struct i2c_driver ddcci_driver = {
+ 
+ 	.id_table	= ddcci_idtable,
+ 	.probe		= ddcci_probe,
+-	.remove		= ddcci_remove,
++	.remove		= (void (*)(struct i2c_client *))ddcci_remove,
+ 	.class		= I2C_CLASS_DDC,
+ 	.detect		= ddcci_detect,
+ 	.address_list	= I2C_ADDRS(

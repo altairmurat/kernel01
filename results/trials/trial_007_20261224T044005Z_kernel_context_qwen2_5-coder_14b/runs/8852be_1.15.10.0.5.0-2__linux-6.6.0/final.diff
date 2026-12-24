@@ -1,0 +1,62 @@
+diff --git a/src/core/rtw_sta_mgt.c b/src/core/rtw_sta_mgt.c
+index bf81e52..cf1e912 100644
+--- a/src/core/rtw_sta_mgt.c
++++ b/src/core/rtw_sta_mgt.c
+@@ -386,8 +386,7 @@ void rtw_mfree_stainfo(struct sta_info *psta);
+ void rtw_mfree_stainfo(struct sta_info *psta)
+ {
+ 
+-	if (&psta->lock != NULL)
+-		_rtw_spinlock_free(&psta->lock);
++			_rtw_spinlock_free(&psta->lock);
+ 
+ 	_rtw_free_sta_xmit_priv_lock(&psta->sta_xmitpriv);
+ 	_rtw_free_sta_recv_priv_lock(&psta->sta_recvpriv);
+diff --git a/src/core/rtw_vht.c b/src/core/rtw_vht.c
+index 2416e2a..226d3f1 100644
+--- a/src/core/rtw_vht.c
++++ b/src/core/rtw_vht.c
+@@ -1416,7 +1416,7 @@ void rtw_reattach_vht_ies(_adapter *padapter, WLAN_BSSID_EX *pnetwork)
+ 
+ 	RTW_INFO(FUNC_ADPT_FMT"\n", FUNC_ADPT_ARG(padapter));
+ 
+-	if (pnetwork->IEs != NULL) {
++	if (1) {
+ 		vht_op_ie = rtw_set_ie(vht_cap_ie, EID_VHTCapability, VHT_CAP_IE_LEN,
+ 			pvhtpriv->vht_cap_ie_backup, &(pnetwork->IELength));
+ 
+diff --git a/src/os_dep/linux/ioctl_cfg80211.c b/src/os_dep/linux/ioctl_cfg80211.c
+index 1f2c27b..0664adc 100644
+--- a/src/os_dep/linux/ioctl_cfg80211.c
++++ b/src/os_dep/linux/ioctl_cfg80211.c
+@@ -499,7 +499,7 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 		 *  called by others with block-tx.
+ 		 */
+ 
+-		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, false);
++		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, false, 0, 0);
+ #else
+ 		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0);
+ #endif
+@@ -510,7 +510,7 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 	if (!rtw_cfg80211_allow_ch_switch_notify(adapter))
+ 		goto exit;
+ 
+-	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef);
++	cfg80211_ch_switch_notify(adapter->pnetdev, &chdef, 0, 0);
+ 
+ #else
+ 	int freq = rtw_ch2freq(ch);
+diff --git a/src/os_dep/osdep_service_linux.c b/src/os_dep/osdep_service_linux.c
+index f18987e..bf399f7 100644
+--- a/src/os_dep/osdep_service_linux.c
++++ b/src/os_dep/osdep_service_linux.c
+@@ -847,7 +847,7 @@ u64 rtw_division64(u64 x, u64 y)
+ inline u32 rtw_random32(void)
+ {
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
+-	return prandom_u32();
++	return get_random_u32();
+ #elif (LINUX_VERSION_CODE <= KERNEL_VERSION(2, 6, 18))
+ 	u32 random_int;
+ 	get_random_bytes(&random_int , 4);

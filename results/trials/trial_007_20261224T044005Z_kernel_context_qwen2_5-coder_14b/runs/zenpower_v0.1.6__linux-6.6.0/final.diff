@@ -1,0 +1,13 @@
+diff --git a/zenpower.c b/zenpower.c
+index dc2c8b8..4e4d86e 100644
+--- a/zenpower.c
++++ b/zenpower.c
+@@ -229,7 +229,7 @@ static int zenpower_read(struct device *dev, enum hwmon_sensor_types type,
+ 			if (channel == 0)
+ 				return -EOPNOTSUPP;
+ 			channel -= 1;					// hwmon_in have different indexing,
+-			__attribute__ ((fallthrough));	// see note at zenpower_info
++			fallthrough;				// see note at zenpower_info
+ 		// Power / Current
+ 		case hwmon_curr:
+ 		case hwmon_power:

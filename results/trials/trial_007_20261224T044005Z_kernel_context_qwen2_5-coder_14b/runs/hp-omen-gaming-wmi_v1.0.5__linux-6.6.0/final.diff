@@ -1,0 +1,22 @@
+diff --git a/hp-wmi.c b/hp-wmi.c
+index 01db73f..8b7b2a4 100644
+--- a/hp-wmi.c
++++ b/hp-wmi.c
+@@ -1210,7 +1210,7 @@ static void hp_wmi_notify(union acpi_object *obj, void *context)
+ 			pr_info("Unknown key code - 0x%x\n", key_code);
+ 		break;
+ 	case HPWMI_FN_P_HOTKEY:
+-		platform_profile_cycle();
++		platform_profile_notify();
+ 		break;
+ 	case HPWMI_OMEN_KEY:
+ 		if (event_data) /* Only should be true for HP Omen */
+@@ -1325,7 +1325,7 @@ static int __init hp_wmi_input_setup(void)
+ 	if (!hp_wmi_bios_2009_later() && hp_wmi_bios_2008_later())
+ 		hp_wmi_enable_hotkeys();
+ 
+-	status = wmi_install_notify_handler(HPWMI_EVENT_GUID, hp_wmi_notify, NULL);
++	status = wmi_install_notify_handler(HPWMI_EVENT_GUID, (wmi_notify_handler)hp_wmi_notify, NULL);
+ 	if (ACPI_FAILURE(status)) {
+ 		err = -EIO;
+ 		goto err_free_dev;

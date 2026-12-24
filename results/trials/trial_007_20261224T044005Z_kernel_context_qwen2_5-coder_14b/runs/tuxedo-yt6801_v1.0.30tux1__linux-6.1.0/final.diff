@@ -1,0 +1,12 @@
+diff --git a/src/fuxi-gmac-phy.c b/src/fuxi-gmac-phy.c
+index 8123d41..b2e9455 100755
+--- a/src/fuxi-gmac-phy.c
++++ b/src/fuxi-gmac-phy.c
+@@ -368,6 +368,6 @@ int fxgmac_phy_timer_init(struct fxgmac_pdata *pdata)
+ 
+ void fxgmac_phy_timer_destroy(struct fxgmac_pdata *pdata)
+ {
+-    timer_delete_sync(&pdata->expansion.phy_poll_tm);
++    del_timer_sync(&pdata->expansion.phy_poll_tm);
+     DPRINTK("fxgmac_phy_timer removed\n");
+ }

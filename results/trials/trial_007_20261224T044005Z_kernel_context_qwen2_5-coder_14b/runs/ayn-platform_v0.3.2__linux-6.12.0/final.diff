@@ -1,0 +1,25 @@
+diff --git a/ayn-platform.c b/ayn-platform.c
+index dcb3b9d..1fb0898 100644
+--- a/ayn-platform.c
++++ b/ayn-platform.c
+@@ -23,6 +23,7 @@
+ #include <linux/kernel.h>
+ #include <linux/led-class-multicolor.h>
+ #include <linux/leds.h>
++#include <linux/led-class-multicolor.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/processor.h>
+@@ -680,7 +681,11 @@ static int ayn_platform_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = devm_device_add_groups(dev, ayn_led_mc_groups);
++	for (int i = 0; i < ARRAY_SIZE(ayn_led_mc_groups); i++) {
++		ret = devm_device_add_group(dev, ayn_led_mc_groups[i]);
++		if (ret)
++			return ret;
++	}
+ 	if (ret)
+ 		return ret;
+ 

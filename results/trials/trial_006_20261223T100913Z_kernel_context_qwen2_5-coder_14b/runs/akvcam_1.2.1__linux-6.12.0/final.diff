@@ -1,0 +1,41 @@
+diff --git a/src/buffers.c b/src/buffers.c
+index a7fd4b3..30c211f 100644
+--- a/src/buffers.c
++++ b/src/buffers.c
+@@ -104,7 +104,7 @@ akvcam_buffers_t akvcam_buffers_new(AKVCAM_RW_MODE rw_mode,
+     self->queue.mem_ops = &vb2_vmalloc_memops;
+     self->queue.ops = &akvcam_akvcam_buffers_queue_ops;
+     self->queue.timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+-    self->queue.min_buffers_needed = AKVCAM_BUFFERS_MIN;
++    self->queue.min_queued_buffers = AKVCAM_BUFFERS_MIN;
+ 
+     return self;
+ }
+@@ -142,12 +142,12 @@ void akvcam_buffers_set_format(akvcam_buffers_t self, akvcam_format_ct format)
+ 
+ size_t akvcam_buffers_count(akvcam_buffers_ct self)
+ {
+-    return self->queue.min_buffers_needed;
++    return self->queue.min_queued_buffers;
+ }
+ 
+ void akvcam_buffers_set_count(akvcam_buffers_t self, size_t nbuffers)
+ {
+-    self->queue.min_buffers_needed = nbuffers;
++    self->queue.min_queued_buffers = nbuffers;
+ }
+ 
+ akvcam_frame_t akvcam_buffers_read_frame(akvcam_buffers_t self)
+diff --git a/src/device.c b/src/device.c
+index 58bbb41..ad46231 100644
+--- a/src/device.c
++++ b/src/device.c
+@@ -133,7 +133,7 @@ akvcam_device_t akvcam_device_new(const char *name,
+     akvcam_buffers_set_format(self->buffers, self->format);
+     memset(&self->v4l2_dev, 0, sizeof(struct v4l2_device));
+     snprintf(self->v4l2_dev.name,
+-             V4L2_DEVICE_NAME_SIZE,
++             36,
+              "akvcam-device-%u", (uint) akvcam_id());
+     akvcam_connect(controls, self->controls, updated, self, akvcam_device_controls_updated);
+     akvcam_connect(buffers, self->buffers, streaming_started, self, akvcam_device_clock_start);

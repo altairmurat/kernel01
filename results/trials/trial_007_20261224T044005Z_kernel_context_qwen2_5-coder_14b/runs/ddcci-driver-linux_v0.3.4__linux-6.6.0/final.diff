@@ -1,0 +1,22 @@
+diff --git a/ddcci/ddcci.c b/ddcci/ddcci.c
+index a43f16b..19a4b40 100644
+--- a/ddcci/ddcci.c
++++ b/ddcci/ddcci.c
+@@ -39,7 +39,7 @@ static int autoprobe_addr_count = 5;
+ static dev_t ddcci_cdev_first;
+ static dev_t ddcci_cdev_next;
+ static dev_t ddcci_cdev_end;
+-static DEFINE_SEMAPHORE(core_lock);
++static DEFINE_SEMAPHORE(core_lock, 1);
+ 
+ struct bus_type ddcci_bus_type;
+ EXPORT_SYMBOL_GPL(ddcci_bus_type);
+@@ -1086,7 +1086,7 @@ int ddcci_register_driver(struct module *owner, struct ddcci_driver *driver)
+ 	int ret;
+ 
+ 	/* Can't register until after driver model init */
+-	if (unlikely(WARN_ON(!ddcci_bus_type.p)))
++	if (unlikely(WARN_ON(!ddcci_bus_type.pm)))
+ 		return -EAGAIN;
+ 
+ 	pr_debug("registering driver [%s]\n", driver->driver.name);

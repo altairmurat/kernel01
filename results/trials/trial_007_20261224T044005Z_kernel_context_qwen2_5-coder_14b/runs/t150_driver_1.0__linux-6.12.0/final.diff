@@ -1,0 +1,21 @@
+diff --git a/hid-t150/hid-t150.c b/hid-t150/hid-t150.c
+index e155196..b684f1d 100644
+--- a/hid-t150/hid-t150.c
++++ b/hid-t150/hid-t150.c
+@@ -61,11 +61,13 @@ static inline int t150_constructor(struct t150 *t150,struct hid_device *hid_devi
+ 	for (i = 0; i < 2; i++) {
+ 		ep = &interface->cur_altsetting->endpoint[i].desc;
+ 
+-		if (usb_endpoint_xfer_int(ep))
+-			if (usb_endpoint_dir_in(ep))
++		if (usb_endpoint_xfer_int(ep)) {
++			if (usb_endpoint_dir_in(ep)) {
+ 				ep_irq_in = ep;
+-			else
++			} else {
+ 				ep_irq_out = ep;
++			}
++		}
+ 	}
+ 
+ 	if (!ep_irq_in || !ep_irq_out) {

@@ -1,0 +1,21 @@
+diff --git a/bbswitch.c b/bbswitch.c
+index ca79e0d..537c22c 100644
+--- a/bbswitch.c
++++ b/bbswitch.c
+@@ -11,6 +11,7 @@
+  */
+ #include <linux/pci.h>
+ #include <linux/acpi.h>
++#include <linux/proc_fs.h>
+ #include <linux/module.h>
+ #include <asm/uaccess.h>
+ #include <linux/suspend.h>
+@@ -343,7 +344,7 @@ static int __init bbswitch_init(void) {
+             pci_class != PCI_CLASS_DISPLAY_3D)
+             continue;
+ 
+-        handle = DEVICE_ACPI_HANDLE(&pdev->dev);
++        handle = ACPI_HANDLE(&pdev->dev);
+         if (!handle) {
+             printk(KERN_WARNING "bbswitch: cannot find ACPI handle for VGA"
+                 " device %s\n", dev_name(&pdev->dev));

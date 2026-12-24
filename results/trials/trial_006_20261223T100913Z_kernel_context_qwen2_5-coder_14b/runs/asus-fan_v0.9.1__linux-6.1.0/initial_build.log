@@ -1,0 +1,43 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0 modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.32 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c: In function ‘asus_fan_probe’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c:708:3: error: ignoring return value of ‘sysfs_create_group’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  708 |   sysfs_create_group(&asus->platform_device->dev.kobj,
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  709 |                      &platform_attribute_group);
+      |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c: In function ‘fan_set_cur_control_state_gfx’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c:412:3: error: ignoring return value of ‘kstrtouint’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  412 |   kstrtouint(buf, 10, &state);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c: In function ‘fan_set_cur_state_gfx’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c:378:3: error: ignoring return value of ‘kstrtouint’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  378 |   kstrtouint(buf, 10, &state);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c: In function ‘set_max_speed’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c:560:3: error: ignoring return value of ‘kstrtouint’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  560 |   kstrtouint(buf, 10, &state);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c: In function ‘fan_set_cur_control_state’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c:421:3: error: ignoring return value of ‘kstrtouint’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  421 |   kstrtouint(buf, 10, &state);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c: In function ‘fan_set_cur_state’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.c:387:3: error: ignoring return value of ‘kstrtouint’ declared with attribute ‘warn_unused_result’ [-Werror=unused-result]
+  387 |   kstrtouint(buf, 10, &state);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0/asus_fan.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/asus-fan_v0.9.1__linux-6.1.0] Error 2

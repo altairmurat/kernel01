@@ -1,0 +1,28 @@
+diff --git a/steamdeck.c b/steamdeck.c
+index a60fa7d..9fbb048 100644
+--- a/steamdeck.c
++++ b/steamdeck.c
+@@ -10,6 +10,7 @@
+ #include <linux/acpi.h>
+ #include <linux/platform_device.h>
+ #include <linux/mfd/core.h>
++#include <linux/mfd/core.h>
+ 
+ #define STEAMDECK_STA_OK			\
+ 	(ACPI_STA_DEVICE_ENABLED |		\
+@@ -96,6 +97,15 @@ static int steamdeck_probe(struct platform_device *pdev)
+ 	sd->adev = ACPI_COMPANION(dev);
+ 	sd->dev = dev;
+ 	platform_set_drvdata(pdev, sd);
++	ret = devm_mfd_add_devices(dev, -1, steamdeck_cells, ARRAY_SIZE(steamdeck_cells), NULL, 0, NULL);
++	if (ret)
++		return ret;
++	ret = devm_mfd_add_devices(dev, -1, steamdeck_cells, ARRAY_SIZE(steamdeck_cells), NULL, 0, NULL);
++	if (ret)
++		return ret;
++	ret = devm_mfd_add_devices(dev, -1, steamdeck_cells, ARRAY_SIZE(steamdeck_cells), NULL, 0, NULL);
++	if (ret)
++		return ret;
+ 
+ 	status = acpi_evaluate_integer(sd->adev->handle, "_STA",
+ 				       NULL, &sta);

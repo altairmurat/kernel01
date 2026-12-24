@@ -1,0 +1,39 @@
+diff --git a/src/core/rtw_vht.c b/src/core/rtw_vht.c
+index 2416e2a..226d3f1 100644
+--- a/src/core/rtw_vht.c
++++ b/src/core/rtw_vht.c
+@@ -1416,7 +1416,7 @@ void rtw_reattach_vht_ies(_adapter *padapter, WLAN_BSSID_EX *pnetwork)
+ 
+ 	RTW_INFO(FUNC_ADPT_FMT"\n", FUNC_ADPT_ARG(padapter));
+ 
+-	if (pnetwork->IEs != NULL) {
++	if (1) {
+ 		vht_op_ie = rtw_set_ie(vht_cap_ie, EID_VHTCapability, VHT_CAP_IE_LEN,
+ 			pvhtpriv->vht_cap_ie_backup, &(pnetwork->IELength));
+ 
+diff --git a/src/os_dep/linux/ioctl_cfg80211.c b/src/os_dep/linux/ioctl_cfg80211.c
+index 1f2c27b..2d4716e 100644
+--- a/src/os_dep/linux/ioctl_cfg80211.c
++++ b/src/os_dep/linux/ioctl_cfg80211.c
+@@ -499,7 +499,7 @@ u8 rtw_cfg80211_ch_switch_notify(_adapter *adapter, u8 ch, u8 bw, u8 offset,
+ 		 *  called by others with block-tx.
+ 		 */
+ 
+-		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, false);
++		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0, 0, 0);
+ #else
+ 		cfg80211_ch_switch_started_notify(adapter->pnetdev, &chdef, 0);
+ #endif
+diff --git a/src/os_dep/linux/os_intfs.c b/src/os_dep/linux/os_intfs.c
+index 84b22d7..a9292bd 100644
+--- a/src/os_dep/linux/os_intfs.c
++++ b/src/os_dep/linux/os_intfs.c
+@@ -291,7 +291,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 	rtw_adapter_proc_init(dev);
+ 
+ #ifdef CONFIG_RTW_NAPI
+-	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
++	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll);
+ #endif /* CONFIG_RTW_NAPI */
+ 
+ 	return 0;

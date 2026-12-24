@@ -1,0 +1,32 @@
+diff --git a/silk.c b/silk.c
+index d2f9d3c..334c487 100644
+--- a/silk.c
++++ b/silk.c
+@@ -6,9 +6,17 @@
+ 
+ #include <linux/proc_fs.h>
+ 
+-#include "config.h"
++
+ 
+ MODULE_LICENSE("GPL");
++
++static const struct usb_device_id whitelist_table[] = {
++    { USB_DEVICE(0x1234, 0x5678) },
++    { /* end: all zeroes */ }
++};
++
++static const char silk_version[] = "1.0.1";
++
+ MODULE_AUTHOR("Greg Kroah-Hartman and Nate Brune, adjusted by kmille");
+ MODULE_DESCRIPTION("A module that protects you from having a terrible horrible no good very bad day.");
+ 
+@@ -99,7 +107,7 @@ static ssize_t read_callback(struct file *file, char __user *ubuf,size_t count,
+ 
+ static void panic_time(struct usb_device *usb)
+ {
+-  int ret = 0;
++  
+ 
+   if (!enabled) {
+     pr_info("silk: currently disabled, doing nothing\n");

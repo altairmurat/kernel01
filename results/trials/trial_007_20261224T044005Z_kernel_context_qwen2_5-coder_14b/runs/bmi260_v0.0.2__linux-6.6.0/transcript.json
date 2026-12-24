@@ -1,0 +1,120 @@
+[
+  {
+    "timestamp": "2026-12-24T05:01:28.791026+00:00",
+    "iteration": 0,
+    "tool": "build_driver",
+    "result": "TARGET KERNEL: Linux 6.6.0\nCOMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0 modules\nEXIT CODE: 2\nBUILD STATUS: FAIL\nBUILT MODULES: none\nBUILD TIME: 1.44 seconds\n\nmake: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.o\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_i2c.o\nmake: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: In function ‘bmi260_data_rdy_trigger_set_state’:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:857:37: error: implicit declaration of function ‘iio_trigger_get_drvdata’; did you mean ‘iio_device_get_drvdata’? [-Werror=implicit-function-declaration]\n  857 |         struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~\n      |                                     iio_device_get_drvdata\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:857:37: error: initialization of ‘struct iio_dev *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: At top level:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:862:21: error: variable ‘bmi260_trigger_ops’ has initializer but incomplete type\n  862 | static const struct iio_trigger_ops bmi260_trigger_ops = {\n      |                     ^~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:863:10: error: ‘const struct iio_trigger_ops’ has no member named ‘set_trigger_state’\n  863 |         .set_trigger_state = &bmi260_data_rdy_trigger_set_state,\n      |          ^~~~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:863:30: error: excess elements in struct initializer [-Werror]\n  863 |         .set_trigger_state = &bmi260_data_rdy_trigger_set_state,\n      |                              ^\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:863:30: note: (near initialization for ‘bmi260_trigger_ops’)\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: In function ‘bmi260_probe_trigger’:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:879:33: error: ‘iio_trigger_generic_data_rdy_poll’ undeclared (first use in this function)\n  879 |                                &iio_trigger_generic_data_rdy_poll,\n      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:879:33: note: each undeclared identifier is reported only once for each function it appears in\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:884:19: error: invalid use of undefined type ‘struct iio_trigger’\n  884 |         data->trig->dev.parent = regmap_get_device(data->regmap);\n      |                   ^~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:885:19: error: invalid use of undefined type ‘struct iio_trigger’\n  885 |         data->trig->ops = &bmi260_trigger_ops;\n      |                   ^~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:886:9: error: implicit declaration of function ‘iio_trigger_set_drvdata’; did you mean ‘iio_device_set_drvdata’? [-Werror=implicit-function-declaration]\n  886 |         iio_trigger_set_drvdata(data->trig, indio_dev);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~\n      |         iio_device_set_drvdata\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:888:15: error: implicit declaration of function ‘devm_iio_trigger_register’; did you mean ‘devm_iio_device_register’? [-Werror=implicit-function-declaration]\n  888 |         ret = devm_iio_trigger_register(&indio_dev->dev, data->trig);\n      |               ^~~~~~~~~~~~~~~~~~~~~~~~~\n      |               devm_iio_device_register\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:892:27: error: implicit declaration of function ‘iio_trigger_get’ [-Werror=implicit-function-declaration]\n  892 |         indio_dev->trig = iio_trigger_get(data->trig);\n      |                           ^~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:892:25: error: assignment to ‘struct iio_trigger *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]\n  892 |         indio_dev->trig = iio_trigger_get(data->trig);\n      |                         ^\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: At top level:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:862:37: error: storage size of ‘bmi260_trigger_ops’ isn’t known\n  862 | static const struct iio_trigger_ops bmi260_trigger_ops = {\n      |                                     ^~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nmake[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.o] Error 1\nmake[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0] Error 2\nmake: *** [Makefile:234: __sub-make] Error 2\n"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:32.092200+00:00",
+    "iteration": 1,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "bmi260_core.c",
+      "old_text": "struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);",
+      "new_text": "struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);"
+    },
+    "result": "Successfully updated bmi260_core.c."
+  },
+  {
+    "timestamp": "2026-12-24T05:01:33.914763+00:00",
+    "iteration": 2,
+    "tool": "build_driver",
+    "arguments": {},
+    "result": "TARGET KERNEL: Linux 6.6.0\nCOMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.6 M=/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0 modules\nEXIT CODE: 2\nBUILD STATUS: FAIL\nBUILT MODULES: none\nBUILD TIME: 1.49 seconds\n\nmake: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.o\nmake: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.6'\n\nwarning: the compiler differs from the one used to build the kernel\n  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\n  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: In function ‘bmi260_data_rdy_trigger_set_state’:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:857:37: error: implicit declaration of function ‘iio_trigger_get_drvdata’; did you mean ‘iio_device_get_drvdata’? [-Werror=implicit-function-declaration]\n  857 |         struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~\n      |                                     iio_device_get_drvdata\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:857:37: error: initialization of ‘struct iio_dev *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: At top level:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:862:21: error: variable ‘bmi260_trigger_ops’ has initializer but incomplete type\n  862 | static const struct iio_trigger_ops bmi260_trigger_ops = {\n      |                     ^~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:863:10: error: ‘const struct iio_trigger_ops’ has no member named ‘set_trigger_state’\n  863 |         .set_trigger_state = &bmi260_data_rdy_trigger_set_state,\n      |          ^~~~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:863:30: error: excess elements in struct initializer [-Werror]\n  863 |         .set_trigger_state = &bmi260_data_rdy_trigger_set_state,\n      |                              ^\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:863:30: note: (near initialization for ‘bmi260_trigger_ops’)\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: In function ‘bmi260_probe_trigger’:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:879:33: error: ‘iio_trigger_generic_data_rdy_poll’ undeclared (first use in this function)\n  879 |                                &iio_trigger_generic_data_rdy_poll,\n      |                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:879:33: note: each undeclared identifier is reported only once for each function it appears in\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:884:19: error: invalid use of undefined type ‘struct iio_trigger’\n  884 |         data->trig->dev.parent = regmap_get_device(data->regmap);\n      |                   ^~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:885:19: error: invalid use of undefined type ‘struct iio_trigger’\n  885 |         data->trig->ops = &bmi260_trigger_ops;\n      |                   ^~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:886:9: error: implicit declaration of function ‘iio_trigger_set_drvdata’; did you mean ‘iio_device_set_drvdata’? [-Werror=implicit-function-declaration]\n  886 |         iio_trigger_set_drvdata(data->trig, indio_dev);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~\n      |         iio_device_set_drvdata\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:888:15: error: implicit declaration of function ‘devm_iio_trigger_register’; did you mean ‘devm_iio_device_register’? [-Werror=implicit-function-declaration]\n  888 |         ret = devm_iio_trigger_register(&indio_dev->dev, data->trig);\n      |               ^~~~~~~~~~~~~~~~~~~~~~~~~\n      |               devm_iio_device_register\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:892:27: error: implicit declaration of function ‘iio_trigger_get’ [-Werror=implicit-function-declaration]\n  892 |         indio_dev->trig = iio_trigger_get(data->trig);\n      |                           ^~~~~~~~~~~~~~~\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:892:25: error: assignment to ‘struct iio_trigger *’ from ‘int’ makes pointer from integer without a cast [-Werror=int-conversion]\n  892 |         indio_dev->trig = iio_trigger_get(data->trig);\n      |                         ^\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c: At top level:\n/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.c:862:37: error: storage size of ‘bmi260_trigger_ops’ isn’t known\n  862 | static const struct iio_trigger_ops bmi260_trigger_ops = {\n      |                                     ^~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\nmake[2]: *** [scripts/Makefile.build:243: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0/bmi260_core.o] Error 1\nmake[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.6/Makefile:1913: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/bmi260_v0.0.2__linux-6.6.0] Error 2\nmake: *** [Makefile:234: __sub-make] Error 2\n"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:36.983209+00:00",
+    "iteration": 3,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger_get_drvdata"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:112: * retrieved by iio_trigger_get_drvdata().\ninclude/linux/iio/trigger.h:120: * iio_trigger_get_drvdata() - Get trigger driver data\ninclude/linux/iio/trigger.h:125:static inline void *iio_trigger_get_drvdata(struct iio_trigger *trig)"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:38.962414+00:00",
+    "iteration": 4,
+    "tool": "replace_text",
+    "arguments": {
+      "path": "bmi260_core.c",
+      "old_text": "",
+      "new_text": "#include <linux/iio/trigger.h>\n"
+    },
+    "result": "REJECTED: old_text appears 24628 times in bmi260_core.c. Include 2-3 surrounding lines for context."
+  },
+  {
+    "timestamp": "2026-12-24T05:01:40.873791+00:00",
+    "iteration": 5,
+    "tool": "read_file",
+    "arguments": {
+      "path": "bmi260_core.c",
+      "start_line": 1,
+      "max_lines": 20
+    },
+    "result": "FILE: bmi260_core.c (lines 1-20 of 986)\n    1: // SPDX-License-Identifier: GPL-2.0-only\n    2: /*\n    3:  * IIO core driver for Bosch BMI260 6-Axis IMU.\n    4:  *\n    5:  * Copyright (C) 2023, Justin Weiss <justin@justinweiss.com>\n    6:  */\n    7: #include <linux/module.h>\n    8: #include <linux/regmap.h>\n    9: #include <linux/delay.h>\n   10: #include <linux/irq.h>\n   11: #include <linux/property.h>\n   12: #include <linux/regulator/consumer.h>\n   13: #include <linux/acpi.h>\n   14: \n   15: #include <linux/iio/iio.h>\n   16: #include <linux/iio/triggered_buffer.h>\n   17: #include <linux/iio/trigger_consumer.h>\n   18: #include <linux/iio/buffer.h>\n   19: #include <linux/iio/sysfs.h>\n   20: #include <linux/iio/trigger.h>"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:43.059776+00:00",
+    "iteration": 6,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger_ops"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:22: * struct iio_trigger_ops - operations structure for an iio_trigger.\ninclude/linux/iio/trigger.h:32:struct iio_trigger_ops {\ninclude/linux/iio/trigger.h:61:\tconst struct iio_trigger_ops\t*ops;\ninclude/linux/iio/trigger.h:180:struct iio_trigger_ops;\ninclude/linux/iio/common/st_sensors.h:272:\t\t\t\tconst struct iio_trigger_ops *trigger_ops);\ninclude/linux/iio/common/st_sensors.h:278:\t\t\t\tconst struct iio_trigger_ops *trigger_ops)"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:45.358243+00:00",
+    "iteration": 7,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger_generic_data_rdy_poll"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:157:irqreturn_t iio_trigger_generic_data_rdy_poll(int irq, void *private);"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:47.655077+00:00",
+    "iteration": 8,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/hid-sensor-hub.h:228:\tstruct iio_trigger *trigger;\ninclude/linux/iio/triggered_buffer.h:12:int iio_triggered_buffer_setup_ext(struct iio_dev *indio_dev,\ninclude/linux/iio/triggered_buffer.h:18:void iio_triggered_buffer_cleanup(struct iio_dev *indio_dev);\ninclude/linux/iio/triggered_buffer.h:20:#define iio_triggered_buffer_setup(indio_dev, h, thread, setup_ops)\t\t\\\ninclude/linux/iio/triggered_buffer.h:21:\tiio_triggered_buffer_setup_ext((indio_dev), (h), (thread),\t\t\\\ninclude/linux/iio/triggered_buffer.h:25:int devm_iio_triggered_buffer_setup_ext(struct device *dev,\ninclude/linux/iio/triggered_buffer.h:33:#define devm_iio_triggered_buffer_setup(dev, indio_dev, h, thread, setup_ops)\t\\\ninclude/linux/iio/triggered_buffer.h:34:\tdevm_iio_triggered_buffer_setup_ext((dev), (indio_dev), (h), (thread),\t\\\ninclude/linux/iio/adc/ad_sigma_delta.h:75:\tstruct iio_trigger\t*trig;\ninclude/linux/iio/adc/ad_sigma_delta.h:176:int ad_sd_validate_trigger(struct iio_dev *indio_dev, struct iio_trigger *trig);\ninclude/linux/iio/trigger_consumer.h:14:struct iio_trigger;\ninclude/linux/iio/trigger_consumer.h:51:void iio_trigger_notify_done(struct iio_trigger *trig);\ninclude/linux/iio/timer/stm32-lptim-trigger.h:19:bool is_stm32_lptim_trigger(struct iio_trigger *trig);\ninclude/linux/iio/timer/stm32-lptim-trigger.h:21:static inline bool is_stm32_lptim_trigger(struct iio_trigger *trig)\ninclude/linux/iio/trigger.h:19:struct iio_trigger;\ninclude/linux/iio/trigger.h:22: * struct iio_trigger_ops - operations structure for an iio_trigger.\ninclude/linux/iio/trigger.h:32:struct iio_trigger_ops {\ninclude/linux/iio/trigger.h:33:\tint (*set_trigger_state)(struct iio_trigger *trig, bool state);\ninclude/linux/iio/trigger.h:34:\tvoid (*reenable)(struct iio_trigger *trig);\ninclude/linux/iio/trigger.h:35:\tint (*validate_device)(struct iio_trigger *trig,\ninclude/linux/iio/trigger.h:41: * struct iio_trigger - industrial I/O trigger device\ninclude/linux/iio/trigger.h:60:struct iio_trigger {\ninclude/linux/iio/trigger.h:61:\tconst struct iio_trigger_ops\t*ops;\ninclude/linux/iio/trigger.h:82:static inline struct iio_trigger *to_iio_trigger(struct device *d)\ninclude/linux/iio/trigger.h:84:\treturn container_of(d, struct iio_trigger, dev);"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:50.137147+00:00",
+    "iteration": 9,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger_set_drvdata"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:107: * iio_trigger_set_drvdata() - Set trigger driver data\ninclude/linux/iio/trigger.h:114:static inline void iio_trigger_set_drvdata(struct iio_trigger *trig, void *data)\ninclude/linux/iio/trigger.h:123: * Returns the data previously set with iio_trigger_set_drvdata()"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:52.484670+00:00",
+    "iteration": 10,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "devm_iio_trigger_register"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:136:int devm_iio_trigger_register(struct device *dev,"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:54.847411+00:00",
+    "iteration": 11,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger_get"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:93:static inline struct iio_trigger *iio_trigger_get(struct iio_trigger *trig)\ninclude/linux/iio/trigger.h:112: * retrieved by iio_trigger_get_drvdata().\ninclude/linux/iio/trigger.h:120: * iio_trigger_get_drvdata() - Get trigger driver data\ninclude/linux/iio/trigger.h:125:static inline void *iio_trigger_get_drvdata(struct iio_trigger *trig)"
+  },
+  {
+    "timestamp": "2026-12-24T05:01:57.165400+00:00",
+    "iteration": 12,
+    "tool": "search_kernel",
+    "arguments": {
+      "query": "iio_trigger_ops"
+    },
+    "result": "Matches in target Linux 6.6.0 (include):\ninclude/linux/iio/trigger.h:22: * struct iio_trigger_ops - operations structure for an iio_trigger.\ninclude/linux/iio/trigger.h:32:struct iio_trigger_ops {\ninclude/linux/iio/trigger.h:61:\tconst struct iio_trigger_ops\t*ops;\ninclude/linux/iio/trigger.h:180:struct iio_trigger_ops;\ninclude/linux/iio/common/st_sensors.h:272:\t\t\t\tconst struct iio_trigger_ops *trigger_ops);\ninclude/linux/iio/common/st_sensors.h:278:\t\t\t\tconst struct iio_trigger_ops *trigger_ops)"
+  }
+]

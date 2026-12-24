@@ -1,0 +1,44 @@
+diff --git a/src/os_dep/linux/ioctl_linux.c b/src/os_dep/linux/ioctl_linux.c
+index 4196e6b..5f52df2 100644
+--- a/src/os_dep/linux/ioctl_linux.c
++++ b/src/os_dep/linux/ioctl_linux.c
+@@ -176,7 +176,7 @@ void rtw_request_wps_pbc_event(_adapter *padapter)
+ }
+ #endif/* #ifdef CONFIG_SUPPORT_HW_WPS_PBC */
+ 
+-void indicate_wx_scan_complete_event(_adapter *padapter)
++static void indicate_wx_scan_complete_event(_adapter *padapter)
+ {
+ 	union iwreq_data wrqu;
+ 
+@@ -189,7 +189,7 @@ void indicate_wx_scan_complete_event(_adapter *padapter)
+ }
+ 
+ 
+-void rtw_indicate_wx_assoc_event(_adapter *padapter)
++static void rtw_indicate_wx_assoc_event(_adapter *padapter)
+ {
+ 	union iwreq_data wrqu;
+ 	struct	mlme_priv *pmlmepriv = &padapter->mlmepriv;
+diff --git a/src/os_dep/linux/wifi_regd.c b/src/os_dep/linux/wifi_regd.c
+index d2a1ef9..152caa0 100644
+--- a/src/os_dep/linux/wifi_regd.c
++++ b/src/os_dep/linux/wifi_regd.c
+@@ -45,7 +45,7 @@ void rtw_chset_hook_os_channels(struct rf_ctl_t *rfctl)
+ }
+ 
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(4, 0, 0))
+-bool rtw_regd_is_wiphy_self_managed(struct wiphy *wiphy)
++static bool rtw_regd_is_wiphy_self_managed(struct wiphy *wiphy)
+ {
+ 	return rtw_rfctl_is_disable_sw_channel_plan(wiphy_to_dvobj(wiphy))
+ 		|| !REGSTY_REGD_SRC_FROM_OS(dvobj_to_regsty(wiphy_to_dvobj(wiphy)));
+@@ -206,7 +206,7 @@ static void rtw_regd_disable_no_20mhz_chs(struct wiphy *wiphy)
+ 	}
+ }
+ 
+-void rtw_update_wiphy_regd(struct wiphy *wiphy, struct get_chplan_resp *chplan, bool rtnl_lock_needed)
++static void rtw_update_wiphy_regd(struct wiphy *wiphy, struct get_chplan_resp *chplan, bool rtnl_lock_needed)
+ {
+ 	struct ieee80211_regdomain *regd;
+ 	int ret;

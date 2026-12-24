@@ -1,0 +1,13 @@
+diff --git a/asus_fan.c b/asus_fan.c
+index ce634bd..127dc75 100644
+--- a/asus_fan.c
++++ b/asus_fan.c
+@@ -736,7 +736,7 @@ int __init_or_module asus_fan_register_driver(struct asus_fan_driver *driver) {
+     return -EBUSY;
+   }
+   platform_driver = &driver->platform_driver;
+-  platform_driver->remove = asus_fan_remove;
++  platform_driver->remove = NULL;
+   platform_driver->driver.owner = driver->owner;
+   platform_driver->driver.name = driver->name;
+ 

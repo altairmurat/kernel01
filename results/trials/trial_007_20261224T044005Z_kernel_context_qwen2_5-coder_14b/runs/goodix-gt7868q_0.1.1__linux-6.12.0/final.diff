@@ -1,0 +1,13 @@
+diff --git a/goodix-gt7868q.c b/goodix-gt7868q.c
+index 846f827..d846a0e 100644
+--- a/goodix-gt7868q.c
++++ b/goodix-gt7868q.c
+@@ -33,7 +33,7 @@ MODULE_DEVICE_TABLE(hid, goodix_gt7868q_devices);
+ static struct hid_driver goodix_gt7868q_driver = {
+     .name = "goodix-gt7868q",
+     .id_table = goodix_gt7868q_devices,
+-    .report_fixup = goodix_gt7868q_report_fixup,
++    .report_fixup = (const __u8 * (*)(struct hid_device *, __u8 *, unsigned int *))goodix_gt7868q_report_fixup,
+     .probe = mt_probe,
+ 	.remove = mt_remove,
+ 	.input_mapping = mt_input_mapping,

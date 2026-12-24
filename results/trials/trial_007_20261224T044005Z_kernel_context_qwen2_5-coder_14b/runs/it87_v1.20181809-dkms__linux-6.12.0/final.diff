@@ -1,0 +1,20 @@
+diff --git a/it87.c b/it87.c
+index 6f5bb8e..d7d2a64 100644
+--- a/it87.c
++++ b/it87.c
+@@ -62,6 +62,7 @@
+ 
+ #include <linux/bitops.h>
+ #include <linux/module.h>
++#include <linux/hwmon-vid.h>
+ #include <linux/init.h>
+ #include <linux/slab.h>
+ #include <linux/jiffies.h>
+@@ -1473,6 +1474,7 @@ static int get_temp_type(struct it87_data *data, int index)
+ 		case it8625:
+ 			if (index < 3)
+ 				break;
++			fallthrough;
+ 		case it8655:
+ 		case it8665:
+ 			if (src1 < 3) {

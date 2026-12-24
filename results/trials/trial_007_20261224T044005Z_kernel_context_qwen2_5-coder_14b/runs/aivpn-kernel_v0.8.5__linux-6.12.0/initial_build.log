@@ -1,0 +1,85 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.56 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/crypto_ops.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/udp_hook.o
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/tun_inject.o
+  RUSTC [M] /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/dev.o
+  RUSTC [M] /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/main.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/bin/sh: 1: rustc: not found
+make[2]: *** [scripts/Makefile.build:284: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/dev.o] Error 127
+make[2]: *** Waiting for unfinished jobs....
+/bin/sh: 1: rustc: not found
+make[2]: *** [scripts/Makefile.build:284: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/main.o] Error 127
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.h:21,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c:27:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/../include/uapi/aivpn.h:5:43: error: "/*" within comment [-Werror=comment]
+    5 |  * Included by both the kernel module (src/*.c) and userspace tools
+      |                                            
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c:28:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h: In function ‘aivpn_ktime_ms’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h:53:16: error: implicit declaration of function ‘ktime_get_ms’; did you mean ‘ktime_get_ns’? [-Werror=implicit-function-declaration]
+   53 |         return ktime_get_ms();
+      |                ^~~~~~~~~~~~
+      |                ktime_get_ns
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c: In function ‘aivpn_session_tags_update’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c:158:22: error: implicit declaration of function ‘crypto_memneq’ [-Werror=implicit-function-declaration]
+  158 |                 if (!crypto_memneq(candidate->session_id, upd->session_id, 16)) {
+      |                      ^~~~~~~~~~~~~
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.h:21,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/crypto_ops.h:10,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/crypto_ops.c:20:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/../include/uapi/aivpn.h:5:43: error: "/*" within comment [-Werror=comment]
+    5 |  * Included by both the kernel module (src/*.c) and userspace tools
+      |                                            
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/crypto_ops.c:21:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h: In function ‘aivpn_ktime_ms’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h:53:16: error: implicit declaration of function ‘ktime_get_ms’; did you mean ‘ktime_get_ns’? [-Werror=implicit-function-declaration]
+   53 |         return ktime_get_ms();
+      |                ^~~~~~~~~~~~
+      |                ktime_get_ns
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/crypto_ops.o] Error 1
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c:196:1: error: the frame size of 4112 bytes is larger than 2048 bytes [-Werror=frame-larger-than=]
+  196 | }
+      | ^
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/tun_inject.c:15:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h: In function ‘aivpn_ktime_ms’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h:53:16: error: implicit declaration of function ‘ktime_get_ms’; did you mean ‘ktime_get_ns’? [-Werror=implicit-function-declaration]
+   53 |         return ktime_get_ms();
+      |                ^~~~~~~~~~~~
+      |                ktime_get_ns
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c: In function ‘aivpn_session_remove’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.c:300:1: error: the frame size of 2056 bytes is larger than 2048 bytes [-Werror=frame-larger-than=]
+  300 | }
+      | ^
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/tun_inject.o] Error 1
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.o] Error 1
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/session_table.h:21,
+                 from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/udp_hook.c:20:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/../include/uapi/aivpn.h:5:43: error: "/*" within comment [-Werror=comment]
+    5 |  * Included by both the kernel module (src/*.c) and userspace tools
+      |                                            
+In file included from /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/udp_hook.c:23:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h: In function ‘aivpn_ktime_ms’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/helpers.h:53:16: error: implicit declaration of function ‘ktime_get_ms’; did you mean ‘ktime_get_ns’? [-Werror=implicit-function-declaration]
+   53 |         return ktime_get_ms();
+      |                ^~~~~~~~~~~~
+      |                ktime_get_ns
+cc1: all warnings being treated as errors
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel/src/udp_hook.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/aivpn-kernel_v0.8.5__linux-6.12.0/aivpn-linux-kernel] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

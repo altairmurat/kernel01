@@ -1,0 +1,31 @@
+diff --git a/src/clevo_acpi.c b/src/clevo_acpi.c
+index f0dc8c8..d08da59 100644
+--- a/src/clevo_acpi.c
++++ b/src/clevo_acpi.c
+@@ -248,8 +248,7 @@ static const struct acpi_device_id clevo_acpi_device_ids[] = {
+ static struct acpi_driver clevo_acpi_driver = {
+ 	.name = DRIVER_NAME,
+ 	.class = DRIVER_NAME,
+-	.owner = THIS_MODULE,
+-	.ids = clevo_acpi_device_ids,
++		.ids = clevo_acpi_device_ids,
+ 	.flags = ACPI_DRIVER_ALL_NOTIFY_EVENTS,
+ 	.ops = {
+ 		.add = clevo_acpi_add,
+diff --git a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+index 60bb902..70983a7 100644
+--- a/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
++++ b/src/tuxedo_compatibility_check/tuxedo_compatibility_check.c
+@@ -95,9 +95,9 @@ static const struct x86_cpu_id skip_tuxedo_dmi_string_check_match[] = {
+ 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_GOLDMONT_PLUS, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_TREMONT_D, NULL),
+ 	X86_MATCH_INTEL_FAM6_MODEL(ATOM_TREMONT, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(ATOM_TREMONT_L, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(XEON_PHI_KNL, NULL),
+-	X86_MATCH_INTEL_FAM6_MODEL(XEON_PHI_KNM, NULL),
++	X86_MATCH_VFM(INTEL_ATOM_TREMONT_L, NULL),
++	X86_MATCH_VFM(INTEL_XEON_PHI_KNL, NULL),
++	X86_MATCH_VFM(INTEL_XEON_PHI_KNM, NULL),
+ 	X86_MATCH_VENDOR_FAM_MODEL(INTEL, 5, INTEL_FAM5_QUARK_X1000, NULL),
+ 	X86_MATCH_VENDOR_FAM(AMD, 5, NULL),
+ 	X86_MATCH_VENDOR_FAM(AMD, 6, NULL),

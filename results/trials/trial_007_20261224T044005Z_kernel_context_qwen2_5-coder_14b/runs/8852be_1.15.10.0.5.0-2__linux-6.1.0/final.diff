@@ -1,0 +1,26 @@
+diff --git a/src/os_dep/linux/os_intfs.c b/src/os_dep/linux/os_intfs.c
+index 84b22d7..e08484f 100644
+--- a/src/os_dep/linux/os_intfs.c
++++ b/src/os_dep/linux/os_intfs.c
+@@ -291,7 +291,7 @@ int rtw_ndev_init(struct net_device *dev)
+ 	rtw_adapter_proc_init(dev);
+ 
+ #ifdef CONFIG_RTW_NAPI
+-	netif_napi_add(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
++	netif_napi_add_weight(dev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
+ #endif /* CONFIG_RTW_NAPI */
+ 
+ 	return 0;
+diff --git a/src/os_dep/linux/pci_intf.c b/src/os_dep/linux/pci_intf.c
+index e0f95d1..e53c26f 100644
+--- a/src/os_dep/linux/pci_intf.c
++++ b/src/os_dep/linux/pci_intf.c
+@@ -499,7 +499,7 @@ static struct dvobj_priv *pci_dvobj_init(struct pci_dev *pdev,
+ 	}
+ 
+ #ifdef CONFIG_64BIT_DMA
+-	if (!pci_set_dma_mask(pdev, DMA_BIT_MASK(64))) {
++	if (!pci_set_dma_mask(pdev, DMA_BIT_MASK(64)) || pci_set_dma_mask(pdev, DMA_BIT_MASK(32))) {
+ 		RTW_INFO("RTL819xCE: Using 64bit DMA\n");
+ 		err = pci_set_consistent_dma_mask(pdev, DMA_BIT_MASK(64));
+ 		if (err != 0) {

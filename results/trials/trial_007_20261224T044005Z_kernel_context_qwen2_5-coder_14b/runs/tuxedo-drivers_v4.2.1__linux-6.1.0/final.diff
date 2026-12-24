@@ -1,0 +1,13 @@
+diff --git a/src/tuxedo_nb05/tuxedo_nb05_sensors.c b/src/tuxedo_nb05/tuxedo_nb05_sensors.c
+index 112b704..c2273bb 100644
+--- a/src/tuxedo_nb05/tuxedo_nb05_sensors.c
++++ b/src/tuxedo_nb05/tuxedo_nb05_sensors.c
+@@ -150,6 +150,8 @@ static const struct hwmon_channel_info *const tuxedo_nb05_hwmon_info[] = {
+ };
+ 
+ static const struct hwmon_chip_info tuxedo_nb05_hwmon_chip_info = {
++	.ops = &tuxedo_nb05_hwmon_ops,
++	.info = (const struct hwmon_channel_info **)tuxedo_nb05_hwmon_info,
+ 	.ops = &tuxedo_nb05_hwmon_ops,
+ 	.info = tuxedo_nb05_hwmon_info
+ };

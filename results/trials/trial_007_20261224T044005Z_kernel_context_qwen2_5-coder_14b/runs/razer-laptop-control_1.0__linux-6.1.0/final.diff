@@ -1,0 +1,12 @@
+diff --git a/driver/src/razer_common.c b/driver/src/razer_common.c
+index 5ad402e..ed7f042 100644
+--- a/driver/src/razer_common.c
++++ b/driver/src/razer_common.c
+@@ -52,6 +52,7 @@ static ssize_t brightness_store(struct device *dev, struct device_attribute *att
+ 	struct razer_laptop *laptop;
+ 	laptop = dev_get_drvdata(dev);
+ 	unsigned long brightness;
++
+ 	if (kstrtol(buf, 10, &brightness)) { // Convert users input to integer
+ 		dev_warn(dev, "User entered an invalid input for brightness");
+ 		return -EINVAL;

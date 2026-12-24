@@ -1,0 +1,18 @@
+diff --git a/gcadapter_oc.c b/gcadapter_oc.c
+index ac1e830..3a3021c 100644
+--- a/gcadapter_oc.c
++++ b/gcadapter_oc.c
+@@ -39,11 +39,11 @@ static unsigned short patch_endpoints(unsigned short interval) {
+ 
+ 			int ret = 0;
+ 			
+-			if(ret = usb_lock_device_for_reset(adapter_device, NULL)) {
++			if(ret == usb_lock_device_for_reset(adapter_device, NULL)) {
+ 				printk(KERN_ERR "gcadapter_oc: Failed to acquire lock for USB device (error: %d). bInterval value was NOT changed.\n", ret);
+ 			}
+ 			else {
+-				if(ret = usb_reset_device(adapter_device)) { 
++				if(ret == usb_reset_device(adapter_device)) { 
+ 					printk(KERN_ERR "gcadapter_oc: Could not reset device (error: %d). bInterval value was NOT changed.\n", ret);
+ 				}
+ 				

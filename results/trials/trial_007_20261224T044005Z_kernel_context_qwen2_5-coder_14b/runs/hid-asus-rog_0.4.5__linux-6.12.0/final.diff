@@ -1,0 +1,13 @@
+diff --git a/src/hid-asus-rog.c b/src/hid-asus-rog.c
+index 6e216ff..202bf2a 100644
+--- a/src/hid-asus-rog.c
++++ b/src/hid-asus-rog.c
+@@ -1210,7 +1210,7 @@ MODULE_DEVICE_TABLE(hid, asus_devices);
+ static struct hid_driver asus_driver = {
+ 	.name			= "asus",
+ 	.id_table		= asus_devices,
+-	.report_fixup		= asus_report_fixup,
++	.report_fixup		= (const __u8 *(*)(struct hid_device *, __u8 *, unsigned int *))asus_report_fixup,
+ 	.probe                  = asus_probe,
+ 	.remove			= asus_remove,
+ 	.input_mapping          = asus_input_mapping,

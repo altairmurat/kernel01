@@ -1,0 +1,13 @@
+diff --git a/aivpn-linux-kernel/src/helpers.h b/aivpn-linux-kernel/src/helpers.h
+index 39d71b8..9488015 100644
+--- a/aivpn-linux-kernel/src/helpers.h
++++ b/aivpn-linux-kernel/src/helpers.h
+@@ -50,7 +50,7 @@
+ #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 3, 0)
+ static inline u64 aivpn_ktime_ms(void)
+ {
+-	return ktime_get_ms();
++	return ktime_get_ns() / 1000000;
+ }
+ #else
+ static inline u64 aivpn_ktime_ms(void)

@@ -1,0 +1,22 @@
+TARGET KERNEL: Linux 6.12.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.12 M=/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 1.44 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe/ipoe.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.12'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe/ipoe.c: In function ‘ipoe_netdev_setup’:
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe/ipoe.c:1107:27: error: ‘NETIF_F_NETNS_LOCAL’ undeclared (first use in this function)
+ 1107 |         dev->features  |= NETIF_F_NETNS_LOCAL;
+      |                           ^~~~~~~~~~~~~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe/ipoe.c:1107:27: note: each undeclared identifier is reported only once for each function it appears in
+make[2]: *** [scripts/Makefile.build:229: /home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe/ipoe.o] Error 1
+make[1]: *** [/home/altair/kernel-agent-experiment/kernels/linux-6.12/Makefile:1936: /home/altair/kernel-agent-experiment/workspaces/trial_006_20261223T100913Z_kernel_context_qwen2_5-coder_14b/accel-ppp-ipoe_1.13.0__linux-6.12.0/drivers/ipoe] Error 2
+make: *** [Makefile:224: __sub-make] Error 2

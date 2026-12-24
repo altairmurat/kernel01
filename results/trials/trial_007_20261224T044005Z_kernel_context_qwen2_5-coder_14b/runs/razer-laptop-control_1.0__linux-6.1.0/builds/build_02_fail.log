@@ -1,0 +1,25 @@
+TARGET KERNEL: Linux 6.1.0
+COMMAND: make -j96 -C /home/altair/kernel-agent-experiment/kernels/linux-6.1 M=/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src modules
+EXIT CODE: 2
+BUILD STATUS: FAIL
+BUILT MODULES: none
+BUILD TIME: 3.40 seconds
+
+make: Entering directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+  CC [M]  /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src/razer_common.o
+make: Leaving directory '/home/altair/kernel-agent-experiment/kernels/linux-6.1'
+
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+  You are using:           gcc (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src/razer_common.c: In function ‘brightness_store’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src/razer_common.c:54:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+   54 |         unsigned long brightness;
+      |         ^~~~~~~~
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src/razer_common.c: In function ‘brightness_show’:
+/home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src/razer_common.c:79:9: error: ISO C90 forbids mixed declarations and code [-Werror=declaration-after-statement]
+   79 |         char req[90];
+      |         ^~~~
+cc1: all warnings being treated as errors
+make[1]: *** [scripts/Makefile.build:250: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src/razer_common.o] Error 1
+make: *** [Makefile:1992: /home/altair/kernel-agent-experiment/workspaces/trial_007_20261224T044005Z_kernel_context_qwen2_5-coder_14b/razer-laptop-control_1.0__linux-6.1.0/driver/src] Error 2
