@@ -28,10 +28,12 @@ import csv
 import sys
 import json
 import time
+import signal
 import shutil
 import sqlite3
 import tempfile
 import argparse
+import subprocess
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -117,6 +119,43 @@ def list_driver_version_dirs(pool_dir):
     return items
 
 
+def run_make(module_dir, kernel_dir, timeout=60):
+    """Запускает чистую Kbuild-сборку `make -C kernel_dir M=module_dir modules`."""
+    jobs = max(1, min(os.cpu_count() or 4, 16))
+    cmd = ["make", f"-j{jobs}", "-C", str(kernel_dir), f"M={module_dir}", "modules"]
+    proc = None
+    try:
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            errors="replace",
+            start_new_session=(os.name != "nt"),
+        )
+        output, _ = proc.communicate(timeout=timeout)
+        rc = proc.returncode
+    except subprocess.TimeoutExpired:
+        if proc is not None:
+            if os.name != "nt":
+                try:
+                    os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                except Exception:
+                    proc.kill()
+            else:
+                proc.kill()
+            proc.communicate()
+        return {"success": False, "output": f"BUILD TIMEOUT ({timeout}s)", "built_modules": []}
+
+    ko_files = [
+        p.relative_to(module_dir).as_posix()
+        for p in Path(module_dir).rglob("*.ko")
+        if ".git" not in p.parts and p.stat().st_size > 0
+    ]
+    return {"success": (rc == 0 and len(ko_files) > 0), "output": output, "built_modules": ko_files}
+
+
 def check_single_build(src_dir, kernel_dir):
     """Копирует драйвер во временную папку и проверяет, собирается ли он под kernel_dir."""
     t0 = time.time()
@@ -134,7 +173,7 @@ def check_single_build(src_dir, kernel_dir):
                 "built_modules": [],
             }
 
-        res = agent.build_driver(module_dir, kernel_dir)
+        res = run_make(module_dir, kernel_dir)
         first_err = ""
         if not res["success"]:
             for ln in res["output"].splitlines():
