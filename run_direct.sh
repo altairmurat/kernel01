@@ -27,15 +27,37 @@ echo "=== [1/4] Прямой запуск на GPU slice CUDA_VISIBLE_DEVICES=${
 nvidia-smi
 
 # Внутри контейнера отключён sudo и может отсутствовать libelf.so.1 (нужна ядерному objtool для сборки .ko).
-# Скачиваем и распаковываем libelf1 локально в ~/local_libs БЕЗ root/sudo!
+# Находим или скачиваем libelf.so.1 локально в ~/local_libs БЕЗ root/sudo и БЕЗ apt-кэша!
 LIBELF_DIR="$HOME/local_libs/usr/lib/x86_64-linux-gnu"
 if [ ! -f "/usr/lib/x86_64-linux-gnu/libelf.so.1" ] && [ ! -f "$LIBELF_DIR/libelf.so.1" ]; then
     echo "=== Установка libelf.so.1 локально в ~/local_libs (без sudo) ==="
     mkdir -p "$HOME/local_libs"
-    (cd "$HOME/local_libs" && apt download libelf1 && dpkg -x libelf1*.deb . && rm -f libelf1*.deb)
+    (
+        cd "$HOME/local_libs"
+        if apt download libelf1t64 2>/dev/null || apt download libelf1 2>/dev/null; then
+            dpkg -x libelf1*.deb . && rm -f libelf1*.deb
+        else
+            echo "apt кэш пуст — скачиваем libelf1 .deb напрямую с archive.ubuntu.com..."
+            python3 - <<'PY'
+import re, urllib.request
+base = "http://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/"
+html = urllib.request.urlopen(base, timeout=15).read().decode("utf-8", "ignore")
+debs = sorted(set(re.findall(r'href="(libelf1(?:t64)?_[^"]+_amd64\.deb)"', html)))
+if not debs:
+    raise RuntimeError("Не удалось найти libelf1 .deb на archive.ubuntu.com")
+url = base + debs[-1]
+print("Downloading:", url)
+urllib.request.urlretrieve(url, "libelf.deb")
+PY
+            dpkg -x libelf.deb . && rm -f libelf.deb
+        fi
+    )
 fi
-if [ -d "$LIBELF_DIR" ]; then
-    export LD_LIBRARY_PATH="$LIBELF_DIR:${LD_LIBRARY_PATH:-}"
+if [ -d "$HOME/local_libs/usr/lib/x86_64-linux-gnu" ]; then
+    export LD_LIBRARY_PATH="$HOME/local_libs/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+fi
+if [ -d "$HOME/local_libs/lib/x86_64-linux-gnu" ]; then
+    export LD_LIBRARY_PATH="$HOME/local_libs/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
 fi
 
 if [ -x "$HOME/ollama/bin/ollama" ]; then
