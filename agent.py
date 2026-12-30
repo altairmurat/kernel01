@@ -1313,7 +1313,7 @@ def main():
     parser.add_argument("--max-iterations", type=int, default=DEFAULT_MAX_ITERATIONS, help="Лимит шагов агента")
     parser.add_argument("--kernel-context", action="store_true", help="Включить read-only доступ к заголовкам целевого (и соседних) ядер Linux")
     parser.add_argument("--forward-only", action="store_true", help="Пропускать backward-пары (где целевое ядро СТАРШЕ эпохи драйвера из era CSV)")
-    parser.add_argument("--era-csv", type=Path, default=BASE_DIR / "dataset" / "driver_kernel_era.csv", help="CSV с эпохами драйверов (из dataset/kernel_era.py)")
+    parser.add_argument("--era-csv", type=Path, default=PROJECT_ROOT / "dataset" / "driver_kernel_era.csv", help="CSV с эпохами драйверов (из dataset/kernel_era.py)")
     args = parser.parse_args()
 
     if args.history:
