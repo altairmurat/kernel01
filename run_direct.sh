@@ -27,30 +27,35 @@ echo "=== [1/4] Прямой запуск на GPU slice CUDA_VISIBLE_DEVICES=${
 nvidia-smi
 
 # Внутри контейнера отключён sudo и может отсутствовать libelf.so.1 (нужна ядерному objtool для сборки .ko).
-# Находим или скачиваем libelf.so.1 локально в ~/local_libs БЕЗ root/sudo и БЕЗ apt-кэша!
+# Находим или скачиваем libelf.so.1 под glibc контейнера (Ubuntu 22.04 -> libelf1_0.186) в ~/local_libs БЕЗ root/sudo!
 LIBELF_DIR="$HOME/local_libs/usr/lib/x86_64-linux-gnu"
+# Если раньше скачался несовместимый libelf1t64 (требующий GLIBC_2.38+), удаляем его
+if [ -f "$LIBELF_DIR/libelf.so.1" ] && ldd "$LIBELF_DIR/libelf.so.1" 2>&1 | grep -q "not found"; then
+    echo "=== Обнаружен несовместимый libelf.so.1 (GLIBC mismatch) — переустанавливаем под Ubuntu 22.04 ==="
+    rm -rf "$HOME/local_libs"
+fi
 if [ ! -f "/usr/lib/x86_64-linux-gnu/libelf.so.1" ] && [ ! -f "$LIBELF_DIR/libelf.so.1" ]; then
-    echo "=== Установка libelf.so.1 локально в ~/local_libs (без sudo) ==="
+    echo "=== Установка libelf.so.1 (Ubuntu 22.04 / glibc 2.35) локально в ~/local_libs (без sudo) ==="
     mkdir -p "$HOME/local_libs"
     (
         cd "$HOME/local_libs"
-        if apt download libelf1t64 2>/dev/null || apt download libelf1 2>/dev/null; then
-            dpkg -x libelf1*.deb . && rm -f libelf1*.deb
-        else
-            echo "apt кэш пуст — скачиваем libelf1 .deb напрямую с archive.ubuntu.com..."
-            python3 - <<'PY'
+        python3 - <<'PY'
 import re, urllib.request
 base = "http://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/"
 html = urllib.request.urlopen(base, timeout=15).read().decode("utf-8", "ignore")
-debs = sorted(set(re.findall(r'href="(libelf1(?:t64)?_[^"]+_amd64\.deb)"', html)))
+# Сначала ищем libelf1_0.186 (Ubuntu 22.04 Jammy, совместим с glibc 2.35), иначе самый старый libelf1_0.18x/0.17x
+debs = sorted(set(re.findall(r'href="(libelf1_0\.186[^"]*_amd64\.deb)"', html)))
 if not debs:
-    raise RuntimeError("Не удалось найти libelf1 .deb на archive.ubuntu.com")
-url = base + debs[-1]
+    debs = sorted(set(re.findall(r'href="(libelf1_0\.1[78][^"]*_amd64\.deb)"', html)))
+if not debs:
+    debs = sorted(set(re.findall(r'href="(libelf1_[^"]*_amd64\.deb)"', html)))
+if not debs:
+    raise RuntimeError("Не удалось найти совместимый libelf1 .deb на archive.ubuntu.com")
+url = base + debs[0]
 print("Downloading:", url)
 urllib.request.urlretrieve(url, "libelf.deb")
 PY
-            dpkg -x libelf.deb . && rm -f libelf.deb
-        fi
+        dpkg -x libelf.deb . && rm -f libelf.deb
     )
 fi
 if [ -d "$HOME/local_libs/usr/lib/x86_64-linux-gnu" ]; then
