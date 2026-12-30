@@ -99,7 +99,16 @@ done
 echo "=== [3/4] Проверка модели ${MODEL} ==="
 "$OLLAMA_BIN" pull "$MODEL"
 
-echo "=== [4/4] Старт эксперимента (${MODEL} + --kernel-context) ==="
+echo "=== [4/4] Старт эксперимента (${MODEL}, KERNEL_CONTEXT=${KERNEL_CONTEXT:-1}) ==="
+KC_ARGS=()
+DEFAULT_TAG="vanilla_${MODEL_SLUG}"
+DEFAULT_NOTE="Direct 24GB GPU: Vanilla baseline on ${MODEL}, 12 iter"
+if [ "${KERNEL_CONTEXT:-1}" = "1" ]; then
+    KC_ARGS=(--kernel-context)
+    DEFAULT_TAG="kernel_context_${MODEL_SLUG}"
+    DEFAULT_NOTE="Direct 24GB GPU: +Kernel Context (--kernel-context) on ${MODEL}, 12 iter"
+fi
+
 python3 -u agent.py \
     --drivers-dir ./driver_pool \
     --kernels-dir ./kernels \
@@ -107,7 +116,7 @@ python3 -u agent.py \
     --base-url "http://${OLLAMA_HOST}/v1" \
     --num-ctx 8192 \
     --max-iterations 12 \
-    --kernel-context \
-    --tag "kernel_context_${MODEL_SLUG}" \
-    --note "Direct 24GB GPU: +Kernel Context (--kernel-context) on ${MODEL}, 12 iter" \
+    "${KC_ARGS[@]}" \
+    --tag "$DEFAULT_TAG" \
+    --note "$DEFAULT_NOTE" \
     "$@"
