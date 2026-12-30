@@ -41,13 +41,22 @@ for i in $(seq 1 30); do
     sleep 1
 done
 
-MODEL="${MODEL:-qwen2.5-coder:32b}"
+MODEL="${MODEL:-qwen2.5-coder:14b}"
 MODEL_SLUG="$(echo "$MODEL" | tr ':/.' '_')"
 
 echo "=== [3/4] Проверка / скачивание модели ${MODEL} ==="
 "$OLLAMA_BIN" pull "$MODEL"
 
-echo "=== [4/4] Запуск ремонта драйверов с доступом к контексту ядра (--kernel-context, ${MODEL}) ==="
+KC_ARGS=()
+DEFAULT_TAG="vanilla_${MODEL_SLUG}"
+DEFAULT_NOTE="Slurm gpusystem: Vanilla baseline on ${MODEL}, 12 iter"
+if [ "${KERNEL_CONTEXT:-1}" = "1" ]; then
+    KC_ARGS=(--kernel-context)
+    DEFAULT_TAG="kernel_context_${MODEL_SLUG}"
+    DEFAULT_NOTE="Slurm gpusystem: +Kernel Context (--kernel-context) on ${MODEL}, 12 iter"
+fi
+
+echo "=== [4/4] Запуск ремонта драйверов (${MODEL}, KERNEL_CONTEXT=${KERNEL_CONTEXT:-1}) ==="
 python3 -u agent.py \
     --drivers-dir ./driver_pool \
     --kernels-dir ./kernels \
@@ -55,7 +64,7 @@ python3 -u agent.py \
     --base-url "http://${OLLAMA_HOST}/v1" \
     --num-ctx 16384 \
     --max-iterations 12 \
-    --kernel-context \
-    --tag "kernel_context_${MODEL_SLUG}" \
-    --note "Ablation: +Kernel Context (--kernel-context) on ${MODEL}, 12 iter" \
+    "${KC_ARGS[@]}" \
+    --tag "$DEFAULT_TAG" \
+    --note "$DEFAULT_NOTE" \
     "$@"
