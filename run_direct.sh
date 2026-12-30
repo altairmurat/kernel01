@@ -27,23 +27,33 @@ echo "=== [1/4] Прямой запуск на GPU slice CUDA_VISIBLE_DEVICES=${
 nvidia-smi
 
 # Внутри контейнера отключён sudo и может отсутствовать libelf.so.1 (нужна ядерному objtool для сборки .ko).
-# Находим или скачиваем libelf.so.1 под glibc контейнера (Ubuntu 22.04 -> libelf1_0.186) в ~/local_libs БЕЗ root/sudo!
-LIBELF_DIR="$HOME/local_libs/usr/lib/x86_64-linux-gnu"
-# Если раньше скачался несовместимый libelf1t64 (требующий GLIBC_2.38+), удаляем его
-if [ -f "$LIBELF_DIR/libelf.so.1" ] && ldd "$LIBELF_DIR/libelf.so.1" 2>&1 | grep -q "not found"; then
-    echo "=== Обнаружен несовместимый libelf.so.1 (GLIBC mismatch) — переустанавливаем под Ubuntu 22.04 ==="
-    rm -rf "$HOME/local_libs"
-fi
-if [ ! -f "/usr/lib/x86_64-linux-gnu/libelf.so.1" ] && [ ! -f "$LIBELF_DIR/libelf.so.1" ]; then
+# Сначала ищем уже установленную совместимую libelf.so.1 (система или conda-окружение kbuild).
+LIBELF_DIR=""
+for cand in \
+    "/usr/lib/x86_64-linux-gnu" \
+    "${CONDA_PREFIX:-}/lib" \
+    "$HOME/miniconda3/envs/kbuild/lib" \
+    "$HOME/anaconda3/envs/kbuild/lib" \
+    "$HOME/mambaforge/envs/kbuild/lib" \
+    "$HOME/local_libs/usr/lib/x86_64-linux-gnu" \
+    "$HOME/local_libs/lib/x86_64-linux-gnu"; do
+    if [ -n "$cand" ] && [ -f "$cand/libelf.so.1" ] && ! ldd "$cand/libelf.so.1" 2>&1 | grep -q "not found"; then
+        LIBELF_DIR="$cand"
+        break
+    fi
+done
+
+if [ -z "$LIBELF_DIR" ]; then
     echo "=== Установка libelf.so.1 (Ubuntu 22.04 / glibc 2.35) локально в ~/local_libs (без sudo) ==="
+    rm -rf "$HOME/local_libs"
     mkdir -p "$HOME/local_libs"
     (
         cd "$HOME/local_libs"
         python3 - <<'PY'
 import re, urllib.request
 base = "http://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/"
-html = urllib.request.urlopen(base, timeout=15).read().decode("utf-8", "ignore")
-# Сначала ищем libelf1_0.186 (Ubuntu 22.04 Jammy, совместим с glibc 2.35), иначе самый старый libelf1_0.18x/0.17x
+req = urllib.request.Request(base, headers={"User-Agent": "Mozilla/5.0"})
+html = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
 debs = sorted(set(re.findall(r'href="(libelf1_0\.186[^"]*_amd64\.deb)"', html)))
 if not debs:
     debs = sorted(set(re.findall(r'href="(libelf1_0\.1[78][^"]*_amd64\.deb)"', html)))
@@ -53,16 +63,22 @@ if not debs:
     raise RuntimeError("Не удалось найти совместимый libelf1 .deb на archive.ubuntu.com")
 url = base + debs[0]
 print("Downloading:", url)
-urllib.request.urlretrieve(url, "libelf.deb")
+req2 = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+with urllib.request.urlopen(req2, timeout=30) as r, open("libelf.deb", "wb") as f:
+    f.write(r.read())
 PY
         dpkg -x libelf.deb . && rm -f libelf.deb
     )
+    if [ -f "$HOME/local_libs/usr/lib/x86_64-linux-gnu/libelf.so.1" ]; then
+        LIBELF_DIR="$HOME/local_libs/usr/lib/x86_64-linux-gnu"
+    elif [ -f "$HOME/local_libs/lib/x86_64-linux-gnu/libelf.so.1" ]; then
+        LIBELF_DIR="$HOME/local_libs/lib/x86_64-linux-gnu"
+    fi
 fi
-if [ -d "$HOME/local_libs/usr/lib/x86_64-linux-gnu" ]; then
-    export LD_LIBRARY_PATH="$HOME/local_libs/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
-fi
-if [ -d "$HOME/local_libs/lib/x86_64-linux-gnu" ]; then
-    export LD_LIBRARY_PATH="$HOME/local_libs/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}"
+
+if [ -n "$LIBELF_DIR" ] && [ "$LIBELF_DIR" != "/usr/lib/x86_64-linux-gnu" ]; then
+    echo "=== Используем libelf.so.1 из: $LIBELF_DIR ==="
+    export LD_LIBRARY_PATH="$LIBELF_DIR:${LD_LIBRARY_PATH:-}"
 fi
 
 if [ -x "$HOME/ollama/bin/ollama" ]; then
