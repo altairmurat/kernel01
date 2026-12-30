@@ -1314,40 +1314,51 @@ def main():
     parser.add_argument("--kernel-context", action="store_true", help="Включить read-only доступ к заголовкам целевого (и соседних) ядер Linux")
     parser.add_argument("--forward-only", action="store_true", help="Пропускать backward-пары (где целевое ядро СТАРШЕ эпохи драйвера из era CSV)")
     parser.add_argument("--era-csv", type=Path, default=PROJECT_ROOT / "dataset" / "driver_kernel_era.csv", help="CSV с эпохами драйверов (из dataset/kernel_era.py)")
+    parser.add_argument("--benchmark", type=Path, help="JSON-файл со списком 100%% подтверждённых пар (из dataset/build_confirmed_benchmark.py)")
     args = parser.parse_args()
 
     if args.history:
         show_history()
         return
 
-    drivers = []
-    if args.driver:
-        drivers.append(args.driver.resolve())
-    if args.drivers_dir:
-        drivers.extend(collect_driver_dirs(args.drivers_dir.resolve()))
+    benchmark_pairs = None
+    if args.benchmark:
+        bench_data = json.loads(args.benchmark.read_text(encoding="utf-8"))
+        benchmark_pairs = bench_data.get("pairs", [])
+        if not benchmark_pairs:
+            print(f"Error: В {args.benchmark} нет ни одной пары.")
+            sys.exit(1)
+        valid_drivers = sorted({Path(p["source_dir"]).resolve() for p in benchmark_pairs})
+        valid_kernels = sorted({Path(p["target_kernel_dir"]).resolve() for p in benchmark_pairs})
+    else:
+        drivers = []
+        if args.driver:
+            drivers.append(args.driver.resolve())
+        if args.drivers_dir:
+            drivers.extend(collect_driver_dirs(args.drivers_dir.resolve()))
 
-    kernels = []
-    if args.kernel:
-        kernels.append(args.kernel.resolve())
-    if args.kernels_dir:
-        kernels.extend(
-            sorted(p.resolve() for p in args.kernels_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
-        )
+        kernels = []
+        if args.kernel:
+            kernels.append(args.kernel.resolve())
+        if args.kernels_dir:
+            kernels.extend(
+                sorted(p.resolve() for p in args.kernels_dir.iterdir() if p.is_dir() and not p.name.startswith("."))
+            )
 
-    if not drivers or not kernels:
-        parser.print_help()
-        print("\nПосмотреть историю всех прошлых экспериментов:")
-        print("  python3 agent.py --history")
-        print("\nЗапуск эксперимента с меткой и заметкой для журнала прогресса:")
-        print("  python3 dataset/download_manager.py --top 20 --versions 1 --older")
-        print('  python3 agent.py --drivers-dir ./drivers --kernels-dir ./kernels --tag baseline_v1 --note "Qwen 14B console errors only"')
-        sys.exit(1)
+        if not drivers or not kernels:
+            parser.print_help()
+            print("\nПосмотреть историю всех прошлых экспериментов:")
+            print("  python3 agent.py --history")
+            print("\nЗапуск эксперимента с меткой и заметкой для журнала прогресса:")
+            print("  python3 dataset/download_manager.py --top 20 --versions 1 --older")
+            print('  python3 agent.py --drivers-dir ./drivers --kernels-dir ./kernels --tag baseline_v1 --note "Qwen 14B console errors only"')
+            sys.exit(1)
 
-    valid_drivers = [d for d in drivers if d.is_dir()]
-    valid_kernels = [k for k in kernels if (k / "Makefile").is_file()]
-    if not valid_drivers or not valid_kernels:
-        print("Error: Не найдено валидных папок драйверов или ядер.")
-        sys.exit(1)
+        valid_drivers = [d for d in drivers if d.is_dir()]
+        valid_kernels = [k for k in kernels if (k / "Makefile").is_file()]
+        if not valid_drivers or not valid_kernels:
+            print("Error: Не найдено валидных папок драйверов или ядер.")
+            sys.exit(1)
 
     trial_id, trial_dir, trial_config = create_trial_directory(
         tag=args.tag,
@@ -1369,6 +1380,14 @@ def main():
     if args.forward_only:
         print(f"[*] Режим --forward-only: загружено {len(era_map)} эпох драйверов из {args.era_csv}")
 
+    allowed_pairs = None
+    if benchmark_pairs is not None:
+        allowed_pairs = {
+            (Path(p["source_dir"]).resolve(), Path(p["target_kernel_dir"]).resolve())
+            for p in benchmark_pairs
+        }
+        print(f"[*] Режим --benchmark: {len(allowed_pairs)} подтверждённых пар из {args.benchmark}")
+
     driver_labels = []
     kernel_labels = [f"linux-{get_kernel_version(k)}" for k in valid_kernels]
     grid = {}
@@ -1384,6 +1403,8 @@ def main():
 
             drv_era = era_map.get(d_label)
             for k_dir, k_label in zip(valid_kernels, kernel_labels):
+                if allowed_pairs is not None and (d_dir, k_dir) not in allowed_pairs:
+                    continue
                 if args.forward_only and drv_era:
                     target_kv = parse_kernel_tuple(k_label)
                     if target_kv and target_kv < drv_era:
