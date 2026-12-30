@@ -1278,6 +1278,25 @@ def show_history():
 # Точка входа CLI
 # ------------------------------------------------------------
 
+def parse_kernel_tuple(ver_str):
+    """Извлекает (major, minor) из '6.12.0' или 'linux-6.12.0'."""
+    m = re.search(r"(\d+)\.(\d+)", str(ver_str or ""))
+    return (int(m.group(1)), int(m.group(2))) if m else None
+
+
+def load_driver_eras(csv_path):
+    """Читает dataset/driver_kernel_era.csv -> {driver_label: (major, minor)}."""
+    eras = {}
+    if not csv_path or not Path(csv_path).is_file():
+        return eras
+    with Path(csv_path).open("r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            kv = parse_kernel_tuple(row.get("estimated_target_kernel", ""))
+            if kv:
+                eras[row["driver_label"]] = kv
+    return eras
+
+
 def main():
     parser = argparse.ArgumentParser(description="Simple Baseline Linux Driver Repair Agent")
     parser.add_argument("--history", action="store_true", help="Показать таблицу прогресса всех прошлых экспериментов")
@@ -1293,6 +1312,8 @@ def main():
     parser.add_argument("--num-ctx", type=int, default=DEFAULT_NUM_CTX, help="Размер контекста для Ollama")
     parser.add_argument("--max-iterations", type=int, default=DEFAULT_MAX_ITERATIONS, help="Лимит шагов агента")
     parser.add_argument("--kernel-context", action="store_true", help="Включить read-only доступ к заголовкам целевого (и соседних) ядер Linux")
+    parser.add_argument("--forward-only", action="store_true", help="Пропускать backward-пары (где целевое ядро СТАРШЕ эпохи драйвера из era CSV)")
+    parser.add_argument("--era-csv", type=Path, default=BASE_DIR / "dataset" / "driver_kernel_era.csv", help="CSV с эпохами драйверов (из dataset/kernel_era.py)")
     args = parser.parse_args()
 
     if args.history:
@@ -1344,6 +1365,10 @@ def main():
     client = OpenAI(base_url=args.base_url, api_key=args.api_key, timeout=LLM_TIMEOUT, max_retries=1)
     is_ollama = ("11434" in args.base_url) or (args.api_key == "ollama")
 
+    era_map = load_driver_eras(args.era_csv) if args.forward_only else {}
+    if args.forward_only:
+        print(f"[*] Режим --forward-only: загружено {len(era_map)} эпох драйверов из {args.era_csv}")
+
     driver_labels = []
     kernel_labels = [f"linux-{get_kernel_version(k)}" for k in valid_kernels]
     grid = {}
@@ -1357,7 +1382,14 @@ def main():
                 d_label = f"{d_label}_{len(driver_labels) + 1}"
             driver_labels.append(d_label)
 
+            drv_era = era_map.get(d_label)
             for k_dir, k_label in zip(valid_kernels, kernel_labels):
+                if args.forward_only and drv_era:
+                    target_kv = parse_kernel_tuple(k_label)
+                    if target_kv and target_kv < drv_era:
+                        print(f"  [skip backward] {d_label} (era {drv_era[0]}.{drv_era[1]}) -> {k_label}")
+                        continue
+
                 summary = run_agent_on_driver(
                     client=client,
                     model=args.model,
